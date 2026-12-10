@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ramdev-jewellers",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // EJS can't compile templates at runtime on Workers (no eval), so they are
+  // precompiled into src/views.compiled.js before every dev/deploy.
+  "build": { "command": "node scripts/build-views.mjs" },
+
+  // Static files (css, js, brand images) are served straight from the edge.
+  "assets": { "directory": "./public" },
+
+  // Non-secret settings. Secrets (DATABASE_URL, RAZORPAY_*, ADMIN_PASSWORD,
+  // SESSION_SECRET) go in via `npx wrangler secret put NAME`.
+  "vars": {
+    "NODE_ENV": "production",
+    "SITE_URL": "https://ramdev-jewellers.workers.dev",
+    "STORE_PHONE": "+91 00000 00000",
+    "WHATSAPP_NUMBER": "910000000000",
+    "STORE_ADDRESS": "Ramdev Jewellers, Main Market Road, Your City 000000",
+    "STORE_HOURS": "Open daily · 10:30 AM – 8:30 PM",
+    "UPI_PAYEE_NAME": "Ramdev Jewellers",
+    "UPI_MAX": "100000"
+  },
+
+  // Recommended: put Supabase behind Hyperdrive for pooled, fast connections.
+  // npx wrangler hyperdrive create ramdev-db --connection-string="postgres://..."
+  // then uncomment and paste the id:
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive-id>" }],
+
+  "observability": { "enabled": true }
+}

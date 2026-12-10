@@ -1,0 +1,9 @@
+node_modules/
+.dev.vars
+.env
+.wrangler/
+dist/
+src/views.compiled.js
+.DS_Store
+*.log
+.vercel/

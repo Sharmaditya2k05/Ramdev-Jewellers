@@ -1,0 +1,123 @@
+<%- include('partials/head') %>
+<%
+  function qs(patch) {
+    var f = Object.assign({}, filters, { view: view }, patch);
+    var keys = ['karat', 'gem', 'metal', 'price', 'sort', 'q', 'view'];
+    if (!category && !collection) keys.unshift('category');
+    var parts = keys.filter(function (k) { return f[k] && !(k === 'sort' && f[k] === 'featured') && !(k === 'view' && f[k] === 'grid'); })
+      .map(function (k) { return k + '=' + encodeURIComponent(f[k]); });
+    return parts.length ? '?' + parts.join('&') : '?';
+  }
+  var base = collection ? '/collections/' + collection.slug : category ? '/shop/' + category.slug : '/shop';
+  var active = ['karat', 'gem', 'metal', 'price', 'q'].filter(function (k) { return filters[k]; }).length;
+%>
+
+<section class="shop-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><% if (category || collection) { %><span>/</span><span><%= heading %></span><% } %></nav>
+    <div class="shop-title">
+      <h1 class="display"><%= heading %></h1>
+      <span class="shop-count"><%= products.length %><small><%= products.length === 1 ? 'piece' : 'pieces' %></small></span>
+    </div>
+    <p class="lede"><%= intro %></p>
+  </div>
+</section>
+
+<section class="wrap shop">
+  <aside class="filters" data-filters>
+    <form method="get" action="<%= base %>" data-autosubmit>
+      <% if (view === 'list') { %><input type="hidden" name="view" value="list"><% } %>
+      <div class="f-search">
+        <input type="search" name="q" value="<%= filters.q %>" placeholder="Search jewellery" aria-label="Search jewellery">
+      </div>
+
+      <% if (!collection) { %>
+      <fieldset>
+        <legend>Category</legend>
+        <a class="f-opt <%= !category ? 'on' : '' %>" href="/shop<%= qs({}) === '?' ? '' : qs({}) %>">All <span><%= Object.values(counts).reduce(function (a, b) { return a + b; }, 0) %></span></a>
+        <% categories.forEach(function (c) { %>
+          <a class="f-opt <%= category && category.slug === c.slug ? 'on' : '' %>" href="/shop/<%= c.slug %>"><%= c.name %> <span><%= counts[c.slug] || 0 %></span></a>
+        <% }) %>
+      </fieldset>
+      <% } %>
+
+      <fieldset>
+        <legend>Purity</legend>
+        <label class="f-radio"><input type="radio" name="karat" value="" <%= !filters.karat ? 'checked' : '' %>><span>Any</span></label>
+        <% ['22K', '18K'].forEach(function (k) { %>
+          <label class="f-radio"><input type="radio" name="karat" value="<%= k %>" <%= filters.karat === k ? 'checked' : '' %>><span><%= k %> gold</span></label>
+        <% }) %>
+      </fieldset>
+
+      <fieldset>
+        <legend>Metal colour</legend>
+        <div class="f-swatches">
+          <label class="sw"><input type="radio" name="metal" value="" <%= !filters.metal ? 'checked' : '' %>><span class="sw-any">Any</span></label>
+          <% [['gold', 'Yellow'], ['rose', 'Rose'], ['white', 'White']].forEach(function (m) { %>
+            <label class="sw" title="<%= m[1] %> gold"><input type="radio" name="metal" value="<%= m[0] %>" <%= filters.metal === m[0] ? 'checked' : '' %>><span class="sw-dot sw-<%= m[0] %>"></span><em><%= m[1] %></em></label>
+          <% }) %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stone</legend>
+        <label class="f-radio"><input type="radio" name="gem" value="" <%= !filters.gem ? 'checked' : '' %>><span>Any</span></label>
+        <% gems.forEach(function (g) { %>
+          <label class="f-radio"><input type="radio" name="gem" value="<%= g %>" <%= filters.gem === g ? 'checked' : '' %>><span class="gem-dot gem-<%= g %>"></span><span><%= g.charAt(0).toUpperCase() + g.slice(1) %></span></label>
+        <% }) %>
+      </fieldset>
+
+      <fieldset>
+        <legend>Price</legend>
+        <label class="f-radio"><input type="radio" name="price" value="" <%= !filters.price ? 'checked' : '' %>><span>Any</span></label>
+        <% priceBands.forEach(function (b) { %>
+          <label class="f-radio"><input type="radio" name="price" value="<%= b.id %>" <%= filters.price === b.id ? 'checked' : '' %>><span><%= b.label %></span></label>
+        <% }) %>
+      </fieldset>
+
+      <input type="hidden" name="sort" value="<%= filters.sort %>">
+      <noscript><button class="btn btn-gold btn-sm">Apply</button></noscript>
+      <% if (active) { %><a class="f-clear" href="<%= base %>">Clear <%= active %> filter<%= active > 1 ? 's' : '' %> ×</a><% } %>
+    </form>
+  </aside>
+
+  <div class="results">
+    <div class="results-bar">
+      <button type="button" class="btn btn-line btn-sm show-md" data-filters-toggle>Filters<% if (active) { %> · <%= active %><% } %></button>
+      <form method="get" action="<%= base %>" class="sort-form" data-autosubmit>
+        <% ['karat', 'gem', 'metal', 'price', 'q'].forEach(function (k) { if (filters[k]) { %><input type="hidden" name="<%= k %>" value="<%= filters[k] %>"><% } }) %>
+        <% if (view === 'list') { %><input type="hidden" name="view" value="list"><% } %>
+        <label for="sort">Sort</label>
+        <select id="sort" name="sort">
+          <option value="featured" <%= filters.sort === 'featured' ? 'selected' : '' %>>Featured</option>
+          <option value="price-asc" <%= filters.sort === 'price-asc' ? 'selected' : '' %>>Price, low to high</option>
+          <option value="price-desc" <%= filters.sort === 'price-desc' ? 'selected' : '' %>>Price, high to low</option>
+          <option value="weight" <%= filters.sort === 'weight' ? 'selected' : '' %>>Heaviest first</option>
+        </select>
+      </form>
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <a href="<%= base %><%= qs({ view: 'grid' }) %>" class="<%= view === 'grid' ? 'on' : '' %>" aria-label="Grid view"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg></a>
+        <a href="<%= base %><%= qs({ view: 'list' }) %>" class="<%= view === 'list' ? 'on' : '' %>" aria-label="List view"><svg viewBox="0 0 16 16"><path d="M1 3h14M1 8h14M1 13h14"/></svg></a>
+      </div>
+    </div>
+
+    <% if (!products.length) { %>
+      <div class="empty">
+        <p class="display">Nothing matches <em>just yet.</em></p>
+        <p>Try fewer filters, or ask us. We make custom pieces too.</p>
+        <a class="btn btn-line" href="<%= base %>">Clear filters</a>
+      </div>
+    <% } else if (view === 'list') { %>
+      <div class="rows">
+        <div class="pr pr-head" aria-hidden="true"><span></span><span>Piece</span><span>Purity · weight</span><span class="hide-sm">Stone</span><span>Price</span><span></span></div>
+        <% products.forEach(function (p) { %><%- include('partials/product-row', { p: p }) %><% }) %>
+      </div>
+    <% } else { %>
+      <div class="grid">
+        <% products.forEach(function (p, i) { %><%- include('partials/product-card', { p: p, i: i }) %><% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

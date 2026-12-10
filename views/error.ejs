@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<section class="wrap lost">
+  <p class="kicker">Something went wrong</p>
+  <h1 class="display">We dropped <em>a stone.</em></h1>
+  <p class="lede">Please try again in a moment. If it keeps happening, call us on <%= config.phone %>.</p>
+  <% if (error) { %><pre class="dev-err"><%= error %></pre><% } %>
+  <a href="/" class="btn btn-line">Back to home</a>
+</section>
+<%- include('partials/footer') %>

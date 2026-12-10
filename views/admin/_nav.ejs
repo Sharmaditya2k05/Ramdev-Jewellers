@@ -1,0 +1,13 @@
+<header class="adm-hdr">
+  <a href="/admin" class="adm-brand"><img src="/brand/monogram-ivory.png" alt="" width="44" height="32"><span>Ramdev <b>Admin</b></span></a>
+  <% if (path !== '/admin/login') { %>
+  <nav>
+    <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>">Dashboard</a>
+    <a href="/admin/orders" class="<%= path.indexOf('/admin/orders') === 0 ? 'on' : '' %>">Orders</a>
+    <a href="/admin/products" class="<%= path.indexOf('/admin/products') === 0 ? 'on' : '' %>">Products</a>
+    <a href="/" target="_blank">View site ↗</a>
+    <form method="post" action="/admin/logout"><button>Log out</button></form>
+  </nav>
+  <% } %>
+</header>
+<% if (storeKind === 'memory') { %><p class="adm-warn">Demo mode: no DATABASE_URL set, so changes and orders are kept in memory and lost on restart.</p><% } %>

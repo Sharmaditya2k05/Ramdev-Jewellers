@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<div class="adm-wrap">
+  <section class="adm-card">
+    <h2>Orders</h2>
+    <nav class="adm-tabs">
+      <a href="/admin/orders" class="<%= !filters.status ? 'on' : '' %>">All</a>
+      <% stats.statuses.forEach(function (s) { %><a href="/admin/orders?status=<%= s %>" class="<%= filters.status === s ? 'on' : '' %>"><%= statusLabel(s) %></a><% }) %>
+    </nav>
+    <% if (!orders.length) { %><p class="adm-muted">No orders here.</p><% } else { %>
+    <table class="adm-table">
+      <tr><th>Order</th><th>Customer</th><th>Placed</th><th>Payment</th><th>Status</th><th class="r">Total</th></tr>
+      <% orders.forEach(function (o) { %>
+        <tr>
+          <td><a href="/admin/orders/<%= o.orderNo %>"><%= o.orderNo %></a></td>
+          <td><%= o.customerName %><br><small><%= o.phone %> · <%= o.city %></small></td>
+          <td><%= fmtDateTime(o.createdAt) %></td>
+          <td><%= o.paymentMethod === 'upi' ? 'UPI' : 'Razorpay' %><% if (o.upiUtr) { %><br><small>UTR <%= o.upiUtr %></small><% } %></td>
+          <td><span class="st st-<%= o.status %>"><%= statusLabel(o.status) %></span></td>
+          <td class="r"><%= inr(o.total) %></td>
+        </tr>
+      <% }) %>
+    </table>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

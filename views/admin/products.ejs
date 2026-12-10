@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<div class="adm-wrap">
+  <% if (notice) { %><p class="adm-ok"><%= notice %></p><% } %>
+  <section class="adm-card">
+    <h2>Products <small><%= allProducts.length %> pieces · prices use today’s rates</small></h2>
+    <table class="adm-table">
+      <tr><th></th><th>Name</th><th>Category</th><th>Purity · wt</th><th>Making</th><th>Stone</th><th class="r">Price now</th><th>Status</th></tr>
+      <% allProducts.forEach(function (p) { %>
+        <tr class="<%= p.active ? '' : 'muted' %>">
+          <td><span class="adm-thumb velvet velvet-<%= velvetOf(p) %>"><% if (p.imageUrl) { %><img src="<%= p.imageUrl %>" alt=""><% } else { %><%- art(p) %><% } %></span></td>
+          <td><a href="/admin/products/<%= p.id %>"><%= p.name %></a><% if (p.featured) { %> <small>★ featured</small><% } %></td>
+          <td><%= p.category %></td>
+          <td><%= p.karat %> · <%= p.weight %> g</td>
+          <td><%= p.making %>%</td>
+          <td><%= inr(p.stone) %></td>
+          <td class="r"><%= inr(priceOf(p).total) %></td>
+          <td><%= p.active ? 'Live' : 'Hidden' %></td>
+        </tr>
+      <% }) %>
+    </table>
+    <p class="adm-muted">To add new pieces in bulk, edit <code>import/catalogue.json</code> and run <code>npm run db:import</code>.</p>
+  </section>
+</div>
+<%- include('../partials/footer') %>

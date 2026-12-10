@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<div class="adm-wrap">
+  <form method="post" action="/admin/products/<%= product.id %>" class="adm-cols">
+    <section class="adm-card">
+      <h2>Edit · <%= product.name %> <a href="/product/<%= product.slug %>" target="_blank">View ↗</a></h2>
+      <label class="adm-field"><span>Name</span><input name="name" value="<%= product.name %>" required></label>
+      <label class="adm-field"><span>Description</span><textarea name="description" rows="4"><%= product.description %></textarea></label>
+      <div class="adm-grid">
+        <label class="adm-field"><span>Purity</span><select name="karat"><% karats.forEach(function (k) { %><option <%= product.karat === k ? 'selected' : '' %>><%= k %></option><% }) %></select></label>
+        <label class="adm-field"><span>Metal colour</span><select name="metal"><% metals.forEach(function (m) { %><option <%= product.metal === m ? 'selected' : '' %>><%= m %></option><% }) %></select></label>
+        <label class="adm-field"><span>Gross weight (g)</span><input name="weight" inputmode="decimal" value="<%= product.weight %>"></label>
+        <label class="adm-field"><span>Making (%)</span><input name="making" inputmode="decimal" value="<%= product.making %>"></label>
+        <label class="adm-field"><span>Stone value (₹)</span><input name="stone" inputmode="decimal" value="<%= product.stone %>"></label>
+        <label class="adm-field"><span>Stone</span><select name="gem"><% gems.forEach(function (g) { %><option <%= product.gem === g ? 'selected' : '' %>><%= g %></option><% }) %></select></label>
+        <label class="adm-field"><span>Tag</span><input name="tag" value="<%= product.tag || '' %>" placeholder="New, Bestseller, Bridal…"></label>
+        <label class="adm-field"><span>HUID</span><input name="huid" value="<%= product.huid || '' %>" maxlength="12"></label>
+        <label class="adm-field"><span>Sizes (comma-separated)</span><input name="sizes" value="<%= (product.sizes || []).join(', ') %>"></label>
+        <label class="adm-field"><span>Illustration</span><select name="art"><% arts.forEach(function (a) { %><option <%= product.art === a ? 'selected' : '' %>><%= a %></option><% }) %></select></label>
+      </div>
+      <label class="adm-field"><span>Photo URL <small>(https://… or /images/… in public/; replaces the illustration)</small></span><input name="imageUrl" value="<%= product.imageUrl || '' %>"></label>
+      <label class="adm-check"><input type="checkbox" name="featured" value="1" <%= product.featured ? 'checked' : '' %>> Featured on the home page tray</label>
+      <label class="adm-check"><input type="checkbox" name="active" value="1" <%= product.active ? 'checked' : '' %>> Live on the site</label>
+      <button class="adm-btn">Save</button>
+    </section>
+    <section class="adm-card">
+      <h2>Preview</h2>
+      <div class="adm-preview velvet velvet-<%= velvetOf(product) %>"><% if (product.imageUrl) { %><img src="<%= product.imageUrl %>" alt=""><% } else { %><%- art(product) %><% } %></div>
+      <p>Price at today’s rate: <b><%= inr(priceOf(product).total) %></b></p>
+    </section>
+  </form>
+</div>
+<%- include('../partials/footer') %>

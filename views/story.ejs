@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<section class="story-hero">
+  <div class="wrap story-hero-in">
+    <img src="/brand/logo-light.png" alt="Ramdev Jewellers" class="story-logo" width="1200" height="800">
+    <div>
+      <p class="kicker">Our craft</p>
+      <h1 class="display">From sketch <em>to heirloom.</em></h1>
+      <p class="lede">A Ramdev piece is drawn by hand, alloyed to exact purity, set stone by stone and hallmarked before it reaches you. Here is how.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap steps">
+  <% [
+    ['I', 'Imagined', 'Every design begins as a pencil sketch, drawing on lotus, temple and Mughal motifs, then refined for how it will sit and move when worn.', { imageUrl: '/img/site/step-1.jpg', name: 'A jeweller at the bench, working under a lamp' }],
+    ['II', 'Cast', 'Gold is alloyed to exact karat, cast, then filed and polished by hand until every curve catches the light.', { imageUrl: '/img/site/step-2.jpg', name: 'Hands filing a gold ring by hand' }],
+    ['III', 'Set', 'Setters place each certified stone by eye and by hand, prong by prong, under magnification.', { imageUrl: '/img/site/step-3.jpg', name: 'A gold cluster ring set with diamonds' }],
+    ['IV', 'Hallmarked', 'Each piece is assayed and BIS hallmarked with its own HUID, so its purity can be verified for life.', { imageUrl: '/img/site/step-4.jpg', name: 'Finished pieces on display' }]
+  ].forEach(function (s, i) { %>
+    <article class="step <%= i % 2 ? 'flip' : '' %>" data-reveal>
+      <div class="step-art velvet velvet-<%= velvetOf(s[3]) %>"><%- art(s[3], 'art art-xl') %></div>
+      <div class="step-copy">
+        <span class="step-n"><%= s[0] %></span>
+        <h2 class="display"><%= s[1] %></h2>
+        <p class="lede"><%= s[2] %></p>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="visit-band velvet-room" data-spotlight>
+  <div class="wrap visit-band-in">
+    <h2 class="display">See it <em>in person.</em></h2>
+    <div class="hero-ctas"><a href="/visit" class="btn btn-gold">Book a visit</a><a href="/shop" class="btn btn-line">Shop online</a></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<div class="adm-wrap">
+  <% if (notice) { %><p class="adm-ok"><%= notice %></p><% } %>
+  <div class="adm-cols">
+    <section class="adm-card">
+      <h2><%= order.orderNo %> <span class="st st-<%= order.status %>"><%= statusLabel(order.status) %></span></h2>
+      <table class="adm-table">
+        <tr><th>Item</th><th>Purity · wt</th><th>Rate locked</th><th>Qty</th><th class="r">Amount</th></tr>
+        <% items.forEach(function (it) { %>
+          <tr><td><a href="/product/<%= it.slug %>" target="_blank"><%= it.name %></a><%= it.size ? ' · size ' + it.size : '' %></td><td><%= it.karat %> · <%= it.weight %> g</td><td><%= inr(it.rateUsed) %>/g</td><td><%= it.qty %></td><td class="r"><%= inr(it.unitPrice * it.qty) %></td></tr>
+        <% }) %>
+        <tr><td colspan="4">Subtotal</td><td class="r"><%= inr(order.subtotal) %></td></tr>
+        <tr><td colspan="4">GST</td><td class="r"><%= inr(order.gst) %></td></tr>
+        <tr><th colspan="4">Total</th><th class="r"><%= inr(order.total) %></th></tr>
+      </table>
+    </section>
+    <section class="adm-card">
+      <h2>Customer</h2>
+      <p><b><%= order.customerName %></b><br><a href="tel:<%= order.phone %>"><%= order.phone %></a><% if (order.email) { %><br><%= order.email %><% } %></p>
+      <p><%= order.address %><br><%= order.city %> <%= order.pincode %></p>
+      <% if (order.notes) { %><p class="adm-note"><%= order.notes %></p><% } %>
+      <h2>Payment</h2>
+      <p><%= order.paymentMethod === 'upi' ? 'Direct UPI' : 'Razorpay' %><br>
+        <% if (order.upiUtr) { %>UTR: <b class="mono"><%= order.upiUtr %></b> (check it against your bank statement)<br><% } %>
+        <% if (order.razorpayPaymentId) { %>Payment ID: <span class="mono"><%= order.razorpayPaymentId %></span><br><% } %>
+        <% if (order.paidAt) { %>Paid <%= fmtDateTime(order.paidAt) %><% } %></p>
+      <form method="post" action="/admin/orders/<%= order.orderNo %>" class="adm-inline">
+        <select name="status"><% stats.statuses.forEach(function (s) { %><option value="<%= s %>" <%= order.status === s ? 'selected' : '' %>><%= statusLabel(s) %></option><% }) %></select>
+        <button class="adm-btn">Update status</button>
+      </form>
+      <% if (order.status === 'verifying') { %><p class="adm-muted">Once the UTR matches a credit in your bank account, set the status to <b>Paid</b>.</p><% } %>
+    </section>
+  </div>
+</div>
+<%- include('../partials/footer') %>

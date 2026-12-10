@@ -1,0 +1,8 @@
+.wrangler
+.dev.vars
+brand
+docs
+scripts/make-logo-variants.py
+src/worker.js
+src/views.compiled.js
+wrangler.jsonc

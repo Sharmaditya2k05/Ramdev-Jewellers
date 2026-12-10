@@ -1,0 +1,176 @@
+<%- include('partials/head') %>
+
+<!-- ═════════ HERO · editorial split with photography ═════════ -->
+<section class="hero2">
+  <div class="hero2-copy">
+    <p class="kicker" data-rise>Fine jewellery · BIS hallmarked · Certified diamonds</p>
+    <h1 class="display" data-rise style="--d:1">Jewellery for the moments <em>you’ll pass on</em></h1>
+    <p class="lede" data-rise style="--d:2">Hallmarked 22K gold, certified diamonds and bridal sets made by hand. Every price is worked out from today’s gold rate, with the full breakup shown.</p>
+    <div class="hero-ctas" data-rise style="--d:3">
+      <a href="/shop" class="btn btn-gold">Shop the collection</a>
+      <a href="/collections/bridal" class="btn btn-line">Explore bridal</a>
+    </div>
+    <dl class="hero2-facts" data-rise style="--d:4">
+      <div><dt>22K today</dt><dd><%= inr(rates['22K']) %><small>/g</small></dd></div>
+      <div><dt>Hallmark</dt><dd>BIS · HUID</dd></div>
+      <div><dt>Delivery</dt><dd>Insured</dd></div>
+    </dl>
+  </div>
+  <figure class="hero2-photo">
+    <img src="/img/site/hero-bride.jpg" alt="A bride wearing layered gold necklaces and bangles" width="1200" height="1500" fetchpriority="high">
+  </figure>
+</section>
+
+<!-- ═════════ TRUST STRIP ═════════ -->
+<section class="trust" aria-label="Our promises">
+  <div class="wrap trust-in">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg><span><b>BIS hallmarked</b>HUID on every gold piece</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 5-9 13L3 8l3-5z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/></svg><span><b>Certified diamonds</b>Independent lab reports</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span><b>Lifetime exchange</b>At the prevailing gold rate</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Insured delivery</b>Or collect at the showroom</span></div>
+  </div>
+</section>
+
+<!-- ═════════ SHOP BY CATEGORY ═════════ -->
+<section class="cats-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Shop by category</p>
+      <h2 class="display">Find your <em>piece</em></h2>
+    </div>
+    <ul class="cats">
+      <% categories.forEach(function (c, i) { %>
+        <li data-reveal style="--d:<%= i %>">
+          <a href="/shop/<%= c.slug %>" class="cat">
+            <span class="cat-img"><img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy"></span>
+            <span class="cat-name"><%= c.name %></span>
+            <span class="cat-count"><%= counts[c.slug] || 0 %> designs</span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ BESTSELLERS ═════════ -->
+<section class="tray-sec" id="tray">
+  <div class="wrap sec-top">
+    <div>
+      <p class="kicker">Bestsellers</p>
+      <h2 class="display">Loved in our <em>showroom</em></h2>
+    </div>
+    <div class="tray-ctrl">
+      <button type="button" class="round" data-tray-prev aria-label="Previous pieces">←</button>
+      <button type="button" class="round" data-tray-next aria-label="Next pieces">→</button>
+      <a href="/shop" class="link-arrow">View all <span>→</span></a>
+    </div>
+  </div>
+  <div class="tray" data-tray>
+    <% featured.forEach(function (p, i) { %>
+      <%- include('partials/product-card', { p: p, i: i }) %>
+    <% }) %>
+  </div>
+  <div class="wrap"><div class="tray-progress"><i data-tray-bar></i></div></div>
+</section>
+
+<!-- ═════════ BRIDAL ═════════ -->
+<section class="split" id="bridal">
+  <figure class="split-photo">
+    <img src="/img/site/bridal-portrait.jpg" alt="A bride in a kundan maang tikka, choker and jhumkas" width="1100" height="1375" loading="lazy">
+  </figure>
+  <div class="split-copy paper">
+    <p class="kicker">The Bridal Trousseau</p>
+    <h2 class="display">Made for the <em>biggest day</em></h2>
+    <p class="lede">Rani haars, temple jhumkas, kangans and mangalsutras in 22K gold, finished by hand and sized for you in our showroom.</p>
+    <ul class="bridal-list">
+      <% bridal.slice(0, 5).forEach(function (p) { %>
+        <li><a href="/product/<%= p.slug %>"><span class="bl-thumb"><%- art(p) %></span><span class="bl-name"><%= p.name %></span><span><%= inr(priceOf(p).total) %></span></a></li>
+      <% }) %>
+    </ul>
+    <div class="split-ctas">
+      <a href="/collections/bridal" class="btn btn-dark">Explore bridal</a>
+      <a href="/visit" class="link-arrow">Book a bridal consultation <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ COLLECTIONS ═════════ -->
+<section class="colls-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Collections</p>
+      <h2 class="display">Three ways to <em>wear gold</em></h2>
+    </div>
+    <div class="colls">
+      <% var collImg = { 'bridal': 'collection', 'everyday-diamonds': 'display', 'heritage': 'counter' }; %>
+      <% collections.forEach(function (c, i) { %>
+        <a href="/collections/<%= c.slug %>" class="coll" data-reveal style="--d:<%= i %>">
+          <span class="coll-img"><img src="/img/site/<%= collImg[c.slug] || 'collection' %>.jpg" alt="" loading="lazy"></span>
+          <span class="coll-body">
+            <span class="coll-name"><%= c.name %></span>
+            <span class="coll-blurb"><%= c.blurb %></span>
+            <span class="link-arrow">Discover <span>→</span></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TODAY'S RATE ═════════ -->
+<section class="board-sec">
+  <div class="wrap board-grid">
+    <div>
+      <p class="kicker">Today at Ramdev</p>
+      <h2 class="display">The rate, <em>in plain sight</em></h2>
+      <p class="lede">Every price on this site is worked out live: gold value at today’s rate, plus making charges, certified stone value and 3% GST. You see the full breakup on every piece.</p>
+      <a href="/gold-rate" class="btn btn-line">Estimator &amp; savings plan</a>
+    </div>
+    <div class="board" aria-label="Gold rates per gram">
+      <% ['24K','22K','18K','14K'].forEach(function (k) { %>
+        <div class="board-row">
+          <span class="board-k"><%= k %></span>
+          <span class="flaps" aria-label="<%= inr(rates[k]) %> per gram"><b><%= Math.round(rates[k] || 0).toLocaleString('en-IN') %></b></span>
+          <span class="board-u">₹ / g</span>
+        </div>
+      <% }) %>
+      <p class="board-note">Updated <%= fmtDateTime(ratesUpdated) %> IST · <%= storeKind === 'memory' ? 'demo rates' : 'set by the showroom' %></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CRAFT ═════════ -->
+<section class="craft">
+  <div class="wrap craft-in">
+    <figure class="craft-photo"><img src="/img/site/craft.jpg" alt="A goldsmith shaping a ring by hand at the bench" width="1000" height="1250" loading="lazy"></figure>
+    <div class="craft-copy">
+      <p class="kicker">Our craft</p>
+      <h2 class="display">Made by hand, <em>checked by eye</em></h2>
+      <p class="lede">Every piece is shaped, set and polished by our karigars, then tested for purity and hallmarked before it reaches you. Ask us anything about how it was made.</p>
+      <ul class="craft-points">
+        <li><b>01</b><span>Gold is assayed and BIS hallmarked with a unique HUID.</span></li>
+        <li><b>02</b><span>Stones are hand-set and described honestly: natural, treated or lab-grown.</span></li>
+        <li><b>03</b><span>Every bill shows the gold weight, purity, making charge and stone details.</span></li>
+      </ul>
+      <a href="/our-story" class="link-arrow">Read our story <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ VISIT ═════════ -->
+<section class="visit2">
+  <img class="visit2-bg" src="/img/site/showroom.jpg" alt="" width="1800" height="1100" loading="lazy">
+  <div class="wrap visit2-in">
+    <div class="visit2-card">
+      <p class="kicker">Visit the showroom</p>
+      <h2 class="display">Come, <em>try it on.</em></h2>
+      <p class="lede"><%= config.address %><br><%= config.hours %></p>
+      <div class="hero-ctas">
+        <a href="/visit" class="btn btn-gold">Book an appointment</a>
+        <a href="<%= config.mapsUrl %>" class="btn btn-line" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

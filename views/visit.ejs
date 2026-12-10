@@ -1,0 +1,50 @@
+<%- include('partials/head') %>
+<section class="wrap page-head">
+  <p class="kicker">The showroom</p>
+  <h1 class="display">Try it on, <em>unhurried.</em></h1>
+</section>
+
+<section class="wrap visit" id="book">
+  <form method="post" action="/visit" class="visit-form" novalidate>
+    <% if (notice === 'booked') { %>
+      <div class="success">
+        <p class="display">Thank you. <em>See you soon.</em></p>
+        <p>We’ll call to confirm your appointment. If it’s urgent, ring <a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a>.</p>
+      </div>
+    <% } else { %>
+      <p class="lede">Book a private consultation. Tell us what you’re looking for and we’ll have it ready, with tea.</p>
+      <% if (product) { %>
+        <div class="visit-piece"><span class="co-thumb velvet velvet-<%= velvetOf(product) %>"><%- art(product) %></span><span>You’d like to see the <b><%= product.name %></b></span></div>
+        <input type="hidden" name="product" value="<%= product.slug %>">
+      <% } %>
+      <div class="fields">
+        <label class="field"><span>Name</span><input name="name" required autocomplete="name" value="<%= form.name || '' %>"><%- include('partials/field-error', { field: 'name' }) %></label>
+        <label class="field"><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" value="<%= form.phone || '' %>" placeholder="+91"><%- include('partials/field-error', { field: 'phone' }) %></label>
+        <label class="field"><span>Preferred date</span><input name="date" type="date" value="<%= form.visitDate || '' %>" data-min-today><%- include('partials/field-error', { field: 'date' }) %></label>
+        <label class="field"><span>Interested in</span>
+          <select name="interest">
+            <% ['Bridal jewellery', 'Diamond jewellery', 'Gold jewellery', 'Try on a specific piece', 'Gold savings plan', 'Custom design', 'Old gold exchange'].forEach(function (o) { %>
+              <option <%= form.interest === o ? 'selected' : '' %>><%= o %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="field full"><span>Anything we should know? <em>(optional)</em></span><textarea name="message" rows="3"><%= form.message || '' %></textarea></label>
+      </div>
+      <button class="btn btn-gold">Request appointment</button>
+    <% } %>
+  </form>
+
+  <aside class="store-card">
+    <img class="store-photo" src="/img/site/showroom.jpg" alt="Inside the Ramdev Jewellers showroom" width="1800" height="1100" loading="lazy">
+    <dl>
+      <div><dt>Address</dt><dd><%= config.address %></dd></div>
+      <div><dt>Hours</dt><dd><%= config.hours %></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a></dd></div>
+    </dl>
+    <div class="hero-ctas">
+      <a href="<%= config.mapsUrl %>" target="_blank" rel="noopener" class="btn btn-line">Directions</a>
+      <% if (config.whatsapp) { %><a href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener" class="btn btn-gold">WhatsApp</a><% } %>
+    </div>
+  </aside>
+</section>
+<%- include('partials/footer') %>

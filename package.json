@@ -1,0 +1,30 @@
+{
+  "name": "ramdev-jewellers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ramdev Jewellers storefront: Express + EJS, Postgres (Supabase), Razorpay + UPI QR, deployable to Cloudflare Workers.",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=pg server.js",
+    "start": "NODE_ENV=production node server.js",
+    "build:views": "node scripts/build-views.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:import": "node scripts/import-catalogue.mjs",
+    "catalogue:sql": "node scripts/build-catalogue-sql.mjs",
+    "check": "node scripts/smoke-test.mjs",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}

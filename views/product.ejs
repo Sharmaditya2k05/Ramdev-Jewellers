@@ -1,0 +1,104 @@
+<%- include('partials/head') %>
+<% var b = priceOf(product); var vel = velvetOf(product); %>
+
+<section class="pdp">
+  <div class="pdp-gallery">
+    <div class="pdp-stage velvet velvet-<%= vel %>" data-zoom data-view="1">
+      <% if (product.imageUrl) { %><img class="art photo" src="<%= product.imageUrl %>" alt="<%= product.name %>"><% } else { %><%- art(product, 'art art-xl') %><% } %>
+      <span class="pdp-hint hide-sm">Hover to look closer</span>
+    </div>
+    <div class="pdp-thumbs" role="tablist" aria-label="Views">
+      <button type="button" class="on velvet velvet-<%= vel %>" data-view-btn="1" aria-label="Full view"><%- art(product) %></button>
+      <button type="button" class="velvet velvet-<%= vel %>" data-view-btn="2" aria-label="Close-up"><span class="thumb-zoom"><%- art(product) %></span></button>
+      <% if (!product.imageUrl) { %><button type="button" class="paper-thumb" data-view-btn="3" aria-label="On ivory"><%- art(product) %></button><% } %>
+    </div>
+  </div>
+
+  <div class="pdp-info">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop">Shop</a><span>/</span><a href="/shop/<%= product.category %>"><%= category ? category.name : product.category %></a></nav>
+    <% if (product.tag) { %><span class="chip"><%= product.tag %></span><% } %>
+    <h1 class="display pdp-name"><%= product.name %></h1>
+    <p class="pdp-meta"><%= metalName(product) %> · <%= product.weight %> g<% if (product.gem) { %> · <%= product.gem.charAt(0).toUpperCase() + product.gem.slice(1) %><% } %></p>
+
+    <div class="pdp-price">
+      <span class="pdp-amt" data-count="<%= b.total %>"><%= inr(b.total) %></span>
+      <span class="pdp-tax">Incl. 3% GST · at today’s <%= product.karat %> rate of <%= inr(b.rate) %>/g</span>
+    </div>
+
+    <p class="pdp-desc"><%= product.description %></p>
+
+    <form method="post" action="/cart/add" class="pdp-buy" data-cart-form>
+      <input type="hidden" name="id" value="<%= product.id %>">
+      <% if (product.sizes && product.sizes.length) { %>
+        <fieldset class="sizes">
+          <legend><%= product.category === 'bangles' ? 'Bangle size' : 'Ring size' %> <a href="/visit?product=<%= product.slug %>">Not sure? Get measured →</a></legend>
+          <% product.sizes.forEach(function (s, i) { %>
+            <label><input type="radio" name="size" value="<%= s %>" <%= i === Math.floor(product.sizes.length / 2) ? 'checked' : '' %>><span><%= s %></span></label>
+          <% }) %>
+        </fieldset>
+      <% } %>
+      <div class="pdp-ctas">
+        <button class="btn btn-gold" type="submit">Add to bag</button>
+        <button class="btn btn-line" type="submit" name="buy" value="1">Buy now</button>
+        <button class="round pdp-wish" type="button" data-wish="<%= product.slug %>" aria-label="Save to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      </div>
+    </form>
+
+    <div class="pdp-alt">
+      <% if (config.whatsapp) { %>
+        <a href="<%= waLink('Hello Ramdev Jewellers, I’m interested in the ' + product.name + ' (' + product.karat + ', ' + product.weight + ' g). ' + (config.siteUrl ? config.siteUrl + '/product/' + product.slug : '')) %>" target="_blank" rel="noopener" class="link-arrow">Ask on WhatsApp <span>→</span></a>
+      <% } %>
+      <a href="/visit?product=<%= product.slug %>" class="link-arrow">Try it at the showroom <span>→</span></a>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Purity</dt><dd><%= product.karat %> · <%= purity[product.karat] %></dd></div>
+      <div><dt>Gross weight</dt><dd><%= product.weight %> g</dd></div>
+      <div><dt>Metal</dt><dd><%= metalName(product).replace(product.karat + ' ', '') %></dd></div>
+      <div><dt>Stone</dt><dd><%= product.gem ? product.gem.charAt(0).toUpperCase() + product.gem.slice(1) : 'None' %></dd></div>
+      <div><dt>Hallmark</dt><dd>BIS<%= product.huid ? ' · HUID ' + product.huid : '' %></dd></div>
+      <div><dt>Making</dt><dd><%= product.making %>%</dd></div>
+    </dl>
+
+    <div class="acc">
+      <details open>
+        <summary>Price breakup</summary>
+        <table class="breakup">
+          <tr><td><%= product.karat %> gold · <%= product.weight %> g × <%= inr(b.rate) %></td><td><%= inr(b.metal) %></td></tr>
+          <tr><td>Making charges (<%= product.making %>%)</td><td><%= inr(b.making) %></td></tr>
+          <% if (b.stone) { %><tr><td>Certified stone value</td><td><%= inr(b.stone) %></td></tr><% } %>
+          <tr><td>GST (3%)</td><td><%= inr(b.gst) %></td></tr>
+          <tr class="t"><td>Total</td><td><%= inr(b.total) %></td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Exchange &amp; buyback</summary>
+        <p>Exchange this piece at any time at the prevailing gold rate. Making charges and GST are not refundable on exchange. Stone value is assessed against its certificate.</p>
+      </details>
+      <details>
+        <summary>Delivery &amp; collection</summary>
+        <p>Shipped fully insured in tamper-evident packaging, usually within 5–7 working days. You can also choose to collect from the showroom with photo ID.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<% if (related.length) { %>
+<section class="wrap related">
+  <div class="sec-top">
+    <div><p class="kicker">You may also love</p><h2 class="display">From the <em>same tray</em></h2></div>
+    <a href="/shop/<%= product.category %>" class="link-arrow">All <%= category ? category.name.toLowerCase() : '' %> <span>→</span></a>
+  </div>
+  <div class="grid grid-4">
+    <% related.forEach(function (p, i) { %><%- include('partials/product-card', { p: p, i: i }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.description,
+  sku: product.slug, brand: { '@type': 'Brand', name: 'Ramdev Jewellers' }, material: metalName(product),
+  offers: { '@type': 'Offer', priceCurrency: 'INR', price: b.total, availability: 'https://schema.org/InStock' }
+}).replace(/</g, '\\u003c') %></script>
+
+<%- include('partials/footer') %>

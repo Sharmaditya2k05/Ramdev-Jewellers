@@ -1,0 +1,32 @@
+# Copy to .dev.vars (used by both `npm run dev` and `wrangler dev`).
+# On Cloudflare, set secrets with: npx wrangler secret put NAME
+
+# ── Database (Supabase Postgres) ─────────────────────────────
+# Leave empty to run on the built-in demo catalogue (in-memory, resets on restart).
+# Supabase → Project Settings → Database → Connection string (URI, "Session pooler").
+DATABASE_URL=
+
+# ── Store details ────────────────────────────────────────────
+SITE_URL=http://localhost:3000
+STORE_PHONE=+91 00000 00000
+WHATSAPP_NUMBER=910000000000
+STORE_ADDRESS=Ramdev Jewellers, Main Market Road, Your City 000000
+STORE_HOURS=Open daily · 10:30 AM – 8:30 PM
+STORE_EMAIL=
+MAPS_URL=https://maps.google.com/?q=Ramdev+Jewellers
+
+# ── Razorpay (Dashboard → Account & Settings → API Keys) ─────
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+# ── Direct UPI QR ────────────────────────────────────────────
+UPI_VPA=
+UPI_PAYEE_NAME=Ramdev Jewellers
+# Orders above this total won't offer direct UPI (most banks cap UPI at ₹1,00,000/txn)
+UPI_MAX=100000
+
+# ── Admin (/admin) ───────────────────────────────────────────
+ADMIN_PASSWORD=
+# Long random string, e.g. `openssl rand -hex 32`
+SESSION_SECRET=

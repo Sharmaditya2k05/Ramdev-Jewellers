@@ -1,0 +1,38 @@
+</main>
+<% if (!admin) { %>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div class="ftr-brand">
+      <img src="/brand/logo-on-ivory.jpg" alt="Ramdev Jewellers" width="300" height="200" loading="lazy">
+      <form class="ftr-news" data-news>
+        <label for="news-email" class="kicker">New arrivals, first</label>
+        <div><input id="news-email" type="email" required placeholder="Your email"><button class="btn btn-gold btn-sm">Join</button></div>
+      </form>
+    </div>
+    <div>
+      <p class="kicker">Shop</p>
+      <% categories.forEach(function (c) { %><a href="/shop/<%= c.slug %>"><%= c.name %></a><% }) %>
+    </div>
+    <div>
+      <p class="kicker">Collections</p>
+      <% collections.forEach(function (c) { %><a href="/collections/<%= c.slug %>"><%= c.name %></a><% }) %>
+      <a href="/gold-rate">Gold Savings Plan</a>
+    </div>
+    <div>
+      <p class="kicker">Showroom</p>
+      <p><%= config.address %></p>
+      <p><%= config.hours %></p>
+      <p><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a></p>
+      <a href="/visit">Book an appointment →</a>
+    </div>
+  </div>
+  <div class="wrap ftr-legal">
+    <span>© <%= year %> Ramdev Jewellers</span>
+    <span>Prices include 3% GST and use today’s gold rate. Final price is fixed at checkout.</span>
+  </div>
+</footer>
+<% } %>
+<div class="toast" role="status" aria-live="polite" data-toast><i aria-hidden="true"></i><span></span></div>
+<script src="/js/app.js?v=3" defer></script>
+</body>
+</html>
