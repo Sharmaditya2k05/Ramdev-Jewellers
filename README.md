@@ -10,9 +10,9 @@ Editorial and quiet: ivory paper, ink and gold, with very large Cormorant Garamo
 - **Type:** Cormorant Garamond for headings and prices, Jost for text.
 - **Hero:** the headline runs through an arched photograph and inverts where it crosses it; on scroll the arch opens to a full-screen image.
 - **Curtain:** the full-screen menu's reveal is reused as the transition between pages.
-- **Homepage:** hero, running line of promises, category index with a photo that follows the cursor, bestsellers tray, full-width bridal photograph and suite, today's gold rate with an itemised bill, three collection "doors", a pinned four-step craft story, and the showroom.
+- **Homepage:** hero, running line of promises, category index beside a framed photo that changes with the row, bestsellers tray, full-width bridal photograph and suite, today's gold rate with an itemised bill, three collection "doors", a pinned four-step craft story, and the showroom.
 - **Motion:** driven by scroll or by the visitor's action; everything is switched off under `prefers-reduced-motion`.
-- **Photography:** real photos in `public/img/` (free Pexels stock; see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
+- **Photography:** real photos in `public/img/` (free Pexels and Unsplash stock; see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
 
 ## Run locally
 ```bash

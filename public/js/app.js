@@ -182,14 +182,16 @@
     }
   }
 
-  /* ── index: preview follows the cursor ───────────── */
-  if (fine && !reduce) {
-    $$('[data-ix]').forEach((row) => {
-      row.addEventListener('pointermove', (e) => {
-        const r = row.getBoundingClientRect();
-        row.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        row.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
+  /* ── index: the framed photo changes with the row ── */
+  {
+    const rows = $$('[data-ix]'), pics = $$('[data-ix-img]');
+    const pick = (n) => {
+      rows.forEach((r) => r.classList.toggle('on', r.dataset.ix === n));
+      pics.forEach((p) => p.classList.toggle('on', p.dataset.ixImg === n));
+    };
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => pick(row.dataset.ix));
+      row.addEventListener('focus', () => pick(row.dataset.ix));
     });
   }
 

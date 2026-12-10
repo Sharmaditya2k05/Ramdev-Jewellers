@@ -15,7 +15,7 @@
     <h1 class="skip">Ramdev Jewellers: gold that stays in the family</h1>
     <div class="hero-ink"><%- heroType(true) %><%- heroFoot(false) %></div>
     <div class="hero-win">
-      <img src="/img/site/hero-bride.jpg" alt="A bride wearing layered gold necklaces and bangles" width="1200" height="1500" fetchpriority="high">
+      <img src="/img/site/hero-bride.jpg" alt="A bride in a blush lehenga wearing a polki and emerald necklace set" width="1200" height="1500" fetchpriority="high">
       <%- heroType(true) %><%- heroFoot(true) %>
     </div>
     <span class="hero-cue" aria-hidden="true">Scroll</span>
@@ -36,17 +36,26 @@
       <h2 class="big lu" data-reveal><span>Find your piece</span></h2>
       <p class="lede">Six kinds of jewellery, every one hallmarked. Start with what you have in mind.</p>
     </div>
-    <ul class="index">
-      <% categories.forEach(function (c, i) { %>
-        <li><a href="/shop/<%= c.slug %>" class="ix-row" data-ix>
-          <span class="ix-num">0<%= i + 1 %></span>
-          <span class="ix-name"><%= c.name %></span>
-          <span class="ix-blurb"><%= c.blurb %></span>
-          <span class="ix-count"><%= counts[c.slug] || 0 %> designs</span>
-          <span class="ix-pic"><img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy"></span>
-        </a></li>
-      <% }) %>
-    </ul>
+    <div class="ix-grid">
+      <ul class="index">
+        <% categories.forEach(function (c, i) { %>
+          <li><a href="/shop/<%= c.slug %>" class="ix-row<%= i === 0 ? ' on' : '' %>" data-ix="<%= i %>">
+            <span class="ix-num">0<%= i + 1 %></span>
+            <span class="ix-text">
+              <span class="ix-name"><%= c.name %></span>
+              <span class="ix-blurb"><%= c.blurb %></span>
+            </span>
+            <span class="ix-count"><%= counts[c.slug] || 0 %> designs</span>
+            <span class="ix-pic"><img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy"></span>
+          </a></li>
+        <% }) %>
+      </ul>
+      <div class="ix-frame" aria-hidden="true">
+        <% categories.forEach(function (c, i) { %>
+          <img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy" data-ix-img="<%= i %>"<%- i === 0 ? ' class="on"' : '' %>>
+        <% }) %>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -139,7 +148,7 @@
   <div class="wrap">
     <div class="sec-row"><h2 class="big lu" data-reveal><span>Three ways to <em>wear gold</em></span></h2></div>
     <div class="doors">
-      <% var collImg = { 'bridal': 'bridal-portrait', 'everyday-diamonds': 'display', 'heritage': 'counter' }; %>
+      <% var collImg = { 'bridal': 'door-bridal', 'everyday-diamonds': 'door-diamonds', 'heritage': 'door-heritage' }; %>
       <% collections.forEach(function (c) { %>
         <a href="/collections/<%= c.slug %>" class="door">
           <span class="door-img"><img src="/img/site/<%= collImg[c.slug] || 'collection' %>.jpg" alt="" loading="lazy"></span>
