@@ -66,23 +66,89 @@
   const observe = (root = document) => $$('[data-reveal]:not(.in)', root).forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
   observe();
 
-  /* ── craft: four steps, advancing while on screen ── */
-  const craft = $('[data-craft]');
-  if (craft) {
-    const btns = $$('button', craft);
-    const imgs = $$('[data-craft-photos] img');
-    let at = 0, timer, visible = false;
-    const show = (n) => {
-      at = n;
-      btns.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
-      imgs.forEach((im, i) => im.classList.toggle('on', i === n));
-      clearTimeout(timer);
-      if (visible && !reduce) timer = setTimeout(() => show((at + 1) % btns.length), 4200);
+  /* ── curtain between pages (the menu's reveal) ─── */
+  const curtain = $('[data-curtain]');
+  if (curtain && !reduce) {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target === '_blank' || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      e.preventDefault();
+      curtain.classList.add('leaving');
+      setTimeout(() => { location.href = url.href; }, 480);
+    });
+    addEventListener('pageshow', (e) => { if (e.persisted) curtain.classList.remove('leaving'); });
+  }
+
+  /* ── scroll-driven: hero window + parallax ───────── */
+  const hero = $('[data-hero]');
+  const par = $$('[data-parallax]');
+  if (!reduce && (hero || par.length)) {
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    let tick = false;
+    const frame = () => {
+      tick = false;
+      const vh = innerHeight;
+      if (hero) {
+        const span = hero.offsetHeight - vh;
+        const t = Math.min(1, Math.max(0, scrollY / (span * 0.82)));
+        hero.style.setProperty('--p', ease(t).toFixed(4));
+      }
+      par.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const mid = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.transform = `translate3d(0, ${(mid * -9).toFixed(2)}%, 0)`;
+      });
     };
-    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { visible = en.isIntersecting; show(at); }, { threshold: 0.3 }).observe(craft);
+    const onS = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', onS, { passive: true });
+    addEventListener('resize', onS);
+    frame();
+  }
+
+  /* ── today's gold: switch purity, the figure rolls ─ */
+  const goldNum = $('[data-gold-num]');
+  if (goldNum) {
+    const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    let cur = Number(goldNum.textContent.replace(/\D/g, '')) || 0, raf;
+    const roll = (to) => {
+      cancelAnimationFrame(raf);
+      if (reduce) { cur = to; goldNum.textContent = fmt(to); return; }
+      const from = cur, t0 = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / 900), k = 1 - Math.pow(1 - t, 4);
+        cur = from + (to - from) * k;
+        goldNum.textContent = fmt(cur);
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    $$('[data-gold-tab]').forEach((b) => b.addEventListener('click', () => {
+      $$('[data-gold-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      roll(Number(b.dataset.goldTab));
+    }));
+    if ('IntersectionObserver' in window && !reduce) {
+      const final = cur;
+      const o = new IntersectionObserver(([en]) => { if (en.isIntersecting) { o.disconnect(); cur = final * 0.9; roll(final); } }, { threshold: 0.6 });
+      o.observe(goldNum);
     }
+  }
+
+  /* ── craft: the pinned photograph follows the step in view ── */
+  const craft = $('[data-craft]');
+  if (craft && 'IntersectionObserver' in window) {
+    const steps = $$('[data-craft-step]', craft);
+    const imgs = $$('.craft-pin img', craft);
+    const o = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const n = steps.indexOf(en.target);
+      steps.forEach((s, i) => s.classList.toggle('on', i === n));
+      imgs.forEach((im, i) => im.classList.toggle('on', i === n));
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => o.observe(s));
   }
 
   /* ── the tray: drag to scroll, arrows, progress ─── */

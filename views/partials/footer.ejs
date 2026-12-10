@@ -1,12 +1,9 @@
 </main>
 <% if (!admin) { %>
 <footer class="ftr dark">
-  <div class="wrap ftr-top">
-    <img src="/brand/logo-gold.png" alt="Ramdev Jewellers" width="1200" height="800" loading="lazy">
-    <p lang="hi">शुद्ध सोना, सच्चा दाम</p>
-  </div>
   <div class="wrap ftr-grid">
     <div>
+      <p class="ftr-lead">Hallmarked gold and certified diamonds, priced in the open.</p>
       <form class="ftr-news" data-news>
         <label for="news-email" class="kicker">New designs, first</label>
         <div><input id="news-email" type="email" required placeholder="Your email"><button class="btn btn-gold btn-sm">Join the list</button></div>
@@ -34,9 +31,10 @@
     <span>© <%= year %> Ramdev Jewellers</span>
     <span>Prices include 3% GST and use today’s gold rate. The final price is fixed at checkout.</span>
   </div>
+  <p class="ftr-word" aria-hidden="true">Ramdev</p>
 </footer>
 <% } %>
 <div class="toast" role="status" aria-live="polite" data-toast><i aria-hidden="true"></i><span></span></div>
-<script src="/js/app.js?v=4" defer></script>
+<script src="/js/app.js?v=5" defer></script>
 </body>
 </html>

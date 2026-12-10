@@ -4,13 +4,14 @@ Online showroom and shop for Ramdev Jewellers. Prices are worked out live from t
 
 **Stack:** Express 5 + EJS · Supabase Postgres · Vercel or Cloudflare Workers · Razorpay + UPI QR
 
-## Design: "The Velvet Box"
-The site borrows from the inside of a jewellery box: ivory paper, a deep ruby lining and real gold, all taken from the logo.
-- **Palette:** ivory `#fbf6ee`, ruby-maroon `#5b0f23` / `#3b0916`, gold `#e2bb68` for graphics and `#8a5a14` for small text.
-- **Type:** Cormorant Garamond for headings and prices, Manrope for text, Noto Serif Devanagari for the Hindi line.
-- **Shapes:** portraits and category photos sit in arched frames; one marquise ornament marks section headings.
-- **Motion:** one easing curve, a single hero entrance and quiet reveals. The full-screen menu and its opening reveal are unchanged.
-- **Homepage:** maroon hero with today's rate along its base, category arches, bestsellers tray, pinned bridal portrait, collections, an itemised bill for a real piece, the four craft steps, and the showroom.
+## Design: "The Atelier"
+Editorial and quiet: ivory paper, ink and gold, with very large Cormorant Garamond type and photographs in arched frames.
+- **Palette:** ivory `#f8f4ec`, ink `#1d1512`, gold `#d9b56a` (graphics) and `#8a6535` (small text), a ruby accent `#8e1230` from the logo.
+- **Type:** Cormorant Garamond for headings and prices, Jost for text.
+- **Hero:** the headline runs through an arched photograph and inverts where it crosses it; on scroll the arch opens to a full-screen image.
+- **Curtain:** the full-screen menu's reveal is reused as the transition between pages.
+- **Homepage:** hero, running line of promises, category index with a photo that follows the cursor, bestsellers tray, full-width bridal photograph and suite, today's gold rate with an itemised bill, three collection "doors", a pinned four-step craft story, and the showroom.
+- **Motion:** driven by scroll or by the visitor's action; everything is switched off under `prefers-reduced-motion`.
 - **Photography:** real photos in `public/img/` (free Pexels stock; see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
 
 ## Run locally
