@@ -1,12 +1,15 @@
 </main>
 <% if (!admin) { %>
-<footer class="ftr">
+<footer class="ftr dark">
+  <div class="wrap ftr-top">
+    <img src="/brand/logo-gold.png" alt="Ramdev Jewellers" width="1200" height="800" loading="lazy">
+    <p lang="hi">शुद्ध सोना, सच्चा दाम</p>
+  </div>
   <div class="wrap ftr-grid">
-    <div class="ftr-brand">
-      <img src="/brand/logo-on-ivory.jpg" alt="Ramdev Jewellers" width="300" height="200" loading="lazy">
+    <div>
       <form class="ftr-news" data-news>
-        <label for="news-email" class="kicker">New arrivals, first</label>
-        <div><input id="news-email" type="email" required placeholder="Your email"><button class="btn btn-gold btn-sm">Join</button></div>
+        <label for="news-email" class="kicker">New designs, first</label>
+        <div><input id="news-email" type="email" required placeholder="Your email"><button class="btn btn-gold btn-sm">Join the list</button></div>
       </form>
     </div>
     <div>
@@ -16,23 +19,24 @@
     <div>
       <p class="kicker">Collections</p>
       <% collections.forEach(function (c) { %><a href="/collections/<%= c.slug %>"><%= c.name %></a><% }) %>
-      <a href="/gold-rate">Gold Savings Plan</a>
+      <a href="/gold-rate">Gold savings plan</a>
+      <a href="/our-story">Our craft</a>
     </div>
     <div>
       <p class="kicker">Showroom</p>
       <p><%= config.address %></p>
       <p><%= config.hours %></p>
       <p><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a></p>
-      <a href="/visit">Book an appointment →</a>
+      <a href="/visit">Book an appointment</a>
     </div>
   </div>
   <div class="wrap ftr-legal">
     <span>© <%= year %> Ramdev Jewellers</span>
-    <span>Prices include 3% GST and use today’s gold rate. Final price is fixed at checkout.</span>
+    <span>Prices include 3% GST and use today’s gold rate. The final price is fixed at checkout.</span>
   </div>
 </footer>
 <% } %>
 <div class="toast" role="status" aria-live="polite" data-toast><i aria-hidden="true"></i><span></span></div>
-<script src="/js/app.js?v=3" defer></script>
+<script src="/js/app.js?v=4" defer></script>
 </body>
 </html>

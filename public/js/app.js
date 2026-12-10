@@ -66,6 +66,25 @@
   const observe = (root = document) => $$('[data-reveal]:not(.in)', root).forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
   observe();
 
+  /* ── craft: four steps, advancing while on screen ── */
+  const craft = $('[data-craft]');
+  if (craft) {
+    const btns = $$('button', craft);
+    const imgs = $$('[data-craft-photos] img');
+    let at = 0, timer, visible = false;
+    const show = (n) => {
+      at = n;
+      btns.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
+      imgs.forEach((im, i) => im.classList.toggle('on', i === n));
+      clearTimeout(timer);
+      if (visible && !reduce) timer = setTimeout(() => show((at + 1) % btns.length), 4200);
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; show(at); }, { threshold: 0.3 }).observe(craft);
+    }
+  }
+
   /* ── the tray: drag to scroll, arrows, progress ─── */
   const tray = $('[data-tray]');
   if (tray) {
@@ -252,7 +271,7 @@
       if (!window.Razorpay) { toast('Loading secure checkout…'); setTimeout(open, 600); return; }
       const rzp = new window.Razorpay({
         key: opts.key, amount: opts.amount, currency: 'INR', name: opts.name, description: opts.description,
-        order_id: opts.orderId, image: '/favicon.png', prefill: opts.prefill, theme: { color: '#B8893E' },
+        order_id: opts.orderId, image: '/favicon.png', prefill: opts.prefill, theme: { color: '#5B0F23' },
         handler: (r) => {
           form.razorpay_payment_id.value = r.razorpay_payment_id;
           form.razorpay_order_id.value = r.razorpay_order_id;

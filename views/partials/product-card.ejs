@@ -3,13 +3,14 @@
   <a href="/product/<%= p.slug %>" class="pc-stage velvet velvet-<%= velvetOf(p) %>" aria-label="<%= p.name %>">
     <% if (p.tag) { %><span class="pc-tag"><%= p.tag %></span><% } %>
     <% if (p.imageUrl) { %><img class="art" src="<%= p.imageUrl %>" alt="<%= p.name %>" loading="lazy"><% } else { %><%- art(p) %><% } %>
+    <span class="pc-view" aria-hidden="true">View details</span>
   </a>
   <button class="pc-wish" type="button" data-wish="<%= p.slug %>" aria-label="Save <%= p.name %> to wishlist" aria-pressed="false">
     <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
   </button>
   <div class="pc-meta">
     <a href="/product/<%= p.slug %>" class="pc-name"><%= p.name %></a>
-    <span class="pc-spec"><%= metalName(p) %> · <%= p.weight %> g</span>
+    <span class="pc-spec"><%= metalName(p) %>, <%= p.weight %> g</span>
     <span class="pc-price"><%= inr(b.total) %></span>
   </div>
 </article>

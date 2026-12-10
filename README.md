@@ -4,14 +4,13 @@ Online showroom and shop for Ramdev Jewellers. Prices are worked out live from t
 
 **Stack:** Express 5 + EJS · Supabase Postgres · Vercel or Cloudflare Workers · Razorpay + UPI QR
 
-## Design: "Linen & Gold"
-Calm, natural and editorial, deliberately unlike the other sites:
-- **Palette:** warm linen and cream, deep espresso text, antique-gold accents.
-- **Backdrops:** each piece sits on a soft studio backdrop that suits its stone (blush for ruby, sage for emerald, mist for sapphire, stone for diamond, sand for pearl), lit like daylight product photography.
-- **Type:** Cormorant Garamond with Jost.
-- **Motion:** slow and quiet; there are no flashing or decorative effects.
-- **Homepage:** centred logo hero, a scrolling tray of pieces, a typographic category index, a bridal split panel, today's rate table and a showroom invitation.
-- **Product pages:** sticky photo gallery with zoom and a transparent price breakup (metal + making + stone + GST).
+## Design: "The Velvet Box"
+The site borrows from the inside of a jewellery box: ivory paper, a deep ruby lining and real gold, all taken from the logo.
+- **Palette:** ivory `#fbf6ee`, ruby-maroon `#5b0f23` / `#3b0916`, gold `#e2bb68` for graphics and `#8a5a14` for small text.
+- **Type:** Cormorant Garamond for headings and prices, Manrope for text, Noto Serif Devanagari for the Hindi line.
+- **Shapes:** portraits and category photos sit in arched frames; one marquise ornament marks section headings.
+- **Motion:** one easing curve, a single hero entrance and quiet reveals. The full-screen menu and its opening reveal are unchanged.
+- **Homepage:** maroon hero with today's rate along its base, category arches, bestsellers tray, pinned bridal portrait, collections, an itemised bill for a real piece, the four craft steps, and the showroom.
 - **Photography:** real photos in `public/img/` (free Pexels stock; see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
 
 ## Run locally

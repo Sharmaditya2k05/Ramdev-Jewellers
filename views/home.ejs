@@ -1,33 +1,31 @@
 <%- include('partials/head') %>
 
-<!-- ═════════ HERO · editorial split with photography ═════════ -->
-<section class="hero2">
-  <div class="hero2-copy">
-    <p class="kicker" data-rise>Fine jewellery · BIS hallmarked · Certified diamonds</p>
-    <h1 class="display" data-rise style="--d:1">Jewellery for the moments <em>you’ll pass on</em></h1>
-    <p class="lede" data-rise style="--d:2">Hallmarked 22K gold, certified diamonds and bridal sets made by hand. Every price is worked out from today’s gold rate, with the full breakup shown.</p>
-    <div class="hero-ctas" data-rise style="--d:3">
-      <a href="/shop" class="btn btn-gold">Shop the collection</a>
-      <a href="/collections/bridal" class="btn btn-line">Explore bridal</a>
+<!-- ═════════ HERO · the open box ═════════ -->
+<section class="hero3 dark">
+  <svg class="hero3-sweep" viewBox="0 0 980 760" aria-hidden="true" data-draw data-reveal>
+    <path pathLength="1" d="M40 700C180 420 420 300 640 330c170 24 250 150 190 260-56 102-230 96-262-16C530 440 700 180 940 60"/>
+  </svg>
+  <div class="wrap hero3-in">
+    <div class="hero3-copy">
+      <h1 data-rise>Gold that stays <em>in the family.</em></h1>
+      <p class="hero3-hi" lang="hi" data-rise style="--d:1">शुद्ध सोना, सच्चा दाम।</p>
+      <p class="lede" data-rise style="--d:2">Hallmarked 22K gold, certified diamonds and bridal sets finished by hand. Every price is worked out from today’s gold rate, and you see the full breakup before you buy.</p>
+      <div class="hero-ctas" data-rise style="--d:3">
+        <a href="/shop" class="btn btn-gold">Shop the collection</a>
+        <a href="/visit" class="btn btn-line">Book a showroom visit</a>
+      </div>
     </div>
-    <dl class="hero2-facts" data-rise style="--d:4">
-      <div><dt>22K today</dt><dd><%= inr(rates['22K']) %><small>/g</small></dd></div>
-      <div><dt>Hallmark</dt><dd>BIS · HUID</dd></div>
-      <div><dt>Delivery</dt><dd>Insured</dd></div>
-    </dl>
+    <figure class="hero3-photo arch-line" data-rise style="--d:1">
+      <div class="arch"><img src="/img/site/hero-bride.jpg" alt="A bride wearing layered gold necklaces and bangles" width="1200" height="1500" fetchpriority="high"></div>
+    </figure>
   </div>
-  <figure class="hero2-photo">
-    <img src="/img/site/hero-bride.jpg" alt="A bride wearing layered gold necklaces and bangles" width="1200" height="1500" fetchpriority="high">
-  </figure>
-</section>
-
-<!-- ═════════ TRUST STRIP ═════════ -->
-<section class="trust" aria-label="Our promises">
-  <div class="wrap trust-in">
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg><span><b>BIS hallmarked</b>HUID on every gold piece</span></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 5-9 13L3 8l3-5z"/><path d="M3 8h18M9 3l3 5 3-5M12 8v13"/></svg><span><b>Certified diamonds</b>Independent lab reports</span></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span><b>Lifetime exchange</b>At the prevailing gold rate</span></div>
-    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Insured delivery</b>Or collect at the showroom</span></div>
+  <div class="rates">
+    <dl class="wrap rates-in" aria-label="Today’s gold rate per gram">
+      <div class="rates-label"><b>Today’s gold rate</b><span>Per gram, updated <%= fmtDateTime(ratesUpdated) %> IST</span></div>
+      <% ['24K','22K','18K','14K'].forEach(function (k) { %>
+        <div class="rate"><dt><%= k %> gold</dt><dd><%= inr(rates[k]) %><small> /g</small></dd></div>
+      <% }) %>
+    </dl>
   </div>
 </section>
 
@@ -35,8 +33,7 @@
 <section class="cats-sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Shop by category</p>
-      <h2 class="display">Find your <em>piece</em></h2>
+      <h2 class="display">What are you looking for?</h2>
     </div>
     <ul class="cats">
       <% categories.forEach(function (c, i) { %>
@@ -62,7 +59,7 @@
     <div class="tray-ctrl">
       <button type="button" class="round" data-tray-prev aria-label="Previous pieces">←</button>
       <button type="button" class="round" data-tray-next aria-label="Next pieces">→</button>
-      <a href="/shop" class="link-arrow">View all <span>→</span></a>
+      <a href="/shop" class="link-arrow">View all jewellery</a>
     </div>
   </div>
   <div class="tray" data-tray>
@@ -74,22 +71,28 @@
 </section>
 
 <!-- ═════════ BRIDAL ═════════ -->
-<section class="split" id="bridal">
-  <figure class="split-photo">
-    <img src="/img/site/bridal-portrait.jpg" alt="A bride in a kundan maang tikka, choker and jhumkas" width="1100" height="1375" loading="lazy">
-  </figure>
-  <div class="split-copy paper">
-    <p class="kicker">The Bridal Trousseau</p>
-    <h2 class="display">Made for the <em>biggest day</em></h2>
-    <p class="lede">Rani haars, temple jhumkas, kangans and mangalsutras in 22K gold, finished by hand and sized for you in our showroom.</p>
-    <ul class="bridal-list">
-      <% bridal.slice(0, 5).forEach(function (p) { %>
-        <li><a href="/product/<%= p.slug %>"><span class="bl-thumb"><%- art(p) %></span><span class="bl-name"><%= p.name %></span><span><%= inr(priceOf(p).total) %></span></a></li>
-      <% }) %>
-    </ul>
-    <div class="split-ctas">
-      <a href="/collections/bridal" class="btn btn-dark">Explore bridal</a>
-      <a href="/visit" class="link-arrow">Book a bridal consultation <span>→</span></a>
+<section class="bridal dark" id="bridal">
+  <div class="wrap bridal-in">
+    <figure class="bridal-photo arch-line">
+      <div class="arch"><img src="/img/site/bridal-portrait.jpg" alt="A bride in a kundan maang tikka, choker and jhumkas" width="1100" height="1375" loading="lazy"></div>
+    </figure>
+    <div class="bridal-copy">
+      <p class="kicker">The Bridal Trousseau</p>
+      <h2 class="display">Made for the <em>biggest day</em></h2>
+      <p class="lede">Rani haars, temple jhumkas, kangans and mangalsutras in 22K gold, finished by hand and sized for you in our showroom.</p>
+      <ul class="bridal-list">
+        <% bridal.slice(0, 5).forEach(function (p) { %>
+          <li><a href="/product/<%= p.slug %>">
+            <span class="bl-thumb"><%- art(p) %></span>
+            <span class="bl-name"><%= p.name %><small><%= metalName(p) %>, <%= p.weight %> g</small></span>
+            <span class="bl-price"><%= inr(priceOf(p).total) %></span>
+          </a></li>
+        <% }) %>
+      </ul>
+      <div class="split-ctas">
+        <a href="/collections/bridal" class="btn btn-gold">See the bridal collection</a>
+        <a href="/visit" class="link-arrow">Book a bridal consultation</a>
+      </div>
     </div>
   </div>
 </section>
@@ -98,7 +101,6 @@
 <section class="colls-sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Collections</p>
       <h2 class="display">Three ways to <em>wear gold</em></h2>
     </div>
     <div class="colls">
@@ -109,7 +111,7 @@
           <span class="coll-body">
             <span class="coll-name"><%= c.name %></span>
             <span class="coll-blurb"><%= c.blurb %></span>
-            <span class="link-arrow">Discover <span>→</span></span>
+            <span class="link-arrow">See the collection</span>
           </span>
         </a>
       <% }) %>
@@ -117,59 +119,89 @@
   </div>
 </section>
 
-<!-- ═════════ TODAY'S RATE ═════════ -->
-<section class="board-sec">
-  <div class="wrap board-grid">
-    <div>
-      <p class="kicker">Today at Ramdev</p>
-      <h2 class="display">The rate, <em>in plain sight</em></h2>
-      <p class="lede">Every price on this site is worked out live: gold value at today’s rate, plus making charges, certified stone value and 3% GST. You see the full breakup on every piece.</p>
-      <a href="/gold-rate" class="btn btn-line">Estimator &amp; savings plan</a>
+<!-- ═════════ HOW A PRICE IS MADE ═════════ -->
+<% var bp = featured.find(function (p) { return p.stone; }) || featured[0]; %>
+<% if (bp) { var bb = priceOf(bp); %>
+<section class="bill-sec">
+  <div class="wrap bill-grid">
+    <div class="bill-copy">
+      <p class="kicker">Honest pricing</p>
+      <h2 class="display">Every rupee, <em>accounted for</em></h2>
+      <p class="lede">We don’t quote a round figure. Each price is the gold value at today’s rate, plus making charges, the certified stone value and 3% GST. This is the bill for one of our bestsellers, exactly as you would receive it.</p>
+      <a href="/gold-rate" class="btn btn-line">Estimate any piece</a>
     </div>
-    <div class="board" aria-label="Gold rates per gram">
-      <% ['24K','22K','18K','14K'].forEach(function (k) { %>
-        <div class="board-row">
-          <span class="board-k"><%= k %></span>
-          <span class="flaps" aria-label="<%= inr(rates[k]) %> per gram"><b><%= Math.round(rates[k] || 0).toLocaleString('en-IN') %></b></span>
-          <span class="board-u">₹ / g</span>
-        </div>
-      <% }) %>
-      <p class="board-note">Updated <%= fmtDateTime(ratesUpdated) %> IST · <%= storeKind === 'memory' ? 'demo rates' : 'set by the showroom' %></p>
+    <div class="bill">
+      <a class="bill-piece" href="/product/<%= bp.slug %>">
+        <span class="bl-thumb"><%- art(bp) %></span>
+        <span><b><%= bp.name %></b><span><%= metalName(bp) %>, <%= bp.weight %> g</span></span>
+      </a>
+      <div class="bill-bar" data-reveal aria-hidden="true">
+        <i style="--w:<%= bb.metal %>;--c:#c9a45c;--n:0"></i>
+        <i style="--w:<%= bb.making %>;--c:#8a5a14;--n:1"></i>
+        <% if (bb.stone) { %><i style="--w:<%= bb.stone %>;--c:#5b0f23;--n:2"></i><% } %>
+        <i style="--w:<%= bb.gst %>;--c:#b9ab98;--n:3"></i>
+      </div>
+      <table>
+        <tr><td style="--c:#c9a45c"><%= bp.karat %> gold, <%= bp.weight %> g × <%= inr(bb.rate) %></td><td><%= inr(bb.metal) %></td></tr>
+        <tr><td style="--c:#8a5a14">Making charges (<%= bp.making %>%)</td><td><%= inr(bb.making) %></td></tr>
+        <% if (bb.stone) { %><tr><td style="--c:#5b0f23">Certified stone value</td><td><%= inr(bb.stone) %></td></tr><% } %>
+        <tr><td style="--c:#b9ab98">GST (3%)</td><td><%= inr(bb.gst) %></td></tr>
+        <tr class="t"><td>You pay</td><td><%= inr(bb.total) %></td></tr>
+      </table>
+      <p class="bill-note">Worked out at today’s <%= bp.karat %> rate<%= storeKind === 'memory' ? ' (demo rates)' : '' %>. The price is fixed when you place the order.</p>
     </div>
   </div>
 </section>
+<% } %>
 
 <!-- ═════════ CRAFT ═════════ -->
 <section class="craft">
   <div class="wrap craft-in">
-    <figure class="craft-photo"><img src="/img/site/craft.jpg" alt="A goldsmith shaping a ring by hand at the bench" width="1000" height="1250" loading="lazy"></figure>
+    <figure class="craft-photo" data-craft-photos>
+      <img class="on" src="/img/site/step-1.jpg" alt="A jeweller at the bench, working under a lamp" loading="lazy">
+      <img src="/img/site/step-2.jpg" alt="Hands filing a gold ring" loading="lazy">
+      <img src="/img/site/step-3.jpg" alt="A gold cluster ring set with diamonds" loading="lazy">
+      <img src="/img/site/step-4.jpg" alt="Finished pieces on display" loading="lazy">
+    </figure>
     <div class="craft-copy">
       <p class="kicker">Our craft</p>
-      <h2 class="display">Made by hand, <em>checked by eye</em></h2>
-      <p class="lede">Every piece is shaped, set and polished by our karigars, then tested for purity and hallmarked before it reaches you. Ask us anything about how it was made.</p>
-      <ul class="craft-points">
-        <li><b>01</b><span>Gold is assayed and BIS hallmarked with a unique HUID.</span></li>
-        <li><b>02</b><span>Stones are hand-set and described honestly: natural, treated or lab-grown.</span></li>
-        <li><b>03</b><span>Every bill shows the gold weight, purity, making charge and stone details.</span></li>
-      </ul>
-      <a href="/our-story" class="link-arrow">Read our story <span>→</span></a>
+      <h2 class="display">From sketch <em>to heirloom</em></h2>
+      <ol class="craft-steps" data-craft>
+        <li><button type="button" class="on" aria-pressed="true"><b>1</b><strong>Drawn</strong><span><i>Every design begins as a pencil sketch, drawing on lotus, temple and Mughal motifs.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>2</b><strong>Cast</strong><span><i>Gold is alloyed to the exact karat, cast, then filed and polished by hand.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>3</b><strong>Set</strong><span><i>Each certified stone is placed by eye and by hand, prong by prong.</i></span></button></li>
+        <li><button type="button" aria-pressed="false"><b>4</b><strong>Hallmarked</strong><span><i>The piece is assayed and BIS hallmarked with its own HUID, so its purity can be checked for life.</i></span></button></li>
+      </ol>
+      <a href="/our-story" class="link-arrow">Read how we work</a>
     </div>
   </div>
 </section>
 
+<!-- ═════════ PROMISES ═════════ -->
+<section class="vows" aria-label="Our promises">
+  <div class="wrap vows-in">
+    <div><b>BIS hallmarked</b><span>A HUID on every gold piece</span></div>
+    <div><b>Certified diamonds</b><span>Independent lab reports</span></div>
+    <div><b>Lifetime exchange</b><span>At the prevailing gold rate</span></div>
+    <div><b>Insured delivery</b><span>Or collect at the showroom</span></div>
+  </div>
+</section>
+
 <!-- ═════════ VISIT ═════════ -->
-<section class="visit2">
-  <img class="visit2-bg" src="/img/site/showroom.jpg" alt="" width="1800" height="1100" loading="lazy">
-  <div class="wrap visit2-in">
-    <div class="visit2-card">
-      <p class="kicker">Visit the showroom</p>
-      <h2 class="display">Come, <em>try it on.</em></h2>
-      <p class="lede"><%= config.address %><br><%= config.hours %></p>
-      <div class="hero-ctas">
-        <a href="/visit" class="btn btn-gold">Book an appointment</a>
-        <a href="<%= config.mapsUrl %>" class="btn btn-line" target="_blank" rel="noopener">Get directions</a>
-      </div>
+<section class="visit3">
+  <figure class="visit3-photo"><img src="/img/site/showroom.jpg" alt="Inside the Ramdev Jewellers showroom" width="1800" height="1100" loading="lazy"></figure>
+  <div class="visit3-copy">
+    <h2 class="display">Come and <em>try it on</em></h2>
+    <p class="lede">Tell us what you would like to see and we will have it ready, with tea.</p>
+    <dl>
+      <div><dt>Address</dt><dd><%= config.address %></dd></div>
+      <div><dt>Hours</dt><dd><%= config.hours %></dd></div>
+    </dl>
+    <div class="hero-ctas">
+      <a href="/visit" class="btn btn-gold">Book an appointment</a>
+      <a href="<%= config.mapsUrl %>" class="btn btn-line" target="_blank" rel="noopener">Get directions</a>
     </div>
+    <% if (config.whatsapp) { %><a class="link-arrow" href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener">Or message us on WhatsApp</a><% } %>
   </div>
 </section>
 
