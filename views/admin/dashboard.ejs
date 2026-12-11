@@ -1,39 +1,42 @@
 <%- include('../partials/head') %>
 <div class="adm-wrap">
   <% if (notice) { %><p class="adm-ok"><%= notice %></p><% } %>
+  <h1 class="adm-h1">Today <small><%= fmtDate(new Date()) %></small></h1>
   <div class="adm-stats">
-    <a href="/admin/orders?status=verifying" class="<%= stats.verifying ? 'hot' : '' %>"><b><%= stats.verifying %></b><span>UPI payments to verify</span></a>
-    <a href="/admin/orders?status=paid"><b><%= stats.toShip %></b><span>Paid, to dispatch</span></a>
-    <a href="#appointments"><b><%= stats.newAppointments %></b><span>New appointments</span></a>
-    <a href="/admin/orders"><b><%= inr(stats.revenue) %></b><span>Paid revenue (<%= stats.orders %> orders)</span></a>
+    <a href="/admin/orders"><b><%= stats.orders %></b><span class="lbl">Orders</span></a>
+    <a href="/admin/orders?status=verifying" class="<%= stats.verifying ? 'hot' : '' %>"><b><%= stats.verifying %></b><span class="lbl">UPI to verify</span></a>
+    <a href="/admin/orders?status=paid"><b><%= stats.toShip %></b><span class="lbl">To dispatch</span></a>
+    <a href="#appointments"><b><%= stats.newAppointments %></b><span class="lbl">New appointments</span></a>
   </div>
+  <p class="adm-muted">Paid revenue so far: <%= inr(stats.revenue) %>.</p>
 
-  <div class="adm-cols">
-    <section class="adm-card">
-      <h2>Today’s metal rates <small>updated <%= fmtDateTime(ratesUpdated) %></small></h2>
+  <div class="adm-cols adm-cols-rule">
+    <section id="rates">
+      <h2>Gold rates</h2>
       <form method="post" action="/admin/rates" class="adm-rates">
         <% karats.concat(['SILVER']).forEach(function (k) { %>
-          <label class="adm-field"><span><%= k === 'SILVER' ? 'Silver' : k %> ₹/g</span><input name="<%= k %>" inputmode="decimal" value="<%= rates[k] || '' %>"></label>
+          <label class="adm-rate"><span><%= k === 'SILVER' ? 'Silver' : k %> <small>(per gram)</small></span><input name="<%= k %>" inputmode="decimal" value="<%= rates[k] || '' %>" aria-label="<%= k %> rate per gram"></label>
         <% }) %>
         <label class="adm-check"><input type="checkbox" name="derive" value="1"> Work out 22K, 18K and 14K from 24K (×0.916, ×0.75, ×0.585)</label>
-        <button class="adm-btn">Update rates</button>
+        <button class="adm-btn">Update</button>
       </form>
-      <p class="adm-muted">Every product price on the site is recalculated from these immediately.</p>
+      <p class="adm-muted">Updated <%= fmtDateTime(ratesUpdated) %>. Every price on the site is recalculated from these immediately.</p>
     </section>
 
-    <section class="adm-card">
-      <h2>Recent orders <a href="/admin/orders">All →</a></h2>
+    <section>
+      <h2>Recent orders <a class="lnk" href="/admin/orders">All orders</a></h2>
       <% if (!orders.length) { %><p class="adm-muted">No orders yet.</p><% } else { %>
       <table class="adm-table">
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Placed</th></tr>
         <% orders.forEach(function (o) { %>
-          <tr><td><a href="/admin/orders/<%= o.orderNo %>"><%= o.orderNo %></a><br><small><%= o.customerName %></small></td><td><span class="st st-<%= o.status %>"><%= statusLabel(o.status) %></span></td><td class="r"><%= inr(o.total) %></td></tr>
+          <tr><td><a href="/admin/orders/<%= o.orderNo %>"><%= o.orderNo %></a></td><td><%= o.customerName %></td><td class="gold"><%= inr(o.total) %></td><td><span class="st st-<%= o.status %>"><%= statusLabel(o.status) %></span></td><td><%= fmtDateTime(o.createdAt) %></td></tr>
         <% }) %>
       </table>
       <% } %>
     </section>
   </div>
 
-  <section class="adm-card" id="appointments">
+  <section id="appointments">
     <h2>Appointments</h2>
     <% if (!appointments.length) { %><p class="adm-muted">No appointment requests yet.</p><% } else { %>
     <table class="adm-table">

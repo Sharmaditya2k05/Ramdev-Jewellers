@@ -1,0 +1,1 @@
+<% if (p.imageUrl) { %><img src="<%= p.imageUrl %>" alt="<%= locals.alt === '' ? '' : p.name %>" loading="<%= locals.eager ? 'eager' : 'lazy' %>"><% } else { %><%- art(p) %><% } %>

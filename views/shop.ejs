@@ -1,123 +1,78 @@
 <%- include('partials/head') %>
 <%
   function qs(patch) {
-    var f = Object.assign({}, filters, { view: view }, patch);
-    var keys = ['karat', 'gem', 'metal', 'price', 'sort', 'q', 'view'];
-    if (!category && !collection) keys.unshift('category');
-    var parts = keys.filter(function (k) { return f[k] && !(k === 'sort' && f[k] === 'featured') && !(k === 'view' && f[k] === 'grid'); })
+    var f = Object.assign({}, filters, patch);
+    var keys = ['karat', 'gem', 'metal', 'price', 'sort', 'q'];
+    var parts = keys.filter(function (k) { return f[k] && !(k === 'sort' && f[k] === 'featured'); })
       .map(function (k) { return k + '=' + encodeURIComponent(f[k]); });
-    return parts.length ? '?' + parts.join('&') : '?';
+    return parts.length ? '?' + parts.join('&') : '';
   }
   var base = collection ? '/collections/' + collection.slug : category ? '/shop/' + category.slug : '/shop';
   var active = ['karat', 'gem', 'metal', 'price', 'q'].filter(function (k) { return filters[k]; }).length;
+  var catNo = category ? String(categories.indexOf(category) + 1).padStart(2, '0') : '';
+  var words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+  var countText = (words[products.length] || products.length) + (products.length === 1 ? ' piece.' : ' pieces.');
+  var sorts = [['featured', 'Featured'], ['price-asc', 'Price, low to high'], ['price-desc', 'Price, high to low'], ['weight', 'Heaviest first']];
+  var metals = [['gold', 'Yellow gold'], ['rose', 'Rose gold'], ['white', 'White gold']];
+  function opt(key, value, text) {
+    var on = (filters[key] || '') === value || (key === 'sort' && !value && filters.sort === 'featured');
+    var patch = {}; patch[key] = value;
+    return '<a class="' + (on ? 'on' : '') + '" href="' + base + qs(patch) + '">' + text + '</a>';
+  }
+  var bridalPage = collection && collection.slug === 'bridal';
 %>
 
-<section class="shop-head">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><% if (category || collection) { %><span>/</span><span><%= heading %></span><% } %></nav>
-    <div class="shop-title">
-      <h1 class="display"><%= heading %></h1>
-      <span class="shop-count"><%= products.length %><small><%= products.length === 1 ? 'piece' : 'pieces' %></small></span>
-    </div>
-    <p class="lede"><%= intro %></p>
+<section class="wrap shop-head">
+  <div>
+    <% if (catNo) { %><p class="lbl"><%= catNo %></p><% } else if (collection) { %><p class="lbl">Collection</p><% } %>
+    <h1><%= heading %></h1>
+    <p class="lede"><%= intro %> <%= countText %></p>
+  </div>
+  <div class="flts">
+    <details class="flt"><summary class="lbl">Metal<%= filters.metal ? ' ·' : '' %></summary><div>
+      <%- opt('metal', '', 'Any') %><% metals.forEach(function (m) { %><%- opt('metal', m[0], m[1]) %><% }) %>
+    </div></details>
+    <details class="flt"><summary class="lbl">Purity<%= filters.karat ? ' ·' : '' %></summary><div>
+      <%- opt('karat', '', 'Any') %><% ['22K', '18K'].forEach(function (k) { %><%- opt('karat', k, k + ' gold') %><% }) %>
+    </div></details>
+    <details class="flt"><summary class="lbl">Stone<%= filters.gem ? ' ·' : '' %></summary><div>
+      <%- opt('gem', '', 'Any') %><% gems.forEach(function (g) { %><%- opt('gem', g, g.charAt(0).toUpperCase() + g.slice(1)) %><% }) %>
+    </div></details>
+    <details class="flt"><summary class="lbl">Price<%= filters.price ? ' ·' : '' %></summary><div>
+      <%- opt('price', '', 'Any') %><% priceBands.forEach(function (b) { %><%- opt('price', b.id, b.label) %><% }) %>
+    </div></details>
+    <details class="flt flt-r"><summary class="lbl">Sort</summary><div>
+      <% sorts.forEach(function (s) { %><%- opt('sort', s[0] === 'featured' ? '' : s[0], s[1]) %><% }) %>
+    </div></details>
   </div>
 </section>
 
-<section class="wrap shop">
-  <aside class="filters" data-filters>
-    <form method="get" action="<%= base %>" data-autosubmit>
-      <% if (view === 'list') { %><input type="hidden" name="view" value="list"><% } %>
-      <div class="f-search">
-        <input type="search" name="q" value="<%= filters.q %>" placeholder="Search jewellery" aria-label="Search jewellery">
-      </div>
+<div class="wrap"><hr class="rule"></div>
+<% if (active) { %><p class="wrap flt-note"><% if (filters.q) { %>Showing results for “<%= filters.q %>”. <% } %><a class="lnk" href="<%= base %>">Clear <%= active === 1 ? 'filter' : 'filters' %></a></p><% } %>
 
-      <% if (!collection) { %>
-      <fieldset>
-        <legend>Category</legend>
-        <a class="f-opt <%= !category ? 'on' : '' %>" href="/shop<%= qs({}) === '?' ? '' : qs({}) %>">All <span><%= Object.values(counts).reduce(function (a, b) { return a + b; }, 0) %></span></a>
-        <% categories.forEach(function (c) { %>
-          <a class="f-opt <%= category && category.slug === c.slug ? 'on' : '' %>" href="/shop/<%= c.slug %>"><%= c.name %> <span><%= counts[c.slug] || 0 %></span></a>
-        <% }) %>
-      </fieldset>
-      <% } %>
-
-      <fieldset>
-        <legend>Purity</legend>
-        <label class="f-radio"><input type="radio" name="karat" value="" <%= !filters.karat ? 'checked' : '' %>><span>Any</span></label>
-        <% ['22K', '18K'].forEach(function (k) { %>
-          <label class="f-radio"><input type="radio" name="karat" value="<%= k %>" <%= filters.karat === k ? 'checked' : '' %>><span><%= k %> gold</span></label>
-        <% }) %>
-      </fieldset>
-
-      <fieldset>
-        <legend>Metal colour</legend>
-        <div class="f-swatches">
-          <label class="sw"><input type="radio" name="metal" value="" <%= !filters.metal ? 'checked' : '' %>><span class="sw-any">Any</span></label>
-          <% [['gold', 'Yellow'], ['rose', 'Rose'], ['white', 'White']].forEach(function (m) { %>
-            <label class="sw" title="<%= m[1] %> gold"><input type="radio" name="metal" value="<%= m[0] %>" <%= filters.metal === m[0] ? 'checked' : '' %>><span class="sw-dot sw-<%= m[0] %>"></span><em><%= m[1] %></em></label>
-          <% }) %>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Stone</legend>
-        <label class="f-radio"><input type="radio" name="gem" value="" <%= !filters.gem ? 'checked' : '' %>><span>Any</span></label>
-        <% gems.forEach(function (g) { %>
-          <label class="f-radio"><input type="radio" name="gem" value="<%= g %>" <%= filters.gem === g ? 'checked' : '' %>><span class="gem-dot gem-<%= g %>"></span><span><%= g.charAt(0).toUpperCase() + g.slice(1) %></span></label>
-        <% }) %>
-      </fieldset>
-
-      <fieldset>
-        <legend>Price</legend>
-        <label class="f-radio"><input type="radio" name="price" value="" <%= !filters.price ? 'checked' : '' %>><span>Any</span></label>
-        <% priceBands.forEach(function (b) { %>
-          <label class="f-radio"><input type="radio" name="price" value="<%= b.id %>" <%= filters.price === b.id ? 'checked' : '' %>><span><%= b.label %></span></label>
-        <% }) %>
-      </fieldset>
-
-      <input type="hidden" name="sort" value="<%= filters.sort %>">
-      <noscript><button class="btn btn-gold btn-sm">Apply</button></noscript>
-      <% if (active) { %><a class="f-clear" href="<%= base %>">Clear <%= active %> filter<%= active > 1 ? 's' : '' %> ×</a><% } %>
-    </form>
-  </aside>
-
-  <div class="results">
-    <div class="results-bar">
-      <button type="button" class="btn btn-line btn-sm show-md" data-filters-toggle>Filters<% if (active) { %> · <%= active %><% } %></button>
-      <form method="get" action="<%= base %>" class="sort-form" data-autosubmit>
-        <% ['karat', 'gem', 'metal', 'price', 'q'].forEach(function (k) { if (filters[k]) { %><input type="hidden" name="<%= k %>" value="<%= filters[k] %>"><% } }) %>
-        <% if (view === 'list') { %><input type="hidden" name="view" value="list"><% } %>
-        <label for="sort">Sort</label>
-        <select id="sort" name="sort">
-          <option value="featured" <%= filters.sort === 'featured' ? 'selected' : '' %>>Featured</option>
-          <option value="price-asc" <%= filters.sort === 'price-asc' ? 'selected' : '' %>>Price, low to high</option>
-          <option value="price-desc" <%= filters.sort === 'price-desc' ? 'selected' : '' %>>Price, high to low</option>
-          <option value="weight" <%= filters.sort === 'weight' ? 'selected' : '' %>>Heaviest first</option>
-        </select>
-      </form>
-      <div class="view-toggle" role="group" aria-label="Layout">
-        <a href="<%= base %><%= qs({ view: 'grid' }) %>" class="<%= view === 'grid' ? 'on' : '' %>" aria-label="Grid view"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg></a>
-        <a href="<%= base %><%= qs({ view: 'list' }) %>" class="<%= view === 'list' ? 'on' : '' %>" aria-label="List view"><svg viewBox="0 0 16 16"><path d="M1 3h14M1 8h14M1 13h14"/></svg></a>
-      </div>
+<section class="wrap">
+  <% if (!products.length) { %>
+    <div class="empty">
+      <h2>Nothing matches yet.</h2>
+      <p>Try fewer filters, or ask us. We make custom pieces too.</p>
+      <a class="lnk" href="<%= base %>">Clear filters</a>
     </div>
-
-    <% if (!products.length) { %>
-      <div class="empty">
-        <p class="display">Nothing matches <em>just yet.</em></p>
-        <p>Try fewer filters, or ask us. We make custom pieces too.</p>
-        <a class="btn btn-line" href="<%= base %>">Clear filters</a>
-      </div>
-    <% } else if (view === 'list') { %>
-      <div class="rows">
-        <div class="pr pr-head" aria-hidden="true"><span></span><span>Piece</span><span>Purity · weight</span><span class="hide-sm">Stone</span><span>Price</span><span></span></div>
-        <% products.forEach(function (p) { %><%- include('partials/product-row', { p: p }) %><% }) %>
-      </div>
-    <% } else { %>
-      <div class="grid">
-        <% products.forEach(function (p, i) { %><%- include('partials/product-card', { p: p, i: i }) %><% }) %>
-      </div>
-    <% } %>
-  </div>
+  <% } else { %>
+    <div class="grid">
+      <% products.forEach(function (p, i) { %><%- include('partials/product-card', { p: p, i: i }) %><% }) %>
+    </div>
+  <% } %>
 </section>
+
+<% if (bridalPage || (category && category.slug === 'necklaces')) { %>
+<section class="wrap split split-quiet sec">
+  <div class="ph ph-32"><img src="<%= bridalPage ? '/img/v/site-bridal.jpg' : '/img/v/site-onbody.jpg' %>" alt="" loading="lazy"></div>
+  <p class="quiet"><%= bridalPage ? 'Come with the family and try the whole set on, unhurried.' : 'A rani haar carries tradition with a quiet grandeur.' %><br><a class="lnk" href="/visit">Book a visit</a></p>
+</section>
+<% } %>
+
+<nav class="wrap cat-row" aria-label="Categories">
+  <% categories.forEach(function (c, i) { %><a class="lbl <%= category && category.slug === c.slug ? 'on' : '' %>" href="/shop/<%= c.slug %>"><%= String(i + 1).padStart(2, '0') %> <%= c.name %></a><% }) %>
+</nav>
 
 <%- include('partials/footer') %>

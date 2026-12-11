@@ -1,13 +1,14 @@
 <%- include('partials/head') %>
 <section class="wrap page-head">
-  <p class="kicker">Wishlist</p>
-  <h1 class="display">Pieces you <em>loved.</em></h1>
+  <p class="lbl">Saved</p>
+  <h1>Kept for later</h1>
 </section>
 <section class="wrap">
-  <div class="grid" data-wishlist-grid></div>
+  <div class="grid grid-shelf" data-wishlist-grid></div>
   <div class="empty" data-wishlist-empty hidden>
-    <p>Tap ♡ on any piece to keep it here. Your wishlist stays on this device.</p>
-    <a href="/shop" class="btn btn-gold">Browse jewellery</a>
+    <p>Choose Save on any piece to keep it here. Saved pieces stay on this device.</p>
+    <a href="/shop" class="lnk">Enter the shop</a>
   </div>
+  <p class="center meta shelf-note">Your saved pieces are kept on this device. <a class="lnk" href="/visit">Book a visit to see these</a></p>
 </section>
 <%- include('partials/footer') %>

@@ -1,43 +1,57 @@
 <%- include('partials/head') %>
-<section class="wrap page-head">
-  <p class="kicker">Order <%= order.orderNo %></p>
-  <h1 class="display">Complete your <em>payment</em></h1>
+<ol class="steps" aria-label="Checkout steps"><li class="lbl">1 Details</li><li class="on lbl">2 Payment</li><li class="lbl">3 Confirmation</li></ol>
+
+<section class="wrap pay-head">
+  <h1>Pay <span class="gold"><%= inr(order.total) %></span></h1>
+  <p class="lede">Order <%= order.orderNo %>. The gold rate is fixed for this order.</p>
+  <% if (notice) { %><p class="alert"><%= notice %></p><% } %>
 </section>
 
-<section class="wrap pay">
-  <% if (notice) { %><p class="alert"><%= notice %></p><% } %>
+<section class="wrap two two-rule pay">
+  <div>
   <% if (error) { %>
-    <div class="pay-card">
-      <p class="alert"><%= error %></p>
-      <p>Call us on <a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a> and quote order <b><%= order.orderNo %></b>.</p>
-    </div>
+    <h2 class="h2">Payment is not set up yet</h2>
+    <p class="alert"><%= error %></p>
+    <p>Call us on <a class="lnk-q" href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a> and quote order <b><%= order.orderNo %></b>.</p>
   <% } else if (method === 'razorpay') { %>
-    <div class="pay-card pay-rzp">
-      <p class="pay-amt"><%= inr(order.total) %></p>
-      <p class="fine">Cards, netbanking, UPI and wallets · secured by Razorpay</p>
-      <button type="button" class="btn btn-gold" data-rzp="<%= JSON.stringify(rzp) %>">Pay <%= inr(order.total) %> securely</button>
-      <form method="post" action="/pay/<%= order.orderNo %>/razorpay" data-rzp-form hidden>
-        <input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_signature">
-      </form>
-    </div>
+    <h2 class="h2">Card, net banking, EMI</h2>
+    <p>Pay securely with a debit or credit card, net banking, UPI or a wallet. EMI is available on eligible cards.</p>
+    <button type="button" class="btn btn-o btn-w" data-rzp="<%= JSON.stringify(rzp) %>">Pay with Razorpay</button>
+    <form method="post" action="/pay/<%= order.orderNo %>/razorpay" data-rzp-form hidden>
+      <input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_signature">
+    </form>
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <% } else { %>
-    <div class="pay-card pay-upi">
-      <div class="qr-frame"><%- qrSvg %></div>
-      <div class="upi-copy">
-        <p class="pay-amt"><%= inr(order.total) %></p>
-        <p>Scan with any UPI app (GPay, PhonePe, Paytm, BHIM) and pay <b><%= config.upi.payee %></b><br><span class="mono"><%= config.upi.vpa %></span></p>
-        <a href="<%= upiHref %>" class="btn btn-line show-touch">Open UPI app</a>
-        <form method="post" action="/pay/<%= order.orderNo %>/upi" class="utr-form">
-          <label class="field"><span>After paying, enter the 12-digit UTR / UPI reference</span>
-            <input name="utr" inputmode="numeric" maxlength="12" pattern="\d{12}" required value="<%= form && form.utr ? form.utr : '' %>" placeholder="e.g. 412345678901">
-            <%- include('partials/field-error', { field: 'utr' }) %>
-          </label>
-          <button class="btn btn-gold">I’ve paid</button>
-        </form>
-        <p class="fine">We confirm UPI payments against our bank statement, usually within a few hours, and message you on <%= order.phone %>.</p>
+    <h2 class="h2">UPI</h2>
+    <div class="upi">
+      <div class="qr"><%- qrSvg %></div>
+      <div>
+        <p>Scan with any UPI app and pay <%= config.upi.payee %>.</p>
+        <p class="lbl">UPI ID</p>
+        <p class="upi-id"><span data-copy-src><%= config.upi.vpa %></span> <button type="button" class="lnk" data-copy>Copy</button></p>
+        <a href="<%= upiHref %>" class="lnk touch-only">Open UPI app</a>
       </div>
     </div>
+    <form method="post" action="/pay/<%= order.orderNo %>/upi" class="utr">
+      <label class="field"><span class="lbl">UPI reference number, after paying</span>
+        <input name="utr" inputmode="numeric" maxlength="12" pattern="\d{12}" required value="<%= form && form.utr ? form.utr : '' %>" placeholder="12-digit UTR from your UPI app">
+        <%- include('partials/field-error', { field: 'utr' }) %>
+      </label>
+      <button class="btn btn-w">I have paid</button>
+    </form>
+    <p class="meta">We check UPI payments against our bank statement, usually within a few hours, and message you on <%= order.phone %>.</p>
   <% } %>
+  </div>
+
+  <aside class="side">
+    <h2 class="h2">Your pieces</h2>
+    <table class="sum">
+      <% items.forEach(function (it) { %><tr><td><%= sc(it.name) %><%= it.size ? ', size ' + it.size : '' %> × <%= it.qty %></td><td><%= inr(it.unitPrice * it.qty) %></td></tr><% }) %>
+      <tr><td>GST, included above</td><td><%= inr(order.gst) %></td></tr>
+      <tr class="t big"><td>Total</td><td><%= inr(order.total) %></td></tr>
+    </table>
+  </aside>
 </section>
+
+<p class="wrap ruled-top center meta">You can also pay at the showroom during your visit. <%= config.address %>.</p>
 <%- include('partials/footer') %>

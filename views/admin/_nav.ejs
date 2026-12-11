@@ -1,13 +1,20 @@
 <header class="adm-hdr">
-  <a href="/admin" class="adm-brand"><img src="/brand/monogram-ivory.png" alt="" width="44" height="32"><span>Ramdev <b>Admin</b></span></a>
+  <a href="/admin" class="word">Ramdev<i class="star"></i></a>
+  <span class="lbl">Admin</span>
   <% if (path !== '/admin/login') { %>
-  <nav>
-    <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>">Dashboard</a>
-    <a href="/admin/orders" class="<%= path.indexOf('/admin/orders') === 0 ? 'on' : '' %>">Orders</a>
-    <a href="/admin/products" class="<%= path.indexOf('/admin/products') === 0 ? 'on' : '' %>">Products</a>
-    <a href="/" target="_blank">View site ↗</a>
-    <form method="post" action="/admin/logout"><button>Log out</button></form>
-  </nav>
+  <span class="adm-hdr-r">
+    <a class="lnk" href="/" target="_blank" rel="noopener">View site</a>
+    <form method="post" action="/admin/logout"><button class="lnk">Log out</button></form>
+  </span>
   <% } %>
 </header>
+<% if (path !== '/admin/login') { %>
+<nav class="adm-side" aria-label="Admin">
+  <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>">Today</a>
+  <a href="/admin/orders" class="<%= path.indexOf('/admin/orders') === 0 ? 'on' : '' %>">Orders</a>
+  <a href="/admin/products" class="<%= path.indexOf('/admin/products') === 0 ? 'on' : '' %>">Products</a>
+  <a href="/admin#appointments">Appointments</a>
+  <a href="/admin#rates">Gold rates</a>
+</nav>
+<% } %>
 <% if (storeKind === 'memory') { %><p class="adm-warn">Demo mode: no DATABASE_URL set, so changes and orders are kept in memory and lost on restart.</p><% } %>

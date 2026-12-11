@@ -1,50 +1,62 @@
 <%- include('partials/head') %>
-<section class="wrap page-head">
-  <p class="kicker">The showroom</p>
-  <h1 class="display">Try it on, <em>unhurried.</em></h1>
-</section>
+<% var dayList = locals.days || []; var wants = ['Bridal', 'Rings', 'Earrings', 'Necklaces', 'Bangles', 'A specific piece', 'Gold savings plan', 'Custom design', 'Old gold exchange']; %>
+<section class="wrap two two-rule visit">
+  <div>
+    <p class="lbl">Visit</p>
+    <h1>Come and try it on.</h1>
+    <p class="lede">Visit the showroom to see the collection up close, get honest advice and find a piece that feels right.</p>
+    <dl class="rows">
+      <div><dt class="lbl">Address</dt><dd><%= config.address %><br><a class="lnk-q" href="<%= config.mapsUrl %>" target="_blank" rel="noopener">Directions</a></dd></div>
+      <div><dt class="lbl">Hours</dt><dd><%= config.hours.replace(' · ', ', ') %></dd></div>
+      <div><dt class="lbl">Telephone</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a><% if (config.whatsapp) { %><br><a class="lnk-q" href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener">WhatsApp</a><% } %></dd></div>
+    </dl>
+  </div>
 
-<section class="wrap visit" id="book">
-  <form method="post" action="/visit" class="visit-form" novalidate>
+  <form method="post" action="/visit" class="side" id="book" novalidate>
     <% if (notice === 'booked') { %>
-      <div class="success">
-        <p class="display">Thank you. <em>See you soon.</em></p>
-        <p>We’ll call to confirm your appointment. If it’s urgent, ring <a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a>.</p>
-      </div>
+      <h2 class="h2">Thank you. See you soon.</h2>
+      <p>We will call to confirm your appointment. If it is urgent, ring <a class="lnk-q" href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a>.</p>
     <% } else { %>
-      <p class="lede">Book a private consultation. Tell us what you’re looking for and we’ll have it ready, with tea.</p>
-      <% if (product) { %>
-        <div class="visit-piece"><span class="co-thumb velvet velvet-<%= velvetOf(product) %>"><%- art(product) %></span><span>You’d like to see the <b><%= product.name %></b></span></div>
+      <h2 class="h2">Book an appointment</h2>
+      <% if (locals.product && product) { %>
+        <div class="mini">
+          <span class="ph ph-11"><%- include('partials/pic', { p: product, alt: '' }) %></span>
+          <span class="tag"><span class="lbl"><%= rj(product) %></span><span class="tag-name"><%= sc(product.name) %></span><span class="tag-spec">We will have it ready for you.</span></span>
+        </div>
         <input type="hidden" name="product" value="<%= product.slug %>">
       <% } %>
-      <div class="fields">
-        <label class="field"><span>Name</span><input name="name" required autocomplete="name" value="<%= form.name || '' %>"><%- include('partials/field-error', { field: 'name' }) %></label>
-        <label class="field"><span>Mobile</span><input name="phone" type="tel" required autocomplete="tel" value="<%= form.phone || '' %>" placeholder="+91"><%- include('partials/field-error', { field: 'phone' }) %></label>
-        <label class="field"><span>Preferred date</span><input name="date" type="date" value="<%= form.visitDate || '' %>" data-min-today><%- include('partials/field-error', { field: 'date' }) %></label>
-        <label class="field"><span>Interested in</span>
-          <select name="interest">
-            <% ['Bridal jewellery', 'Diamond jewellery', 'Gold jewellery', 'Try on a specific piece', 'Gold savings plan', 'Custom design', 'Old gold exchange'].forEach(function (o) { %>
-              <option <%= form.interest === o ? 'selected' : '' %>><%= o %></option>
-            <% }) %>
-          </select>
-        </label>
-        <label class="field full"><span>Anything we should know? <em>(optional)</em></span><textarea name="message" rows="3"><%= form.message || '' %></textarea></label>
+      <div class="fields fields-1">
+        <label class="field"><span class="lbl">Full name</span><input name="name" required autocomplete="name" value="<%= form.name || '' %>" placeholder="Enter your name"><%- include('partials/field-error', { field: 'name' }) %></label>
+        <label class="field"><span class="lbl">Mobile number</span><input name="phone" type="tel" required autocomplete="tel" value="<%= form.phone || '' %>" placeholder="Enter 10-digit mobile number"><%- include('partials/field-error', { field: 'phone' }) %></label>
       </div>
-      <button class="btn btn-gold">Request appointment</button>
+      <fieldset class="chips chips-day">
+        <legend class="lbl">Preferred date (next 7 days)</legend>
+        <% dayList.forEach(function (d) { %>
+          <label><input type="radio" name="date" value="<%= d.iso %>" <%= form.visitDate === d.iso ? 'checked' : '' %>><span><%= d.wd %><br><%= d.day %></span></label>
+        <% }) %>
+        <%- include('partials/field-error', { field: 'date' }) %>
+      </fieldset>
+      <fieldset class="chips">
+        <legend class="lbl">Preferred time</legend>
+        <% ['11:00 am', '01:00 pm', '03:00 pm', '05:00 pm', '07:00 pm'].forEach(function (t) { %>
+          <label><input type="radio" name="time" value="<%= t %>"><span><%= t %></span></label>
+        <% }) %>
+      </fieldset>
+      <fieldset class="picks">
+        <legend class="lbl">What would you like to see?</legend>
+        <% wants.forEach(function (o, i) { %>
+          <label><input type="radio" name="interest" value="<%= o %>" <%= (form.interest === o || (!form.interest && i === 0)) ? 'checked' : '' %>><span><%= o %></span></label>
+        <% }) %>
+      </fieldset>
+      <div class="fields fields-1">
+        <label class="field"><span class="lbl">Anything we should know? (optional)</span><input name="message" value="<%= form.message || '' %>"></label>
+      </div>
+      <button class="btn btn-w">Request appointment</button>
     <% } %>
   </form>
+</section>
 
-  <aside class="store-card">
-    <img class="store-photo" src="/img/site/showroom.jpg" alt="Inside the Ramdev Jewellers showroom" width="1800" height="1100" loading="lazy">
-    <dl>
-      <div><dt>Address</dt><dd><%= config.address %></dd></div>
-      <div><dt>Hours</dt><dd><%= config.hours %></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a></dd></div>
-    </dl>
-    <div class="hero-ctas">
-      <a href="<%= config.mapsUrl %>" target="_blank" rel="noopener" class="btn btn-line">Directions</a>
-      <% if (config.whatsapp) { %><a href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener" class="btn btn-gold">WhatsApp</a><% } %>
-    </div>
-  </aside>
+<section class="wrap sec">
+  <div class="ph ph-wide"><img src="/img/v/site-showroom.jpg" alt="Inside the Ramdev Jewellers showroom" loading="lazy"></div>
 </section>
 <%- include('partials/footer') %>

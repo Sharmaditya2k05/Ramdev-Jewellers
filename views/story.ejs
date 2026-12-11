@@ -1,37 +1,38 @@
 <%- include('partials/head') %>
-<section class="story-hero">
-  <div class="wrap story-hero-in">
-    <img src="/brand/logo-light.png" alt="Ramdev Jewellers" class="story-logo" width="1200" height="800">
-    <div>
-      <p class="kicker">Our craft</p>
-      <h1 class="display">From sketch <em>to heirloom.</em></h1>
-      <p class="lede">A Ramdev piece is drawn by hand, alloyed to exact purity, set stone by stone and hallmarked before it reaches you. Here is how.</p>
-    </div>
-  </div>
+<section class="wrap story-head">
+  <h1>Made by hand, kept for generations.</h1>
+  <p>Ramdev Jewellers is a family-run house with a simple belief: jewellery is part of life’s important moments. We work in gold, gemstones and diamonds, and we price every piece in the open.</p>
+  <p>A Ramdev piece is drawn by hand, alloyed to exact purity, set stone by stone and hallmarked before it reaches you. Here is how.</p>
 </section>
 
-<section class="wrap steps">
+<section class="wrap story-steps">
   <% [
-    ['I', 'Imagined', 'Every design begins as a pencil sketch, drawing on lotus, temple and Mughal motifs, then refined for how it will sit and move when worn.', { imageUrl: '/img/site/step-1.jpg', name: 'A jeweller at the bench, working under a lamp' }],
-    ['II', 'Cast', 'Gold is alloyed to exact karat, cast, then filed and polished by hand until every curve catches the light.', { imageUrl: '/img/site/step-2.jpg', name: 'Hands filing a gold ring by hand' }],
-    ['III', 'Set', 'Setters place each certified stone by eye and by hand, prong by prong, under magnification.', { imageUrl: '/img/site/step-3.jpg', name: 'A gold cluster ring set with diamonds' }],
-    ['IV', 'Hallmarked', 'Each piece is assayed and BIS hallmarked with its own HUID, so its purity can be verified for life.', { imageUrl: '/img/site/step-4.jpg', name: 'Finished pieces on display' }]
+    ['I', 'Imagined', 'Every design begins as a pencil sketch, drawing on lotus, temple and Mughal motifs, then refined for how it will sit and move when worn.', 'A pencil sketch of a necklace'],
+    ['II', 'Cast', 'Gold is alloyed to exact karat, cast, then filed and polished by hand until every curve catches the light.', 'Hands filing a gold ring'],
+    ['III', 'Set', 'Setters place each certified stone by eye and by hand, prong by prong, under magnification.', 'A diamond being set under a loupe'],
+    ['IV', 'Hallmarked', 'Each piece is assayed and BIS hallmarked with its own HUID, so its purity can be verified for life.', 'A hallmark stamped inside a ring']
   ].forEach(function (s, i) { %>
-    <article class="step <%= i % 2 ? 'flip' : '' %>" data-reveal>
-      <div class="step-art velvet velvet-<%= velvetOf(s[3]) %>"><%- art(s[3], 'art art-xl') %></div>
-      <div class="step-copy">
-        <span class="step-n"><%= s[0] %></span>
-        <h2 class="display"><%= s[1] %></h2>
-        <p class="lede"><%= s[2] %></p>
-      </div>
+    <article class="story-step">
+      <span class="lbl"><%= s[0] %>.</span>
+      <div><h2 class="h3"><%= s[1] %></h2><p><%= s[2] %></p></div>
+      <div class="ph ph-21"><img src="/img/v/site-step-<%= i + 1 %>.jpg" alt="<%= s[3] %>" loading="lazy"></div>
     </article>
   <% }) %>
 </section>
 
-<section class="visit-band dark">
-  <div class="wrap visit-band-in">
-    <h2 class="display">See it <em>in person.</em></h2>
-    <div class="hero-ctas"><a href="/visit" class="btn btn-gold">Book a visit</a><a href="/shop" class="btn btn-line">Shop online</a></div>
-  </div>
+<section class="wrap sec">
+  <h2>What we promise</h2>
+  <ul class="dash">
+    <li>BIS hallmarked gold, with a HUID on every piece.</li>
+    <li>Certified diamonds and stones.</li>
+    <li>The full price breakup shown, at today’s gold rate.</li>
+    <li>Lifetime exchange at the day’s rate.</li>
+    <li>Insured delivery, or collection from the showroom.</li>
+  </ul>
+</section>
+
+<section class="wrap split split-quiet sec">
+  <div class="ph ph-32"><img src="/img/v/site-showroom.jpg" alt="Inside the Ramdev Jewellers showroom" loading="lazy"></div>
+  <p class="quiet">Come to the showroom and see the collection in person.<br><a class="lnk" href="/visit">Visit us</a></p>
 </section>
 <%- include('partials/footer') %>

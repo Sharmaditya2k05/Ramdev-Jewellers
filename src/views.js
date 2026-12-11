@@ -10,7 +10,7 @@ export const LOCALS = [
   'title', 'description', 'page', 'bodyClass', 'path', 'canonical', 'year', 'config', 'rates', 'ratesUpdated',
   'cartCount', 'categories', 'collections', 'notice', 'error', 'errors', 'form', 'admin', 'storeKind',
   // helpers
-  'inr', 'art', 'velvetOf', 'priceOf', 'metalName', 'fmtDate', 'fmtDateTime', 'purity', 'waLink', 'statusLabel',
+  'inr', 'art', 'velvetOf', 'priceOf', 'metalName', 'fmtDate', 'fmtDateTime', 'purity', 'waLink', 'statusLabel', 'rj', 'sc', 'metal', 'tryable', 'overlayOf', 'days', 'menuPiece',
   // catalogue
   'products', 'product', 'p', 'i', 'related', 'featured', 'bridal', 'filters', 'facets', 'heading', 'intro', 'view', 'q',
   'category', 'collection', 'priceBands', 'gems', 'karats', 'arts', 'metals', 'counts',

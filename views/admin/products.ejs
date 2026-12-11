@@ -7,7 +7,7 @@
       <tr><th></th><th>Name</th><th>Category</th><th>Purity · wt</th><th>Making</th><th>Stone</th><th class="r">Price now</th><th>Status</th></tr>
       <% allProducts.forEach(function (p) { %>
         <tr class="<%= p.active ? '' : 'muted' %>">
-          <td><span class="adm-thumb velvet velvet-<%= velvetOf(p) %>"><% if (p.imageUrl) { %><img src="<%= p.imageUrl %>" alt=""><% } else { %><%- art(p) %><% } %></span></td>
+          <td><span class="adm-thumb ph"><% if (p.imageUrl) { %><img src="<%= p.imageUrl %>" alt=""><% } else { %><%- art(p) %><% } %></span></td>
           <td><a href="/admin/products/<%= p.id %>"><%= p.name %></a><% if (p.featured) { %> <small>★ featured</small><% } %></td>
           <td><%= p.category %></td>
           <td><%= p.karat %> · <%= p.weight %> g</td>

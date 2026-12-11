@@ -1,16 +1,15 @@
 <% var b = priceOf(p); %>
-<article class="pc" data-reveal style="--d:<%= (i || 0) % 4 %>">
-  <a href="/product/<%= p.slug %>" class="pc-stage velvet velvet-<%= velvetOf(p) %>" aria-label="<%= p.name %>">
-    <% if (p.tag) { %><span class="pc-tag"><%= p.tag %></span><% } %>
-    <% if (p.imageUrl) { %><img class="art" src="<%= p.imageUrl %>" alt="<%= p.name %>" loading="lazy"><% } else { %><%- art(p) %><% } %>
-    <span class="pc-view" aria-hidden="true">View details</span>
-  </a>
-  <button class="pc-wish" type="button" data-wish="<%= p.slug %>" aria-label="Save <%= p.name %> to wishlist" aria-pressed="false">
-    <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-  </button>
-  <div class="pc-meta">
-    <a href="/product/<%= p.slug %>" class="pc-name"><%= p.name %></a>
-    <span class="pc-spec"><%= metalName(p) %>, <%= p.weight %> g</span>
-    <span class="pc-price"><%= inr(b.total) %></span>
+<article class="pc">
+  <a href="/product/<%= p.slug %>" class="ph pc-ph" aria-label="<%= p.name %>"><%- include('partials/pic', { p: p }) %></a>
+  <div class="tag">
+    <span class="lbl"><%= rj(p) %></span>
+    <a href="/product/<%= p.slug %>" class="tag-name"><%= sc(p.name) %></a>
+    <span class="tag-spec"><%= metal(p) %>, <%= p.weight %> g</span>
+    <span class="tag-price"><%= inr(b.total) %></span>
+  </div>
+  <div class="acts">
+    <a class="lnk" href="/product/<%= p.slug %>">View</a>
+    <% if (tryable(p)) { %><a class="lnk" href="/try-on?piece=<%= p.slug %>">Try on</a><% } %>
+    <button class="lnk" type="button" data-wish="<%= p.slug %>" aria-pressed="false" aria-label="Save <%= p.name %>"><span class="w-off">Save</span><span class="w-on">Saved</span></button>
   </div>
 </article>

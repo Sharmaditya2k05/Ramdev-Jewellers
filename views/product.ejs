@@ -1,96 +1,106 @@
 <%- include('partials/head') %>
-<% var b = priceOf(product); var vel = velvetOf(product); %>
+<%
+  var b = priceOf(product);
+  var gemName = product.gem ? product.gem.charAt(0).toUpperCase() + product.gem.slice(1) : 'None';
+  var goldShare = b.subtotal ? Math.round((b.metal / b.subtotal) * 100) : 0;
+  var onBody = product.art === 'temple';
+%>
 
-<section class="pdp">
+<section class="wrap pdp">
   <div class="pdp-gallery">
-    <div class="pdp-stage velvet velvet-<%= vel %>" data-zoom data-view="1">
-      <% if (product.imageUrl) { %><img class="art photo" src="<%= product.imageUrl %>" alt="<%= product.name %>"><% } else { %><%- art(product, 'art art-xl') %><% } %>
-      <span class="pdp-hint hide-sm">Hover to look closer</span>
+    <div class="ph ph-11 pdp-stage" data-stage data-view="1"><%- include('partials/pic', { p: product, eager: true }) %></div>
+    <% if (product.imageUrl) { %>
+    <div class="pdp-thumbs" role="group" aria-label="Views">
+      <button type="button" class="ph on" data-view-btn="1" aria-label="Whole piece"><img src="<%= product.imageUrl %>" alt=""></button>
+      <button type="button" class="ph v2" data-view-btn="2" aria-label="Closer"><img src="<%= product.imageUrl %>" alt=""></button>
+      <button type="button" class="ph v3" data-view-btn="3" aria-label="Detail"><img src="<%= product.imageUrl %>" alt=""></button>
     </div>
-    <div class="pdp-thumbs" role="tablist" aria-label="Views">
-      <button type="button" class="on velvet velvet-<%= vel %>" data-view-btn="1" aria-label="Full view"><%- art(product) %></button>
-      <button type="button" class="velvet velvet-<%= vel %>" data-view-btn="2" aria-label="Close-up"><span class="thumb-zoom"><%- art(product) %></span></button>
-      <% if (!product.imageUrl) { %><button type="button" class="paper-thumb" data-view-btn="3" aria-label="On ivory"><%- art(product) %></button><% } %>
-    </div>
+    <% } %>
   </div>
 
   <div class="pdp-info">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop">Shop</a><span>/</span><a href="/shop/<%= product.category %>"><%= category ? category.name : product.category %></a></nav>
-    <% if (product.tag) { %><span class="chip"><%= product.tag %></span><% } %>
-    <h1 class="display pdp-name"><%= product.name %></h1>
-    <p class="pdp-meta"><%= metalName(product) %> · <%= product.weight %> g<% if (product.gem) { %> · <%= product.gem.charAt(0).toUpperCase() + product.gem.slice(1) %><% } %></p>
-
-    <div class="pdp-price">
-      <span class="pdp-amt" data-count="<%= b.total %>"><%= inr(b.total) %></span>
-      <span class="pdp-tax">Incl. 3% GST · at today’s <%= product.karat %> rate of <%= inr(b.rate) %>/g</span>
-    </div>
-
+    <p class="lbl"><%= rj(product) %></p>
+    <h1><%= sc(product.name) %></h1>
     <p class="pdp-desc"><%= product.description %></p>
+    <p class="pdp-price"><%= inr(b.total) %></p>
+    <p class="meta">inclusive of GST, at today’s <%= product.karat %> rate of <%= inr(b.rate) %>/g</p>
+
+    <dl class="spec">
+      <div><dt class="lbl">Metal</dt><dd><%= metal(product) %> (<%= purity[product.karat] %>)</dd></div>
+      <div><dt class="lbl">Weight</dt><dd><%= product.weight %> g</dd></div>
+      <div><dt class="lbl">Stones</dt><dd><%= gemName %></dd></div>
+      <div><dt class="lbl">Hallmark</dt><dd>BIS hallmark<%= product.huid ? ', HUID ' + product.huid : ' with HUID' %></dd></div>
+    </dl>
 
     <form method="post" action="/cart/add" class="pdp-buy" data-cart-form>
       <input type="hidden" name="id" value="<%= product.id %>">
       <% if (product.sizes && product.sizes.length) { %>
-        <fieldset class="sizes">
-          <legend><%= product.category === 'bangles' ? 'Bangle size' : 'Ring size' %> <a href="/visit?product=<%= product.slug %>">Not sure? Get measured →</a></legend>
+        <fieldset class="chips">
+          <legend class="lbl"><%= product.category === 'bangles' ? 'Bangle size' : 'Ring size' %></legend>
           <% product.sizes.forEach(function (s, i) { %>
             <label><input type="radio" name="size" value="<%= s %>" <%= i === Math.floor(product.sizes.length / 2) ? 'checked' : '' %>><span><%= s %></span></label>
           <% }) %>
         </fieldset>
       <% } %>
-      <div class="pdp-ctas">
-        <button class="btn btn-gold" type="submit">Add to bag</button>
-        <button class="btn btn-line" type="submit" name="buy" value="1">Buy now</button>
-        <button class="round pdp-wish" type="button" data-wish="<%= product.slug %>" aria-label="Save to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <button class="btn" type="submit">Add to bag</button>
+      <div class="acts">
+        <% if (tryable(product)) { %><a class="lnk" href="/try-on?piece=<%= product.slug %>">Try it on</a><% } %>
+        <button class="lnk" type="button" data-wish="<%= product.slug %>" aria-pressed="false"><span class="w-off">Save</span><span class="w-on">Saved</span></button>
+        <button class="lnk" type="submit" name="buy" value="1">Buy now</button>
+        <a class="lnk" href="/visit?product=<%= product.slug %>">See it at the showroom</a>
       </div>
     </form>
+    <% if (config.whatsapp) { %>
+      <p class="meta"><a class="lnk-q" href="<%= waLink('Hello Ramdev Jewellers, I’m interested in the ' + product.name + ' (' + product.karat + ', ' + product.weight + ' g). ' + (config.siteUrl ? config.siteUrl + '/product/' + product.slug : '')) %>" target="_blank" rel="noopener">Ask about this piece on WhatsApp</a></p>
+    <% } %>
+  </div>
+</section>
 
-    <div class="pdp-alt">
-      <% if (config.whatsapp) { %>
-        <a href="<%= waLink('Hello Ramdev Jewellers, I’m interested in the ' + product.name + ' (' + product.karat + ', ' + product.weight + ' g). ' + (config.siteUrl ? config.siteUrl + '/product/' + product.slug : '')) %>" target="_blank" rel="noopener" class="link-arrow">Ask on WhatsApp <span>→</span></a>
-      <% } %>
-      <a href="/visit?product=<%= product.slug %>" class="link-arrow">Try it at the showroom <span>→</span></a>
-    </div>
-
-    <dl class="specs">
-      <div><dt>Purity</dt><dd><%= product.karat %> · <%= purity[product.karat] %></dd></div>
-      <div><dt>Gross weight</dt><dd><%= product.weight %> g</dd></div>
-      <div><dt>Metal</dt><dd><%= metalName(product).replace(product.karat + ' ', '') %></dd></div>
-      <div><dt>Stone</dt><dd><%= product.gem ? product.gem.charAt(0).toUpperCase() + product.gem.slice(1) : 'None' %></dd></div>
-      <div><dt>Hallmark</dt><dd>BIS<%= product.huid ? ' · HUID ' + product.huid : '' %></dd></div>
-      <div><dt>Making</dt><dd><%= product.making %>%</dd></div>
+<section class="wrap cols3 <%= onBody ? '' : 'cols2' %> sec">
+  <div>
+    <h2 class="h3">How this price is made</h2>
+    <table class="sum" aria-label="Price breakup">
+      <tr><td>Gold (<%= product.weight %> g × <%= inr(b.rate) %>)</td><td><%= inr(b.metal) %></td></tr>
+      <tr><td>Making (<%= product.making %>%)</td><td><%= inr(b.making) %></td></tr>
+      <tr><td>Stone<%= product.gem ? ' (' + product.gem + ')' : '' %></td><td><%= inr(b.stone) %></td></tr>
+      <tr><td>GST (3%)</td><td><%= inr(b.gst) %></td></tr>
+      <tr class="t"><td>You pay</td><td><%= inr(b.total) %></td></tr>
+    </table>
+    <div class="share" aria-hidden="true"><i style="width:<%= goldShare %>%"></i></div>
+    <p class="share-key"><span>Gold <%= goldShare %>%</span><span>Making and stones <%= 100 - goldShare %>%</span></p>
+  </div>
+  <% if (onBody) { %>
+  <div>
+    <h2 class="h3">On the body</h2>
+    <div class="ph ph-11"><img src="/img/v/site-onbody.jpg" alt="The necklace worn over an ivory saree" loading="lazy"></div>
+  </div>
+  <% } %>
+  <div>
+    <h2 class="h3">Notes</h2>
+    <dl class="notes">
+      <div><dt class="lbl">Exchange</dt><dd>Exchange this piece at any time at the prevailing gold rate. Making charges and GST are not refundable on exchange.</dd></div>
+      <div><dt class="lbl">Hallmark</dt><dd>BIS hallmarked gold with a unique HUID, so its purity can be checked for life.</dd></div>
+      <div><dt class="lbl">Delivery</dt><dd>Shipped insured in tamper-evident packaging, usually within 5 to 7 working days, or collect it from the showroom.</dd></div>
+      <div><dt class="lbl">Care</dt><dd>Store in a soft, dry pouch. Keep away from perfume and moisture. Clean with a soft, dry cloth.</dd></div>
     </dl>
-
-    <div class="acc">
-      <details open>
-        <summary>Price breakup</summary>
-        <table class="breakup">
-          <tr><td><%= product.karat %> gold · <%= product.weight %> g × <%= inr(b.rate) %></td><td><%= inr(b.metal) %></td></tr>
-          <tr><td>Making charges (<%= product.making %>%)</td><td><%= inr(b.making) %></td></tr>
-          <% if (b.stone) { %><tr><td>Certified stone value</td><td><%= inr(b.stone) %></td></tr><% } %>
-          <tr><td>GST (3%)</td><td><%= inr(b.gst) %></td></tr>
-          <tr class="t"><td>Total</td><td><%= inr(b.total) %></td></tr>
-        </table>
-      </details>
-      <details>
-        <summary>Exchange &amp; buyback</summary>
-        <p>Exchange this piece at any time at the prevailing gold rate. Making charges and GST are not refundable on exchange. Stone value is assessed against its certificate.</p>
-      </details>
-      <details>
-        <summary>Delivery &amp; collection</summary>
-        <p>Shipped fully insured in tamper-evident packaging, usually within 5–7 working days. You can also choose to collect from the showroom with photo ID.</p>
-      </details>
-    </div>
   </div>
 </section>
 
 <% if (related.length) { %>
-<section class="wrap related">
-  <div class="sec-top">
-    <div><p class="kicker">You may also love</p><h2 class="display">From the <em>same tray</em></h2></div>
-    <a href="/shop/<%= product.category %>" class="link-arrow">All <%= category ? category.name.toLowerCase() : '' %> <span>→</span></a>
-  </div>
-  <div class="grid grid-4">
-    <% related.forEach(function (p, i) { %><%- include('partials/product-card', { p: p, i: i }) %><% }) %>
+<section class="wrap sec">
+  <h2 class="h3">Shown with</h2>
+  <div class="with">
+    <% related.slice(0, 3).forEach(function (p) { %>
+      <a class="with-item" href="/product/<%= p.slug %>">
+        <span class="ph ph-11"><%- include('partials/pic', { p: p }) %></span>
+        <span class="tag">
+          <span class="lbl"><%= rj(p) %></span>
+          <span class="tag-name"><%= sc(p.name) %></span>
+          <span class="tag-spec"><%= metal(p) %>, <%= p.weight %> g</span>
+          <span class="tag-price"><%= inr(priceOf(p).total) %></span>
+        </span>
+      </a>
+    <% }) %>
   </div>
 </section>
 <% } %>

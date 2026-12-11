@@ -1,57 +1,67 @@
 <%- include('partials/head') %>
-<section class="rate-hero velvet-room" data-spotlight>
-  <div class="wrap">
-    <p class="kicker">Today at Ramdev · <%= fmtDateTime(ratesUpdated) %> IST</p>
-    <h1 class="display">Gold rate <em>per gram</em></h1>
-    <div class="board board-wide" aria-label="Gold rates per gram">
-      <% karats.forEach(function (k) { %>
-        <div class="board-row">
-          <span class="board-k"><%= k %><small><%= purity[k] %></small></span>
-          <span class="flaps" data-rate="<%= Math.round(rates[k] || 0) %>" aria-label="<%= inr(rates[k]) %> per gram"><b><%= Math.round(rates[k] || 0).toLocaleString('en-IN') %></b></span>
-          <span class="board-u">₹ / g</span>
-        </div>
-      <% }) %>
-      <% if (rates.SILVER) { %>
-        <div class="board-row board-silver"><span class="board-k">Silver</span><span class="flaps"><% String(Math.round(rates.SILVER)).split('').forEach(function (d) { %><b><%= d %></b><% }) %></span><span class="board-u">₹ / g</span></div>
-      <% } %>
+<section class="wrap hero hero-sm">
+  <div class="hero-copy">
+    <h1 class="lbl">Today’s gold, 22K per gram</h1>
+    <p class="rate-big rate-xl"><%= inr(rates['22K']) %></p>
+    <p class="meta">Updated <%= fmtDateTime(ratesUpdated) %> IST</p>
+  </div>
+  <div class="ph ph-21"><img src="/img/v/site-band.jpg" alt="A plain gold band" loading="eager"></div>
+</section>
+
+<section class="wrap karats" aria-label="Gold rates per gram">
+  <% karats.forEach(function (k) { %>
+    <div>
+      <p class="lbl"><%= k %></p>
+      <p class="karat-rate"><%= inr(rates[k]) %>/g</p>
+      <p class="meta"><%= inr((rates[k] || 0) * 10) %> (10 g)</p>
     </div>
-    <p class="fine">Indicative showroom rates, excluding making charges and GST. The final rate is fixed when you place an order.</p>
+  <% }) %>
+</section>
+<p class="wrap meta">Showroom rates before making charges and GST.<% if (rates.SILVER) { %> Silver <%= inr(rates.SILVER) %>/g.<% } %> The rate is fixed when you place an order.</p>
+
+<section class="wrap sec" data-rates='<%= JSON.stringify(rates) %>'>
+  <h2>Estimate a piece</h2>
+  <div class="two two-rule est">
+    <div class="fields fields-1">
+      <label class="field"><span class="lbl">Purity</span><select data-est="karat"><% karats.forEach(function (k) { %><option value="<%= k %>" <%= k === '22K' ? 'selected' : '' %>><%= k %> (<%= purity[k].split(' ')[0] %>)</option><% }) %></select></label>
+      <label class="field"><span class="lbl">Weight (in grams)</span><input type="number" min="0.1" step="0.01" value="10" data-est="weight"></label>
+      <label class="field"><span class="lbl">Making charges (%)</span><input type="number" min="0" max="40" step="0.5" value="12" data-est="making"></label>
+      <label class="field"><span class="lbl">Stones (₹, optional)</span><input type="number" min="0" step="100" value="0" data-est="stone"></label>
+    </div>
+    <table class="sum sum-lg" data-est-out>
+      <tr><td>Gold value</td><td data-o="metal">—</td></tr>
+      <tr><td>Making charges</td><td data-o="making">—</td></tr>
+      <tr><td>Stones</td><td data-o="stone">—</td></tr>
+      <tr><td>GST (3%)</td><td data-o="gst">—</td></tr>
+      <tr class="t big"><td>You pay</td><td data-o="total">—</td></tr>
+    </table>
   </div>
 </section>
 
-<section class="wrap tools" data-rates='<%= JSON.stringify(rates) %>'>
-  <div class="tool">
-    <p class="kicker">Estimator</p>
-    <h2 class="display">Price <em>any piece</em></h2>
-    <p class="lede">Have a design in mind, or an old piece to compare? Enter its details.</p>
-    <div class="fields">
-      <label class="field"><span>Weight (grams)</span><input type="number" min="0.1" step="0.01" value="10" data-est="weight"></label>
-      <label class="field"><span>Purity</span><select data-est="karat"><% karats.forEach(function (k) { %><option value="<%= k %>" <%= k === '22K' ? 'selected' : '' %>><%= k %></option><% }) %></select></label>
-      <label class="field"><span>Making charges (%)</span><input type="number" min="0" max="40" step="0.5" value="12" data-est="making"></label>
-      <label class="field"><span>Stone value (₹)</span><input type="number" min="0" step="100" value="0" data-est="stone"></label>
-    </div>
-    <table class="breakup" data-est-out>
-      <tr><td>Gold value</td><td data-o="metal">—</td></tr>
-      <tr><td>Making charges</td><td data-o="making">—</td></tr>
-      <tr><td>Stone value</td><td data-o="stone">—</td></tr>
-      <tr><td>GST (3%)</td><td data-o="gst">—</td></tr>
-      <tr class="t"><td>Estimated price</td><td data-o="total">—</td></tr>
-    </table>
-  </div>
+<section class="wrap cols3 notes-row">
+  <div><p class="lbl">Gold rate</p><p>Changes daily with the international market, the rupee and local demand.</p></div>
+  <div><p class="lbl">Making charges</p><p>Cover the craftsmanship, the complexity of the design and the time the piece takes.</p></div>
+  <div><p class="lbl">GST</p><p>3% is applied on the total of gold, making and stones.</p></div>
+</section>
 
-  <div class="tool tool-plan">
-    <p class="kicker">Savings plan</p>
-    <h2 class="display">Swarn <em>Sanchay</em></h2>
-    <p class="lede">Pay a fixed amount for 10 months and we add the 11th instalment. Redeem it against any jewellery.</p>
-    <div class="plan-amt"><span>Monthly instalment</span><b data-plan-out="inst">₹5,000</b></div>
-    <input type="range" class="range" min="1000" max="50000" step="500" value="5000" data-plan aria-label="Monthly instalment">
-    <div class="plan-sum">
-      <div><span>You pay</span><b data-plan-out="pay">—</b></div>
-      <div><span>We add</span><b data-plan-out="bonus">—</b></div>
-      <div class="hl"><span>You redeem</span><b data-plan-out="redeem">—</b></div>
+<section class="wrap sec">
+  <div class="band band-plan">
+    <div>
+      <p class="lbl">Savings plan</p>
+      <h2>Swarn Sanchay</h2>
+      <p>Pay a fixed amount for 10 months and we add the 11th instalment. Redeem it against any jewellery.</p>
+      <a href="/visit?interest=savings" class="lnk">Enrol at the showroom</a>
     </div>
-    <p class="fine">≈ <b data-plan-out="grams">—</b> of 22K gold at today’s rate.</p>
-    <a href="/visit?interest=savings" class="btn btn-gold">Enrol at the showroom</a>
+    <div>
+      <label class="lbl" for="plan">Monthly instalment <b data-plan-out="inst">₹5,000</b></label>
+      <input id="plan" type="range" class="range" min="1000" max="50000" step="500" value="5000" data-plan>
+      <table class="sum">
+        <tr><td>You pay</td><td data-plan-out="pay">—</td></tr>
+        <tr><td>We add</td><td data-plan-out="bonus">—</td></tr>
+        <tr class="t"><td>You redeem</td><td data-plan-out="redeem">—</td></tr>
+      </table>
+      <p class="meta">About <span data-plan-out="grams">—</span> of 22K gold at today’s rate.</p>
+    </div>
   </div>
 </section>
 <%- include('partials/footer') %>

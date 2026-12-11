@@ -1,40 +1,40 @@
 </main>
-<% if (!admin) { %>
-<footer class="ftr dark">
+<% if (!admin && !locals.slim) { %>
+<footer class="ftr">
   <div class="wrap ftr-grid">
     <div>
-      <p class="ftr-lead">Hallmarked gold and certified diamonds, priced in the open.</p>
-      <form class="ftr-news" data-news>
-        <label for="news-email" class="kicker">New designs, first</label>
-        <div><input id="news-email" type="email" required placeholder="Your email"><button class="btn btn-gold btn-sm">Join the list</button></div>
-      </form>
-    </div>
-    <div>
-      <p class="kicker">Shop</p>
+      <p class="lbl">Shop</p>
       <% categories.forEach(function (c) { %><a href="/shop/<%= c.slug %>"><%= c.name %></a><% }) %>
     </div>
     <div>
-      <p class="kicker">Collections</p>
-      <% collections.forEach(function (c) { %><a href="/collections/<%= c.slug %>"><%= c.name %></a><% }) %>
-      <a href="/gold-rate">Gold savings plan</a>
-      <a href="/our-story">Our craft</a>
+      <p class="lbl">Our service</p>
+      <a href="/collections/bridal">Bridal</a>
+      <a href="/try-on">Try on</a>
+      <a href="/gold-rate">Gold rate</a>
+      <a href="/visit">Book a visit</a>
     </div>
     <div>
-      <p class="kicker">Showroom</p>
-      <p><%= config.address %></p>
-      <p><%= config.hours %></p>
-      <p><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a></p>
-      <a href="/visit">Book an appointment</a>
+      <p class="lbl">About</p>
+      <a href="/our-story">Our story</a>
+      <% collections.forEach(function (c) { if (c.slug !== 'bridal') { %><a href="/collections/<%= c.slug %>"><%= c.name %></a><% } }) %>
+      <a href="/wishlist">Saved pieces</a>
+    </div>
+    <div>
+      <p class="lbl">Showroom</p>
+      <span><%= config.address %></span>
+      <span><%= config.hours %></span>
+      <a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a>
+      <% if (config.whatsapp) { %><a href="<%= waLink('Hello Ramdev Jewellers, I have a question.') %>" target="_blank" rel="noopener">WhatsApp</a><% } %>
+    </div>
+    <div class="ftr-news">
+      <label class="lbl" for="news-email">Get updates</label>
+      <form data-news><input id="news-email" type="email" required placeholder="Enter your email"><button class="lnk">Join</button></form>
+      <p class="fine">© <%= year %> Ramdev Jewellers. Hallmarked gold, priced in the open. Prices include 3% GST and use today’s gold rate.</p>
     </div>
   </div>
-  <div class="wrap ftr-legal">
-    <span>© <%= year %> Ramdev Jewellers</span>
-    <span>Prices include 3% GST and use today’s gold rate. The final price is fixed at checkout.</span>
-  </div>
-  <p class="ftr-word" aria-hidden="true">Ramdev</p>
 </footer>
 <% } %>
-<div class="toast" role="status" aria-live="polite" data-toast><i aria-hidden="true"></i><span></span></div>
-<script src="/js/app.js?v=6" defer></script>
+<div class="toast" role="status" aria-live="polite" data-toast><span></span></div>
+<script src="/js/app.js?v=21" defer></script>
 </body>
 </html>

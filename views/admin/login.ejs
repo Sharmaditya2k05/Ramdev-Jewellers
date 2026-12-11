@@ -1,8 +1,7 @@
 <%- include('../partials/head') %>
 <section class="adm-login">
   <form method="post" action="/admin/login" class="adm-card">
-    <img src="/brand/logo-on-ivory.jpg" alt="Ramdev Jewellers" width="1400" height="933">
-    <h1>Showroom admin</h1>
+        <h1>Showroom admin</h1>
     <% if (error) { %><p class="adm-alert"><%= error %></p><% } %>
     <label class="adm-field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required autofocus></label>
     <button class="adm-btn">Sign in</button>

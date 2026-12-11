@@ -12,7 +12,7 @@ Editorial and quiet: ivory paper, ink and gold, with very large Cormorant Garamo
 - **Curtain:** the full-screen menu's reveal is reused as the transition between pages.
 - **Homepage:** hero, running line of promises, category index beside a framed photo that changes with the row, bestsellers tray, full-width bridal photograph and suite, today's gold rate with an itemised bill, three collection "doors", a pinned four-step craft story, and the showroom.
 - **Motion:** driven by scroll or by the visitor's action; everything is switched off under `prefers-reduced-motion`.
-- **Photography:** real photos in `public/img/` (free Pexels and Unsplash stock; see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
+- **Photography:** AI-generated photos in `public/img/v/` (see `docs/PHOTO-CREDITS.md`). Replace the product photos with your own pieces before launch.
 
 ## Run locally
 ```bash

@@ -1,72 +1,68 @@
 <%- include('partials/head') %>
-<section class="wrap page-head">
-  <p class="kicker">Checkout</p>
-  <h1 class="display">Almost <em>yours.</em></h1>
-</section>
+<ol class="steps" aria-label="Checkout steps"><li class="on lbl">1 Details</li><li class="lbl">2 Payment</li><li class="lbl">3 Confirmation</li></ol>
 
-<form class="wrap bag checkout" method="post" action="/checkout" novalidate>
-  <div class="co-form">
-    <fieldset class="co-block">
-      <legend><span>1</span> Contact</legend>
-      <div class="fields">
-        <label class="field"><span>Full name</span><input name="name" autocomplete="name" required value="<%= form.name || '' %>"><%- include('partials/field-error', { field: 'name' }) %></label>
-        <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="<%= form.phone || '' %>" placeholder="+91"><%- include('partials/field-error', { field: 'phone' }) %></label>
-        <label class="field full"><span>Email <em>(optional, for your receipt)</em></span><input name="email" type="email" autocomplete="email" value="<%= form.email || '' %>"><%- include('partials/field-error', { field: 'email' }) %></label>
-      </div>
-    </fieldset>
+<form class="wrap two two-rule" method="post" action="/checkout" novalidate>
+  <div class="co">
+    <h1 class="h2">Contact</h1>
+    <div class="fields">
+      <label class="field"><span class="lbl">Full name</span><input name="name" autocomplete="name" required value="<%= form.name || '' %>"><%- include('partials/field-error', { field: 'name' }) %></label>
+      <label class="field"><span class="lbl">Mobile number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="<%= form.phone || '' %>" placeholder="10-digit mobile number"><%- include('partials/field-error', { field: 'phone' }) %></label>
+      <label class="field full"><span class="lbl">Email (optional, for your receipt)</span><input name="email" type="email" autocomplete="email" value="<%= form.email || '' %>"><%- include('partials/field-error', { field: 'email' }) %></label>
+    </div>
 
-    <fieldset class="co-block">
-      <legend><span>2</span> Delivery</legend>
-      <div class="fields">
-        <label class="field full"><span>Address</span><textarea name="address" rows="2" autocomplete="street-address" required><%= form.address || '' %></textarea><%- include('partials/field-error', { field: 'address' }) %></label>
-        <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required value="<%= form.city || '' %>"><%- include('partials/field-error', { field: 'city' }) %></label>
-        <label class="field"><span>PIN code</span><input name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required value="<%= form.pincode || '' %>"><%- include('partials/field-error', { field: 'pincode' }) %></label>
-        <label class="field full"><span>Notes <em>(engraving, gift wrap, collect from showroom…)</em></span><input name="notes" value="<%= form.notes || '' %>"></label>
-      </div>
-    </fieldset>
+    <h2 class="h2">Delivery</h2>
+    <div class="fields">
+      <label class="field full"><span class="lbl">Address</span><input name="address" autocomplete="street-address" required value="<%= form.address || '' %>"><%- include('partials/field-error', { field: 'address' }) %></label>
+      <label class="field"><span class="lbl">City</span><input name="city" autocomplete="address-level2" required value="<%= form.city || '' %>"><%- include('partials/field-error', { field: 'city' }) %></label>
+      <label class="field"><span class="lbl">PIN code</span><input name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required value="<%= form.pincode || '' %>"><%- include('partials/field-error', { field: 'pincode' }) %></label>
+    </div>
+    <p class="meta">Insured and trackable, free. To collect from the showroom instead, say so in the note.</p>
 
-    <fieldset class="co-block">
-      <legend><span>3</span> Payment</legend>
-      <div class="pay-opts">
-        <label class="pay-opt <%= canRazorpay ? '' : 'off' %>">
-          <input type="radio" name="method" value="razorpay" <%= !canRazorpay ? 'disabled' : '' %> <%= (form.method === 'razorpay' || (!form.method && canRazorpay)) ? 'checked' : '' %>>
-          <span class="pay-body">
-            <b>Card, netbanking, UPI &amp; wallets</b>
-            <small><%= canRazorpay ? 'Secured by Razorpay. EMI available on eligible cards.' : 'Not available yet' %></small>
-          </span>
-          <span class="pay-logos">Razorpay</span>
-        </label>
-        <label class="pay-opt <%= canUpi ? '' : 'off' %>">
-          <input type="radio" name="method" value="upi" <%= !canUpi ? 'disabled' : '' %> <%= (form.method === 'upi' || (!form.method && !canRazorpay && canUpi)) ? 'checked' : '' %>>
-          <span class="pay-body">
-            <b>Scan &amp; pay with UPI</b>
-            <small><%= canUpi ? 'Pay directly to the showroom by QR code, then share your UTR.' : (config.upi.enabled ? 'Available for orders up to ' + inr(config.upi.max) : 'Not available yet') %></small>
-          </span>
-          <span class="pay-logos">UPI</span>
-        </label>
-      </div>
-      <%- include('partials/field-error', { field: 'method' }) %>
-      <% if (!canRazorpay && !canUpi) { %>
-        <p class="alert">Online payment isn’t switched on yet. <% if (config.whatsapp) { %><a href="/cart">Order on WhatsApp from your bag</a> instead.<% } %></p>
-      <% } %>
-    </fieldset>
+    <h2 class="h2">Payment</h2>
+    <div class="opts">
+      <label class="opt <%= canUpi ? '' : 'off' %>">
+        <input type="radio" name="method" value="upi" <%= !canUpi ? 'disabled' : '' %> <%= (form.method === 'upi' || (!form.method && canUpi)) ? 'checked' : '' %>>
+        <span><b class="lbl">UPI</b><small><%= canUpi ? 'Scan a QR code and pay the showroom directly' : (config.upi.enabled ? 'For orders up to ' + inr(config.upi.max) : 'Not available yet') %></small></span>
+      </label>
+      <label class="opt <%= canRazorpay ? '' : 'off' %>">
+        <input type="radio" name="method" value="razorpay" <%= !canRazorpay ? 'disabled' : '' %> <%= (form.method === 'razorpay' || (!form.method && !canUpi && canRazorpay)) ? 'checked' : '' %>>
+        <span><b class="lbl">Card, net banking, EMI</b><small><%= canRazorpay ? 'Secured by Razorpay' : 'Not available yet' %></small></span>
+      </label>
+    </div>
+    <%- include('partials/field-error', { field: 'method' }) %>
+    <% if (!canRazorpay && !canUpi) { %>
+      <p class="alert">Online payment isn’t switched on yet. <% if (config.whatsapp) { %><a href="/cart">Order on WhatsApp from your bag</a> instead.<% } else { %>Please call the showroom on <%= config.phone %>.<% } %></p>
+    <% } %>
+
+    <h2 class="h2">Note</h2>
+    <div class="fields">
+      <label class="field full"><span class="lbl">Note (optional)</span><input name="notes" value="<%= form.notes || '' %>" placeholder="Engraving, gift wrap, collect from showroom"></label>
+    </div>
+
+    <button class="btn btn-w" type="submit" <%= (!canRazorpay && !canUpi) ? 'disabled' : '' %>>Continue to payment</button>
   </div>
 
-  <aside class="summary">
-    <h2>Your order</h2>
-    <ul class="co-items">
-      <% lines.forEach(function (l) { %>
-        <li><span class="co-thumb velvet velvet-<%= velvetOf(l.product) %>"><%- art(l.product) %></span><span><%= l.product.name %><small><%= l.product.karat %> · <%= l.product.weight %> g<%= l.size ? ' · ' + l.size : '' %> × <%= l.qty %></small></span><b><%= inr(l.lineTotal) %></b></li>
-      <% }) %>
-    </ul>
-    <dl>
-      <div><dt>Subtotal</dt><dd><%= inr(totals.subtotal) %></dd></div>
-      <div><dt>GST (3%)</dt><dd><%= inr(totals.gst) %></dd></div>
-      <div><dt>Insured delivery</dt><dd>Free</dd></div>
-      <div class="t"><dt>Total</dt><dd><%= inr(totals.total) %></dd></div>
-    </dl>
-    <button class="btn btn-gold btn-block" type="submit" <%= (!canRazorpay && !canUpi) ? 'disabled' : '' %>>Place order · <%= inr(totals.total) %></button>
-    <p class="fine">By placing the order you agree that the gold rate is locked at today’s rate for this order.</p>
+  <aside class="side">
+    <h2 class="h2">Order summary</h2>
+    <% lines.forEach(function (l) { %>
+      <div class="mini">
+        <span class="ph ph-11"><%- include('partials/pic', { p: l.product, alt: '' }) %></span>
+        <span class="tag">
+          <span class="lbl"><%= rj(l.product) %></span>
+          <span class="tag-name"><%= sc(l.product.name) %></span>
+          <span class="tag-spec"><%= metal(l.product) %>, <%= l.product.weight %> g<%= l.size ? ', size ' + l.size : '' %></span>
+          <span class="tag-price"><%= inr(l.lineTotal) %></span>
+        </span>
+        <span class="meta">Qty <%= l.qty %></span>
+      </div>
+    <% }) %>
+    <table class="sum">
+      <tr><td>Subtotal</td><td><%= inr(totals.subtotal) %></td></tr>
+      <tr><td>GST (3%)</td><td><%= inr(totals.gst) %></td></tr>
+      <tr><td>Insured delivery</td><td>Free</td></tr>
+      <tr class="t big"><td>Total</td><td><%= inr(totals.total) %></td></tr>
+    </table>
+    <p class="meta">The gold rate is fixed at today’s rate when you place the order.</p>
   </aside>
 </form>
 <%- include('partials/footer') %>

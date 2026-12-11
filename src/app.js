@@ -24,6 +24,33 @@ const fmtDateTime = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: 'nume
 const str = (v, max = 300) => String(v ?? '').trim().slice(0, max);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* Catalogue label helpers: "RJ 008", sentence-case names, "22K yellow gold". */
+const rj = (p) => `RJ ${String(p.id).padStart(3, '0')}`;
+const sc = (s) => { const t = String(s || ''); return t.charAt(0) + t.slice(1).toLowerCase(); };
+const metal = (p) => metalName(p).replace(/ (Yellow|Rose|White) Gold/, (m) => m.toLowerCase());
+/* Try-on: which flat cut-out is layered over the camera picture, by kind of piece. */
+/* Try-on cut-outs exist only for these pieces, so the mirror never shows a different piece than the one named. */
+const OVERLAY = {
+  'padmini-lotus-jhumkas': { src: '/img/v/overlay-jhumka.png', kind: 'ear' },
+  'chandni-diamond-studs': { src: '/img/v/overlay-studs.png', kind: 'ear' },
+  'rani-haar-temple-necklace': { src: '/img/v/overlay-ranihaar.png', kind: 'neck' },
+  'shringar-emerald-necklace': { src: '/img/v/overlay-emerald.png', kind: 'neck' },
+  'saubhagya-mangalsutra': { src: '/img/v/overlay-mangalsutra.png', kind: 'neck' },
+};
+const overlayOf = (p) => OVERLAY[p.slug] || null;
+const tryable = (p) => !!OVERLAY[p.slug];
+/* The next seven days in India, for the appointment form. */
+function nextDays(n = 7) {
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(Date.now() + i * DAY);
+    const iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+    const part = (o) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...o }).format(d);
+    out.push({ iso, wd: part({ weekday: 'short' }), day: part({ day: 'numeric', month: 'short' }) });
+  }
+  return out;
+}
+
 /* ─────────────────────────── cart (signed cookie) ─────────────────────────── */
 function readCart(req) {
   const raw = req.signedCookies?.rj_cart;
@@ -121,7 +148,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'SAMEORIGIN',
-      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Permissions-Policy': 'camera=(self), microphone=(), geolocation=()',
     });
     next();
   });
@@ -130,7 +157,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.use(async (req, res, next) => {
     const c = config();
     const store = await getStore();
-    const [{ rates, updatedAt }, categories, collections] = await Promise.all([store.getRates(), store.listCategories(), store.listCollections()]);
+    const [{ rates, updatedAt }, categories, collections, catalogue] = await Promise.all([store.getRates(), store.listCategories(), store.listCollections(), store.listProducts()]);
     const cart = readCart(req);
     req.store = store;
     req.rates = rates;
@@ -140,7 +167,8 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
       cartCount: cart.reduce((s, l) => s + l.qty, 0),
       path: req.path, year: new Date().getFullYear(), canonical: c.siteUrl + req.path,
       title: '', description: '', bodyClass: '', notice: null, error: null, errors: null, form: {}, admin: false,
-      inr, art, velvetOf, metalName, fmtDate, fmtDateTime, purity: PURITY,
+      inr, art, velvetOf, metalName, fmtDate, fmtDateTime, purity: PURITY, rj, sc, metal, tryable, overlayOf,
+      menuPiece: catalogue.find((p) => p.featured) || catalogue[0] || null,
       priceOf: (p) => priceOf(p, rates),
       waLink: (text) => (c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(text)}` : ''),
       statusLabel: (s) => STATUS_LABEL[s] || s,
@@ -251,7 +279,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
     if (!lines.length) return res.redirect('/cart');
     const c = res.locals.config;
     res.view('checkout', {
-      title: 'Checkout | Ramdev Jewellers', lines, totals, form: {},
+      title: 'Checkout | Ramdev Jewellers', lines, totals, form: {}, slim: { href: '/cart', text: 'Back to bag' },
       canRazorpay: c.razorpay.enabled, canUpi: c.upi.enabled && totals.total <= c.upi.max,
     });
   });
@@ -276,7 +304,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
     if (!/^\d{6}$/.test(form.pincode)) errors.pincode = 'Enter a 6-digit PIN code.';
     if (!((form.method === 'razorpay' && canRazorpay) || (form.method === 'upi' && canUpi))) errors.method = 'Choose a payment method.';
     if (Object.keys(errors).length) {
-      return res.status(422).view('checkout', { title: 'Checkout | Ramdev Jewellers', lines, totals, form, errors, canRazorpay, canUpi });
+      return res.status(422).view('checkout', { title: 'Checkout | Ramdev Jewellers', lines, totals, form, errors, canRazorpay, canUpi, slim: { href: '/cart', text: 'Back to bag' } });
     }
 
     const orderNo = newOrderNo();
@@ -300,7 +328,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
     const { order, items } = found;
     if (order.status !== 'awaiting_payment') return res.redirect(`/order/${order.orderNo}`);
     const c = res.locals.config;
-    const data = { title: `Pay for order ${order.orderNo} | Ramdev Jewellers`, order, items, method: order.paymentMethod, notice: req.query.failed ? 'The payment didn’t go through. You can try again, nothing was charged twice.' : null };
+    const data = { title: `Pay for order ${order.orderNo} | Ramdev Jewellers`, order, items, method: order.paymentMethod, slim: { href: `/order/${order.orderNo}`, text: 'Order details' }, notice: req.query.failed ? 'The payment didn’t go through. You can try again, nothing was charged twice.' : null };
 
     if (order.paymentMethod === 'razorpay') {
       if (!c.razorpay.enabled) return res.view('pay', { ...data, error: 'Card/netbanking payments are not configured yet. Please contact the store.' });
@@ -347,7 +375,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
     if (!isValidUtr(utr)) {
       const c = res.locals.config;
       const upiHref = upiLink(c.upi, { amount: order.total, orderNo: order.orderNo });
-      return res.status(422).view('pay', { title: 'Pay | Ramdev Jewellers', order, items, method: 'upi', upiHref, qrSvg: await upiQrSvg(upiHref), errors: { utr: 'The UTR / UPI reference is the 12-digit number in your UPI app’s payment details.' }, form: { utr } });
+      return res.status(422).view('pay', { title: 'Pay | Ramdev Jewellers', order, items, method: 'upi', slim: { href: `/order/${order.orderNo}`, text: 'Order details' }, upiHref, qrSvg: await upiQrSvg(upiHref), errors: { utr: 'The UTR / UPI reference is the 12-digit number in your UPI app’s payment details.' }, form: { utr } });
     }
     await req.store.updateOrder(order.orderNo, { status: 'verifying', upiUtr: utr });
     res.redirect(`/order/${order.orderNo}?thanks=1`);
@@ -356,7 +384,8 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/order/:orderNo', async (req, res, next) => {
     const found = await req.store.getOrder(req.params.orderNo);
     if (!found) return next();
-    res.view('order', { title: `Order ${found.order.orderNo} | Ramdev Jewellers`, ...found, notice: req.query.thanks ? 'thanks' : null });
+    const all = await req.store.listProducts({ includeInactive: true });
+    res.view('order', { title: `Order ${found.order.orderNo} | Ramdev Jewellers`, ...found, products: all, notice: req.query.thanks ? 'thanks' : null });
   });
 
   /* ─────────────── content pages ─────────────── */
@@ -368,18 +397,27 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/our-story', (req, res) => res.view('story', { title: 'Our Craft | Ramdev Jewellers', bodyClass: 'is-paper' }));
   app.get('/visit', async (req, res) => {
     const product = req.query.product ? await req.store.getProductBySlug(str(req.query.product, 80)) : null;
-    res.view('visit', { title: 'Visit & Book an Appointment | Ramdev Jewellers', product, form: { interest: product ? 'Try on a specific piece' : '' }, notice: req.query.booked ? 'booked' : null });
+    res.view('visit', { title: 'Visit & Book an Appointment | Ramdev Jewellers', product, form: { interest: product ? 'A specific piece' : str(req.query.interest, 30) === 'savings' ? 'Gold savings plan' : '' }, days: nextDays(), notice: req.query.booked ? 'booked' : null });
   });
   app.post('/visit', async (req, res) => {
     const b = req.body;
-    const form = { name: str(b.name, 80), phone: str(b.phone, 20).replace(/[^\d+]/g, ''), visitDate: str(b.date, 10), interest: str(b.interest, 60), product: str(b.product, 80), message: str(b.message, 500) };
+    const form = { name: str(b.name, 80), phone: str(b.phone, 20).replace(/[^\d+]/g, ''), visitDate: str(b.date, 10), interest: str(b.interest, 60), product: str(b.product, 80), message: [/^\d{2}:\d{2} [ap]m$/.test(b.time || '') ? `Preferred time ${b.time}` : '', str(b.message, 460)].filter(Boolean).join('. ') };
     const errors = {};
     if (form.name.length < 2) errors.name = 'Please tell us your name.';
     if (!/^\+?\d{10,13}$/.test(form.phone)) errors.phone = 'Enter a valid mobile number.';
     if (form.visitDate && !/^\d{4}-\d{2}-\d{2}$/.test(form.visitDate)) errors.date = 'Pick a date.';
-    if (Object.keys(errors).length) return res.status(422).view('visit', { title: 'Visit | Ramdev Jewellers', form, errors });
+    if (Object.keys(errors).length) return res.status(422).view('visit', { title: 'Visit | Ramdev Jewellers', form, errors, days: nextDays(), product: null });
     await req.store.createAppointment(form);
     res.redirect('/visit?booked=1#book');
+  });
+  app.get('/try-on', async (req, res) => {
+    const all = (await req.store.listProducts()).filter(tryable);
+    const product = all.find((p) => p.slug === str(req.query.piece, 80)) || all.find((p) => p.art === 'jhumka') || all[0] || null;
+    res.view('try-on', {
+      title: 'Try It On | Ramdev Jewellers',
+      description: 'See Ramdev earrings, necklaces and mangalsutras on yourself with your camera. Your picture never leaves your device.',
+      products: all, product,
+    });
   });
   app.get('/wishlist', (req, res) => res.view('wishlist', { title: 'Wishlist | Ramdev Jewellers' }));
 
@@ -394,7 +432,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/sitemap.xml', async (req, res) => {
     const base = res.locals.config.siteUrl || `${req.protocol}://${req.get('host')}`;
     const products = await req.store.listProducts();
-    const urls = ['/', '/shop', '/gold-rate', '/our-story', '/visit',
+    const urls = ['/', '/shop', '/try-on', '/gold-rate', '/our-story', '/visit',
       ...res.locals.categories.map((c) => `/shop/${c.slug}`),
       ...res.locals.collections.map((c) => `/collections/${c.slug}`),
       ...products.map((p) => `/product/${p.slug}`)];

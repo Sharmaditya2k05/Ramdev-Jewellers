@@ -1,9 +1,0 @@
-<% var b = priceOf(p); %>
-<a class="pr" href="/product/<%= p.slug %>" data-reveal>
-  <span class="pr-thumb velvet velvet-<%= velvetOf(p) %>"><% if (p.imageUrl) { %><img class="art" src="<%= p.imageUrl %>" alt="" loading="lazy"><% } else { %><%- art(p) %><% } %></span>
-  <span class="pr-name"><%= p.name %><% if (p.tag) { %> <em><%= p.tag %></em><% } %></span>
-  <span class="pr-spec"><%= p.karat %> · <%= p.weight %> g</span>
-  <span class="pr-spec hide-sm"><%= p.gem ? p.gem.charAt(0).toUpperCase() + p.gem.slice(1) : '—' %></span>
-  <span class="pr-price"><%= inr(b.total) %></span>
-  <span class="pr-go" aria-hidden="true">→</span>
-</a>

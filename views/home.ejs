@@ -1,218 +1,113 @@
 <%- include('partials/head') %>
 <%
-  function heroType(hidden) { return '<div class="hero-type"' + (hidden ? ' aria-hidden="true"' : '') + '><p>Gold that stays</p><p>in the family</p></div>'; }
-  function heroFoot(light) {
-    var t = light ? ' tabindex="-1"' : '';
-    return '<div class="hero-foot' + (light ? ' dark" aria-hidden="true' : '') + '">' +
-      '<p class="lede">Hallmarked 22K gold, certified diamonds and bridal sets finished by hand, priced from today’s gold rate with the full breakup shown.</p>' +
-      '<div class="hero-ctas"><a href="/shop" class="btn btn-gold"' + t + '>Shop the collection</a><a href="/visit" class="btn btn-line"' + t + '>Book a visit</a></div></div>';
-  }
+  var hero = featured.find(function (p) { return p.art === 'necklace'; }) || featured[0];
+  var three = featured.filter(function (p) { return p !== hero; });
+  three = [three.find(function (p) { return p.category === 'rings'; }), three.find(function (p) { return p.category === 'earrings'; }), three.find(function (p) { return p.art === 'temple'; })]
+    .filter(Boolean);
+  if (three.length < 3) three = featured.filter(function (p) { return p !== hero; }).slice(0, 3);
+  var sample = three[0] || hero;
+  var sb = priceOf(sample);
+  var words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  var tryPiece = products.find(function (p) { return p.art === 'jhumka'; });
 %>
 
-<!-- ═════════ HERO · the window opens as you scroll ═════════ -->
-<section class="hero" data-hero>
-  <div class="hero-pin">
-    <h1 class="skip">Ramdev Jewellers: gold that stays in the family</h1>
-    <div class="hero-ink"><%- heroType(true) %><%- heroFoot(false) %></div>
-    <div class="hero-win">
-      <img src="/img/site/hero-bride.jpg?v=2" alt="A bride in a blush lehenga wearing a polki and emerald necklace set" width="1200" height="1500" fetchpriority="high">
-      <%- heroType(true) %><%- heroFoot(true) %>
+<section class="wrap hero">
+  <div class="hero-copy">
+    <h1>Gold that stays<br>in the family.</h1>
+    <p class="lede">Hallmarked gold, certified diamonds and bridal sets, priced from today’s rate with the full breakup shown.</p>
+    <div class="acts">
+      <a class="lnk" href="/shop">Enter the shop</a>
+      <a class="lnk" href="/visit">Book a visit</a>
     </div>
-    <span class="hero-cue" aria-hidden="true">Scroll</span>
   </div>
+  <a class="hero-piece" href="/product/<%= hero.slug %>">
+    <span class="ph ph-32"><%- include('partials/pic', { p: hero, eager: true }) %></span>
+    <span class="tag">
+      <span class="lbl"><%= rj(hero) %></span>
+      <span class="tag-name"><%= sc(hero.name) %></span>
+      <span class="tag-spec"><%= metal(hero) %>, <%= hero.weight %> g</span>
+      <span class="tag-price"><%= inr(priceOf(hero).total) %></span>
+    </span>
+  </a>
 </section>
 
-<!-- ═════════ RUNNING LINE ═════════ -->
-<div class="marq" aria-label="BIS hallmarked gold, certified diamonds, lifetime exchange, insured delivery">
-  <div aria-hidden="true">
-    <% for (var m = 0; m < 2; m++) { ['BIS hallmarked, with a HUID on every piece', 'Certified diamonds', 'Lifetime exchange at the day’s rate', 'Insured delivery', 'Made by hand'].forEach(function (t) { %><span><%= t %></span><i></i><% }); } %>
-  </div>
-</div>
+<p class="wrap ruled"><span>BIS hallmarked. Certified diamonds. Lifetime exchange at the day’s rate.</span></p>
 
-<!-- ═════════ THE INDEX ═════════ -->
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-row">
-      <h2 class="big lu" data-reveal><span>Find your piece</span></h2>
-      <p class="lede">Six kinds of jewellery, every one hallmarked. Start with what you have in mind.</p>
-    </div>
-    <div class="ix-grid">
-      <ul class="index">
-        <% categories.forEach(function (c, i) { %>
-          <li><a href="/shop/<%= c.slug %>" class="ix-row<%= i === 0 ? ' on' : '' %>" data-ix="<%= i %>">
-            <span class="ix-num">0<%= i + 1 %></span>
-            <span class="ix-text">
-              <span class="ix-name"><%= c.name %></span>
-              <span class="ix-blurb"><%= c.blurb %></span>
-            </span>
-            <span class="ix-count"><%= counts[c.slug] || 0 %> designs</span>
-            <span class="ix-pic"><img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy"></span>
-          </a></li>
-        <% }) %>
-      </ul>
-      <div class="ix-frame" aria-hidden="true">
-        <% categories.forEach(function (c, i) { %>
-          <img src="/img/site/cat-<%= c.slug %>.jpg" alt="" width="800" height="800" loading="lazy" data-ix-img="<%= i %>"<%- i === 0 ? ' class="on"' : '' %>>
-        <% }) %>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ BESTSELLERS ═════════ -->
-<section class="tray-sec" id="tray">
-  <div class="wrap sec-row">
-    <h2 class="big lu" data-reveal><span>Loved in our <em>showroom</em></span></h2>
-    <div class="tray-ctrl">
-      <button type="button" class="round" data-tray-prev aria-label="Previous pieces">←</button>
-      <button type="button" class="round" data-tray-next aria-label="Next pieces">→</button>
-      <a href="/shop" class="link-arrow">View all jewellery</a>
-    </div>
-  </div>
-  <div class="tray" data-tray>
-    <% featured.forEach(function (p, i) { %>
-      <%- include('partials/product-card', { p: p, i: i }) %>
-    <% }) %>
-  </div>
-  <div class="wrap"><div class="tray-progress"><i data-tray-bar></i></div></div>
-</section>
-
-<!-- ═════════ BRIDAL ═════════ -->
-<section class="cine dark" id="bridal">
-  <div class="cine-bg"><img src="/img/site/collection.jpg" alt="A bridal set of gold necklaces, bangles and earrings laid out together" width="1800" height="1100" loading="lazy" data-parallax></div>
-  <div class="wrap cine-in">
-    <p class="kicker">The Bridal Trousseau</p>
-    <h2 class="big lu" data-reveal><span>Made for the <em>biggest day</em></span></h2>
-    <p class="lede">Rani haars, temple jhumkas, kangans and mangalsutras in 22K gold, finished by hand and sized for you in our showroom.</p>
-    <div class="hero-ctas">
-      <a href="/collections/bridal" class="btn btn-gold">See the bridal collection</a>
-      <a href="/visit" class="btn btn-line">Book a consultation</a>
-    </div>
-  </div>
-</section>
-<div class="suite dark">
-  <ul class="wrap">
-    <% bridal.slice(0, 5).forEach(function (p, i) { %>
-      <li data-reveal style="--d:<%= i %>"><a href="/product/<%= p.slug %>">
-        <span class="suite-pic"><%- art(p) %></span>
-        <b><%= p.name %></b>
-        <small><%= metalName(p) %>, <%= p.weight %> g</small>
-        <span class="p"><%= inr(priceOf(p).total) %></span>
-      </a></li>
-    <% }) %>
-  </ul>
-</div>
-
-<!-- ═════════ TODAY'S GOLD ═════════ -->
-<% var bp = featured.find(function (p) { return p.stone; }) || featured[0]; var bb = bp ? priceOf(bp) : null; %>
-<section class="sec">
-  <div class="wrap gold-grid">
-    <div class="gold-copy">
-      <p class="kicker">Today’s gold rate, per gram</p>
-      <p class="gold-num" data-gold aria-live="polite"><sup>₹</sup><span data-gold-num><%= Math.round(rates['22K'] || 0).toLocaleString('en-IN') %></span></p>
-      <p class="lede">Updated <%= fmtDateTime(ratesUpdated) %> IST<%= storeKind === 'memory' ? ' (demo rates)' : '' %>. Every price on this site is worked out from this number, and you see how.</p>
-      <div class="gold-tabs" role="group" aria-label="Purity">
-        <% ['24K','22K','18K','14K'].forEach(function (k) { %>
-          <button type="button" data-gold-tab="<%= Math.round(rates[k] || 0) %>" aria-pressed="<%= k === '22K' %>"><%= k %></button>
-        <% }) %>
-        <a href="/gold-rate" class="link-arrow" style="align-self:center;margin-left:1rem">Estimate any piece</a>
-      </div>
-    </div>
-    <% if (bp) { %>
-    <div class="bill">
-      <a class="bill-piece" href="/product/<%= bp.slug %>">
-        <span class="bl-thumb"><%- art(bp) %></span>
-        <span><b><%= bp.name %></b><span><%= metalName(bp) %>, <%= bp.weight %> g</span></span>
+<section class="wrap sec">
+  <h2 class="lbl sec-lbl">The collection</h2>
+  <div class="cats">
+    <% categories.forEach(function (c, i) { var first = products.find(function (p) { return p.category === c.slug; }); %>
+      <a class="cat" href="/shop/<%= c.slug %>">
+        <span class="ph ph-54"><% if (first) { %><%- include('partials/pic', { p: first, alt: '' }) %><% } %></span>
+        <span class="lbl"><%= String(i + 1).padStart(2, '0') %></span>
+        <span class="lbl"><%= c.name %></span>
       </a>
-      <div class="bill-bar" data-reveal aria-hidden="true">
-        <i style="--w:<%= bb.metal %>;--c:#c9a45c;--n:0"></i>
-        <i style="--w:<%= bb.making %>;--c:#8a6535;--n:1"></i>
-        <% if (bb.stone) { %><i style="--w:<%= bb.stone %>;--c:#8e1230;--n:2"></i><% } %>
-        <i style="--w:<%= bb.gst %>;--c:#b9ab98;--n:3"></i>
-      </div>
-      <table>
-        <tr><td style="--c:#c9a45c"><%= bp.karat %> gold, <%= bp.weight %> g × <%= inr(bb.rate) %></td><td><%= inr(bb.metal) %></td></tr>
-        <tr><td style="--c:#8a6535">Making charges (<%= bp.making %>%)</td><td><%= inr(bb.making) %></td></tr>
-        <% if (bb.stone) { %><tr><td style="--c:#8e1230">Certified stone value</td><td><%= inr(bb.stone) %></td></tr><% } %>
-        <tr><td style="--c:#b9ab98">GST (3%)</td><td><%= inr(bb.gst) %></td></tr>
-        <tr class="t"><td>You pay</td><td><%= inr(bb.total) %></td></tr>
-      </table>
-      <p class="bill-note">A real bill for one of our bestsellers. The price is fixed when you place the order.</p>
-    </div>
-    <% } %>
+    <% }) %>
+  </div>
+
+  <div class="trio">
+    <% three.forEach(function (p) { %>
+      <a class="trio-item" href="/product/<%= p.slug %>">
+        <span class="ph ph-54"><%- include('partials/pic', { p: p }) %></span>
+        <span class="tag">
+          <span class="lbl"><%= rj(p) %></span>
+          <span class="tag-name"><%= sc(p.name) %></span>
+          <span class="tag-spec"><%= metal(p) %>, <%= p.weight %> g</span>
+          <span class="tag-price"><%= inr(priceOf(p).total) %></span>
+        </span>
+      </a>
+    <% }) %>
+  </div>
+  <p class="center"><a class="lnk" href="/shop">See all <%= words[products.length] || products.length %> pieces</a></p>
+</section>
+
+<section class="wrap split sec">
+  <div class="ph ph-21"><img src="/img/v/site-bridal.jpg" alt="A bride wearing a kundan and pearl choker" loading="lazy"></div>
+  <div class="split-copy">
+    <p class="lbl">Bridal</p>
+    <h2>Made for the biggest day.</h2>
+    <p>Bridal sets in gold, kundan, polki and diamonds: rani haars, temple jhumkas, kangans and mangalsutras.</p>
+    <p>Come with the family, try the whole set on, and take your time.</p>
+    <a class="lnk" href="/collections/bridal">See the bridal pieces</a>
   </div>
 </section>
 
-<!-- ═════════ COLLECTIONS ═════════ -->
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-row"><h2 class="big lu" data-reveal><span>Three ways to <em>wear gold</em></span></h2></div>
-    <div class="doors">
-      <% var collImg = { 'bridal': 'door-bridal', 'everyday-diamonds': 'door-diamonds', 'heritage': 'door-heritage' }; %>
-      <% collections.forEach(function (c) { %>
-        <a href="/collections/<%= c.slug %>" class="door">
-          <span class="door-img"><img src="/img/site/<%= collImg[c.slug] || 'collection' %>.jpg" alt="" loading="lazy"></span>
-          <span class="door-body">
-            <span class="door-name"><%= c.name %></span>
-            <span class="door-more"><span><span><%= c.blurb %></span><span class="link-arrow">See the collection</span></span></span>
-          </span>
-        </a>
-      <% }) %>
+<section class="wrap sec">
+  <div class="band">
+    <div class="ph ph-32 band-ph">
+      <img src="/img/v/site-tryon-crop.jpg" alt="An earring seen through the try-on frame" loading="lazy">
+      <i class="corners" aria-hidden="true"></i>
     </div>
-  </div>
-</section>
-
-<!-- ═════════ CRAFT ═════════ -->
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-row">
-      <h2 class="big lu" data-reveal><span>From sketch <em>to heirloom</em></span></h2>
-      <a href="/our-story" class="link-arrow">Read how we work</a>
-    </div>
-    <div class="craft-grid" data-craft>
-      <figure class="craft-pin">
-        <img class="on" src="/img/site/step-1.jpg" alt="A jeweller at the bench, working under a lamp" loading="lazy">
-        <img src="/img/site/step-2.jpg" alt="Hands filing a gold ring" loading="lazy">
-        <img src="/img/site/step-3.jpg" alt="A gold cluster ring set with diamonds" loading="lazy">
-        <img src="/img/site/step-4.jpg" alt="Finished pieces on display" loading="lazy">
-      </figure>
-      <div>
-        <% [
-          ['Drawn', 'Every design begins as a pencil sketch, drawing on lotus, temple and Mughal motifs.'],
-          ['Cast', 'Gold is alloyed to the exact karat, cast, then filed and polished by hand.'],
-          ['Set', 'Each certified stone is placed by eye and by hand, prong by prong.'],
-          ['Hallmarked', 'The piece is assayed and BIS hallmarked with its own HUID, so its purity can be checked for life.']
-        ].forEach(function (s, i) { %>
-          <article class="craft-step <%= i ? '' : 'on' %>" data-craft-step>
-            <img src="/img/site/step-<%= i + 1 %>.jpg" alt="" loading="lazy">
-            <b>Step <%= i + 1 %> of 4</b>
-            <h3><%= s[0] %></h3>
-            <p><%= s[1] %></p>
-          </article>
-        <% }) %>
-      </div>
+    <div>
+      <p class="lbl">Try on</p>
+      <h2>See it on you.</h2>
+      <p>Use your camera to try earrings, necklaces and mangalsutras. Nothing is saved.</p>
+      <a class="lnk" href="/try-on<%= tryPiece ? '?piece=' + tryPiece.slug : '' %>">Open the mirror</a>
     </div>
   </div>
 </section>
 
-<!-- ═════════ VISIT ═════════ -->
-<section class="cine cine-mid dark">
-  <div class="cine-bg"><img src="/img/site/showroom.jpg" alt="Inside the Ramdev Jewellers showroom" width="1800" height="1100" loading="lazy" data-parallax></div>
-  <div class="wrap cine-in">
-    <h2 class="big lu" data-reveal><span>Come and <em>try it on</em></span></h2>
-    <p class="lede">Tell us what you would like to see and we will have it ready, with tea.</p>
-    <div class="hero-ctas">
-      <a href="/visit" class="btn btn-gold">Book an appointment</a>
-      <a href="<%= config.mapsUrl %>" class="btn btn-line" target="_blank" rel="noopener">Get directions</a>
-    </div>
+<section class="wrap rate-row">
+  <div>
+    <p class="lbl">Today’s gold, 22K per gram</p>
+    <p class="rate-big"><%= inr(rates['22K']) %></p>
+    <p class="meta">Updated <%= fmtDateTime(ratesUpdated) %> · <a class="lnk-q" href="/gold-rate">All rates</a></p>
+  </div>
+  <div>
+    <p class="meta rate-for">How the <a class="lnk-q" href="/product/<%= sample.slug %>"><%= sc(sample.name) %></a> is priced today</p>
+    <table class="sum">
+      <tr><td>Gold</td><td><%= inr(sb.metal) %></td></tr>
+      <tr><td>Making</td><td><%= inr(sb.making) %></td></tr>
+      <tr><td>Stone</td><td><%= inr(sb.stone) %></td></tr>
+      <tr><td>GST</td><td><%= inr(sb.gst) %></td></tr>
+      <tr class="t"><td>You pay</td><td><%= inr(sb.total) %></td></tr>
+    </table>
   </div>
 </section>
-<div class="wrap">
-  <dl class="where">
-    <div><dt>Address</dt><dd><%= config.address %></dd></div>
-    <div><dt>Hours</dt><dd><%= config.hours %></dd></div>
-    <div><dt>Talk to us</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a><% if (config.whatsapp) { %><br><a href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener">WhatsApp</a><% } %></dd></div>
-  </dl>
-</div>
+
+<section class="wrap sec store">
+  <div class="ph ph-wide"><img src="/img/v/site-showroom.jpg" alt="Inside the Ramdev Jewellers showroom" loading="lazy"></div>
+  <p class="store-line"><span><%= config.address %>. <%= config.hours.replace(' · ', ', ') %>.</span><a class="lnk" href="/visit">Book an appointment</a></p>
+</section>
 
 <%- include('partials/footer') %>

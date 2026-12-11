@@ -1,62 +1,67 @@
-<div class="topbar">
-  <span>22K gold today <b><%= inr(rates['22K']) %>/g</b></span>
-  <span class="hide-sm">BIS hallmarked gold, certified diamonds, insured delivery</span>
-  <span class="hide-sm"><% if (config.phone) { %><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a><% } %></span>
-</div>
 <header class="hdr" data-hdr>
-  <div class="hdr-side">
+  <div class="hdr-l">
     <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
-      <span class="menu-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-word">Menu</span>
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i></span><span class="lbl">Menu</span>
     </button>
-    <form action="/shop" method="get" class="hdr-search hide-sm" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input type="search" name="q" placeholder="Search rings, jhumkas…" aria-label="Search jewellery">
-    </form>
+    <nav class="hdr-nav" aria-label="Main">
+      <a class="lbl <%= path.indexOf('/shop') === 0 || path.indexOf('/product') === 0 ? 'on' : '' %>" href="/shop">Shop</a>
+      <a class="lbl <%= path === '/collections/bridal' ? 'on' : '' %>" href="/collections/bridal">Bridal</a>
+      <a class="lbl <%= path === '/try-on' ? 'on' : '' %>" href="/try-on">Try on</a>
+      <a class="lbl <%= path === '/gold-rate' ? 'on' : '' %>" href="/gold-rate">Gold rate</a>
+    </nav>
   </div>
-  <a href="/" class="hdr-logo" aria-label="Ramdev Jewellers, home">
-    <img src="/brand/monogram-ivory.png" alt="" width="54" height="40">
-    <span class="hdr-word">Ramdev<small>Jewellers</small></span>
-  </a>
-  <div class="hdr-side hdr-right">
-    <a href="/gold-rate" class="rate-pill hide-sm" title="Today’s 22K gold rate"><i aria-hidden="true"></i>22K <b><%= inr(rates['22K']) %></b><span>/g</span></a>
-    <a href="/wishlist" class="ico" aria-label="Wishlist">
-      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-      <span class="ico-count" data-wish-count hidden>0</span>
+  <a href="/" class="word" aria-label="Ramdev Jewellers, home">Ramdev<i class="star"></i></a>
+  <div class="hdr-r">
+    <a href="/gold-rate" class="hdr-rate" title="Today’s 22K gold rate">22K <%= inr(rates['22K']) %>/g</a>
+    <details class="hdr-search">
+      <summary aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></summary>
+      <form action="/shop" method="get" role="search">
+        <input type="search" name="q" placeholder="Search rings, jhumkas, necklaces" aria-label="Search jewellery">
+        <button class="lnk">Search</button>
+      </form>
+    </details>
+    <a href="/wishlist" class="ico" aria-label="Saved pieces">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <span class="ico-n" data-wish-count hidden>0</span>
     </a>
-    <a href="/cart" class="ico" aria-label="Shopping bag, <%= cartCount %> items">
-      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span class="ico-count" data-cart-count <%= cartCount ? '' : 'hidden' %>><%= cartCount %></span>
+    <a href="/cart" class="ico" aria-label="Bag, <%= cartCount %> items">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="ico-n" data-cart-count <%= cartCount ? '' : 'hidden' %>><%= cartCount %></span>
     </a>
   </div>
-  <nav class="hdr-nav" aria-label="Categories">
-    <a href="/shop">All Jewellery</a>
-    <% categories.forEach(function (c) { %><a href="/shop/<%= c.slug %>" class="<%= locals.category && category && category.slug === c.slug ? 'on' : '' %>"><%= c.name %></a><% }) %>
-    <a href="/collections/bridal">Bridal</a>
-    <a href="/gold-rate">Gold Rate</a>
-    <a href="/visit">Visit Us</a>
-  </nav>
 </header>
 
 <div class="menu" id="menu" data-menu aria-hidden="true">
-  <div class="menu-glow" aria-hidden="true"></div>
-  <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span>Close</span><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
-  <nav class="menu-main" aria-label="Main">
-    <a href="/shop"><em>01</em>All Jewellery</a>
-    <a href="/collections/bridal"><em>02</em>Bridal Trousseau</a>
-    <a href="/collections/everyday-diamonds"><em>03</em>Diamonds, Daily</a>
-    <a href="/gold-rate"><em>04</em>Gold Rate &amp; Savings</a>
-    <a href="/our-story"><em>05</em>Our Craft</a>
-    <a href="/visit"><em>06</em>Visit the Showroom</a>
-  </nav>
-  <aside class="menu-aside">
-    <p class="kicker">Shop by category</p>
-    <ul>
-      <% categories.forEach(function (c) { %><li><a href="/shop/<%= c.slug %>"><%= c.name %></a></li><% }) %>
-    </ul>
-    <p class="kicker">Today’s rate</p>
-    <p class="menu-rate"><%= inr(rates['22K']) %><small> / g · 22K</small></p>
-    <p class="kicker">Showroom</p>
-    <p class="menu-store"><%= config.address %><br><%= config.hours %></p>
-    <% if (config.whatsapp) { %><a class="btn btn-line" href="<%= waLink('Hello Ramdev Jewellers, I have a question.') %>" target="_blank" rel="noopener">WhatsApp us</a><% } %>
-  </aside>
+  <div class="menu-top">
+    <button class="menu-close" type="button" data-menu-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg><span class="lbl">Close</span></button>
+    <a href="/" class="word" tabindex="-1" aria-hidden="true">Ramdev<i class="star"></i></a>
+    <span></span>
+  </div>
+  <div class="menu-body">
+    <nav class="menu-main" aria-label="Menu">
+      <a href="/shop">Shop</a>
+      <a href="/collections/bridal">Bridal</a>
+      <a href="/try-on">Try on</a>
+      <a href="/gold-rate">Gold rate</a>
+      <a href="/our-story">Our story</a>
+      <a href="/visit">Visit</a>
+    </nav>
+    <% if (locals.menuPiece) { %>
+    <a class="menu-piece" href="/product/<%= menuPiece.slug %>">
+      <span class="ph ph-32"><%- include('partials/pic', { p: menuPiece, alt: '' }) %></span>
+      <span class="tag">
+        <span class="lbl"><%= rj(menuPiece) %></span>
+        <span class="tag-name"><%= sc(menuPiece.name) %></span>
+        <span class="tag-spec"><%= metal(menuPiece) %>, <%= menuPiece.weight %> g</span>
+        <span class="tag-price"><%= inr(priceOf(menuPiece).total) %></span>
+      </span>
+    </a>
+    <% } %>
+  </div>
+  <div class="menu-foot">
+    <a class="lbl" href="/wishlist">Wishlist</a>
+    <a class="lbl" href="/cart">Bag</a>
+    <% if (config.whatsapp) { %><a class="lbl" href="<%= waLink('Hello Ramdev Jewellers, I have a question.') %>" target="_blank" rel="noopener">WhatsApp</a><% } else { %><a class="lbl" href="/visit">Book a visit</a><% } %>
+    <a class="lbl" href="/gold-rate">22K <%= inr(rates['22K']) %>/g</a>
+  </div>
 </div>

@@ -18,13 +18,13 @@
         <label class="adm-field"><span>Illustration</span><select name="art"><% arts.forEach(function (a) { %><option <%= product.art === a ? 'selected' : '' %>><%= a %></option><% }) %></select></label>
       </div>
       <label class="adm-field"><span>Photo URL <small>(https://… or /images/… in public/; replaces the illustration)</small></span><input name="imageUrl" value="<%= product.imageUrl || '' %>"></label>
-      <label class="adm-check"><input type="checkbox" name="featured" value="1" <%= product.featured ? 'checked' : '' %>> Featured on the home page tray</label>
+      <label class="adm-check"><input type="checkbox" name="featured" value="1" <%= product.featured ? 'checked' : '' %>> Featured on the home page</label>
       <label class="adm-check"><input type="checkbox" name="active" value="1" <%= product.active ? 'checked' : '' %>> Live on the site</label>
       <button class="adm-btn">Save</button>
     </section>
     <section class="adm-card">
       <h2>Preview</h2>
-      <div class="adm-preview velvet velvet-<%= velvetOf(product) %>"><% if (product.imageUrl) { %><img src="<%= product.imageUrl %>" alt=""><% } else { %><%- art(product) %><% } %></div>
+      <div class="adm-preview ph"><% if (product.imageUrl) { %><img src="<%= product.imageUrl %>" alt=""><% } else { %><%- art(product) %><% } %></div>
       <p>Price at today’s rate: <b><%= inr(priceOf(product).total) %></b></p>
     </section>
   </form>

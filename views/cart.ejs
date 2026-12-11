@@ -1,47 +1,49 @@
 <%- include('partials/head') %>
+<% var words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; %>
 <section class="wrap page-head">
-  <p class="kicker">Your bag</p>
-  <h1 class="display"><%= totals.count ? 'Ready when ' : 'Your bag is ' %><em><%= totals.count ? 'you are.' : 'empty.' %></em></h1>
+  <h1>Bag <small><%= (words[totals.count] || totals.count) + (totals.count === 1 ? ' piece' : ' pieces') %></small></h1>
 </section>
 
 <% if (!lines.length) { %>
   <section class="wrap empty">
-    <p>Nothing here yet. The tray is waiting for you.</p>
-    <a href="/shop" class="btn btn-gold">Browse jewellery</a>
+    <p>Nothing here yet.</p>
+    <a href="/shop" class="lnk">Enter the shop</a>
   </section>
 <% } else { %>
-<section class="wrap bag">
+<section class="wrap two">
   <div class="bag-lines">
     <% lines.forEach(function (l) { %>
       <article class="bag-line">
-        <a href="/product/<%= l.product.slug %>" class="bag-thumb velvet velvet-<%= velvetOf(l.product) %>"><% if (l.product.imageUrl) { %><img class="art" src="<%= l.product.imageUrl %>" alt=""><% } else { %><%- art(l.product) %><% } %></a>
-        <div class="bag-info">
-          <a href="/product/<%= l.product.slug %>" class="bag-name"><%= l.product.name %></a>
-          <span class="bag-spec"><%= metalName(l.product) %> · <%= l.product.weight %> g<%= l.size ? ' · Size ' + l.size : '' %></span>
-          <div class="bag-qty">
+        <a href="/product/<%= l.product.slug %>" class="ph ph-11"><%- include('partials/pic', { p: l.product }) %></a>
+        <div class="tag">
+          <span class="lbl"><%= rj(l.product) %></span>
+          <a href="/product/<%= l.product.slug %>" class="tag-name"><%= sc(l.product.name) %></a>
+          <span class="tag-spec"><%= metal(l.product) %>, <%= l.product.weight %> g<%= l.size ? ', size ' + l.size : '' %></span>
+          <div class="qty">
             <form method="post" action="/cart/update"><input type="hidden" name="index" value="<%= l.index %>"><input type="hidden" name="qty" value="<%= l.qty - 1 %>"><button aria-label="Decrease quantity">−</button></form>
             <span><%= l.qty %></span>
             <form method="post" action="/cart/update"><input type="hidden" name="index" value="<%= l.index %>"><input type="hidden" name="qty" value="<%= l.qty + 1 %>"><button aria-label="Increase quantity" <%= l.qty >= 5 ? 'disabled' : '' %>>+</button></form>
-            <form method="post" action="/cart/update" class="bag-rm"><input type="hidden" name="index" value="<%= l.index %>"><input type="hidden" name="qty" value="0"><button>Remove</button></form>
           </div>
         </div>
-        <span class="bag-price"><%= inr(l.lineTotal) %></span>
+        <div class="bag-end">
+          <span class="tag-price"><%= inr(l.lineTotal) %></span>
+          <form method="post" action="/cart/update"><input type="hidden" name="index" value="<%= l.index %>"><input type="hidden" name="qty" value="0"><button class="lnk">Remove</button></form>
+        </div>
       </article>
     <% }) %>
   </div>
 
-  <aside class="summary">
-    <h2>Summary</h2>
-    <dl>
-      <div><dt>Items</dt><dd><%= totals.count %></dd></div>
-      <div><dt>Subtotal</dt><dd><%= inr(totals.subtotal) %></dd></div>
-      <div><dt>GST (3%)</dt><dd><%= inr(totals.gst) %></dd></div>
-      <div><dt>Insured delivery</dt><dd>Free</dd></div>
-      <div class="t"><dt>Total</dt><dd><%= inr(totals.total) %></dd></div>
-    </dl>
-    <a href="/checkout" class="btn btn-gold btn-block">Checkout</a>
-    <% if (config.whatsapp) { %><a href="<%= waLink(waText) %>" target="_blank" rel="noopener" class="btn btn-line btn-block">Order on WhatsApp</a><% } %>
-    <p class="fine">Prices use today’s <%= inr(rates['22K']) %>/g (22K) rate and are locked when you place the order.</p>
+  <aside class="side">
+    <h2 class="h2">Summary</h2>
+    <table class="sum">
+      <tr><td>Subtotal</td><td><%= inr(totals.subtotal) %></td></tr>
+      <tr><td>GST (3%)</td><td><%= inr(totals.gst) %></td></tr>
+      <tr><td>Insured delivery</td><td>Free</td></tr>
+      <tr class="t big"><td>Total</td><td><%= inr(totals.total) %></td></tr>
+    </table>
+    <p class="meta">Prices use today’s 22K rate of <%= inr(rates['22K']) %>/g and are fixed when you place the order.</p>
+    <a href="/checkout" class="btn">Checkout</a>
+    <% if (config.whatsapp) { %><a href="<%= waLink(waText) %>" target="_blank" rel="noopener" class="btn btn-o">Order on WhatsApp</a><% } %>
   </aside>
 </section>
 <% } %>
