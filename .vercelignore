@@ -1,6 +1,6 @@
 .wrangler
 .dev.vars
-brand
+/brand
 docs
 scripts/make-logo-variants.py
 src/worker.js
