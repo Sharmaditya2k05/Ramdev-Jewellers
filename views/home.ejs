@@ -1,37 +1,41 @@
 <%- include('partials/head') %>
 <%
   var hero = featured.find(function (p) { return p.art === 'necklace'; }) || featured[0];
-  var three = featured.filter(function (p) { return p !== hero; });
-  three = [three.find(function (p) { return p.category === 'rings'; }), three.find(function (p) { return p.category === 'earrings'; }), three.find(function (p) { return p.art === 'temple'; })]
-    .filter(Boolean);
-  if (three.length < 3) three = featured.filter(function (p) { return p !== hero; }).slice(0, 3);
+  var worn = products.find(function (p) { return p.art === 'temple'; });
+  var three = [featured.find(function (p) { return p.category === 'rings'; }), featured.find(function (p) { return p.category === 'earrings'; }), hero].filter(Boolean);
+  if (three.length < 3) three = featured.slice(0, 3);
   var sample = three[0] || hero;
   var sb = priceOf(sample);
   var words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   var tryPiece = products.find(function (p) { return p.art === 'jhumka'; });
 %>
 
-<section class="wrap hero">
-  <div class="hero-copy">
-    <h1>Gold that stays<br>in the family.</h1>
+<section class="open">
+  <div class="open-copy">
+    <h1><span><i>Gold that stays</i></span><span><i>in the family.</i></span></h1>
     <p class="lede">Hallmarked gold, certified diamonds and bridal sets, priced from today’s rate with the full breakup shown.</p>
-    <div class="acts">
-      <a class="lnk" href="/shop">Enter the shop</a>
-      <a class="lnk" href="/visit">Book a visit</a>
+    <div class="open-acts">
+      <a class="btn" href="/shop">Enter the shop</a>
+      <a class="lnk" href="/try-on">Try a piece on</a>
     </div>
+    <ul class="open-foot lbl">
+      <li>BIS hallmarked gold</li>
+      <li>Certified diamonds</li>
+      <li>Lifetime exchange at the day’s rate</li>
+    </ul>
   </div>
-  <a class="hero-piece" href="/product/<%= hero.slug %>">
-    <span class="ph ph-32"><%- include('partials/pic', { p: hero, eager: true }) %></span>
-    <span class="tag">
-      <span class="lbl"><%= rj(hero) %></span>
-      <span class="tag-name"><%= sc(hero.name) %></span>
-      <span class="tag-spec"><%= metal(hero) %>, <%= hero.weight %> g</span>
-      <span class="tag-price"><%= inr(priceOf(hero).total) %></span>
-    </span>
-  </a>
+  <div class="open-art">
+    <span class="ph open-ph"><img src="/img/v/site-onbody.jpg" alt="A temple rani haar worn over an ivory silk sari" fetchpriority="high"></span>
+    <% if (worn) { %>
+    <a class="tag open-tag" href="/product/<%= worn.slug %>">
+      <span class="lbl"><%= rj(worn) %></span>
+      <span class="tag-name"><%= sc(worn.name) %></span>
+      <span class="tag-spec"><%= metal(worn) %>, <%= worn.weight %> g</span>
+      <span class="tag-price"><%= inr(priceOf(worn).total) %></span>
+    </a>
+    <% } %>
+  </div>
 </section>
-
-<p class="wrap ruled"><span>BIS hallmarked. Certified diamonds. Lifetime exchange at the day’s rate.</span></p>
 
 <section class="wrap sec">
   <h2 class="lbl sec-lbl">The collection</h2>
