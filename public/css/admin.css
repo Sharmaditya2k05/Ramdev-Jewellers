@@ -1,6 +1,6 @@
 /* Admin — the same gallery white, set for work: hairlines, a side list, plain tables. */
 .adm-hdr { display: flex; align-items: center; gap: 2rem; height: 64px; margin-inline: var(--gutter); }
-.adm-hdr .word { font-size: 1.15rem; }
+.adm-hdr .word img { height: 48px; }
 .adm-hdr > .lbl { flex: 1; border-bottom: 1px solid var(--line-2); padding-bottom: .9rem; margin-top: .9rem; font-size: .8rem; }
 .adm-hdr-r { display: flex; gap: 1.6rem; align-items: center; }
 .adm-side { position: absolute; left: var(--gutter); top: 128px; width: 190px; display: grid; gap: 1.1rem; font-size: 1.3rem; font-weight: 400; color: var(--grey); border-right: 1px solid var(--line-2); padding: .4rem 0 6rem; min-height: 60vh; align-content: start; }

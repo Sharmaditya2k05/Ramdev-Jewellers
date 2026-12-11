@@ -10,24 +10,24 @@
   var tryPiece = products.find(function (p) { return p.art === 'jhumka'; });
 %>
 
-<section class="open">
-  <div class="open-copy">
+<section class="intro">
+  <div class="intro-copy">
     <h1><span><i>Gold that stays</i></span><span><i>in the family.</i></span></h1>
     <p class="lede">Hallmarked gold, certified diamonds and bridal sets, priced from today’s rate with the full breakup shown.</p>
-    <div class="open-acts">
+    <div class="intro-acts">
       <a class="btn" href="/shop">Enter the shop</a>
       <a class="lnk" href="/try-on">Try a piece on</a>
     </div>
-    <ul class="open-foot lbl">
+    <ul class="intro-foot lbl">
       <li>BIS hallmarked gold</li>
       <li>Certified diamonds</li>
       <li>Lifetime exchange at the day’s rate</li>
     </ul>
   </div>
-  <div class="open-art">
-    <span class="ph open-ph"><img src="/img/v/site-onbody.jpg" alt="A temple rani haar worn over an ivory silk sari" fetchpriority="high"></span>
+  <div class="intro-art">
+    <span class="ph intro-ph"><img src="/img/v/site-onbody.jpg" alt="A temple rani haar worn over an ivory silk sari" fetchpriority="high"></span>
     <% if (worn) { %>
-    <a class="tag open-tag" href="/product/<%= worn.slug %>">
+    <a class="tag intro-tag" href="/product/<%= worn.slug %>">
       <span class="lbl"><%= rj(worn) %></span>
       <span class="tag-name"><%= sc(worn.name) %></span>
       <span class="tag-spec"><%= metal(worn) %>, <%= worn.weight %> g</span>

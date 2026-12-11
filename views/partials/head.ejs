@@ -17,17 +17,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Marcellus&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=22">
-<% if (admin) { %><link rel="stylesheet" href="/css/admin.css?v=22"><% } %>
+<link rel="stylesheet" href="/css/site.css?v=23">
+<% if (admin) { %><link rel="stylesheet" href="/css/admin.css?v=23"><% } %>
 </head>
 <body class="<%= bodyClass %>">
-<% if (!admin) { %><div class="curtain" data-curtain aria-hidden="true"><span class="word">Ramdev<i class="star"></i></span></div><% } %>
+<% if (!admin) { %><div class="curtain" data-curtain aria-hidden="true"><span class="word"><img src="/brand/logo.png" alt="Ramdev Jewellers" width="640" height="492"></span></div><% } %>
 <a class="skip" href="#main">Skip to content</a>
 <%- include('partials/svg-defs') %>
 <% if (admin) { %><%- include('admin/_nav') %><% } else if (locals.slim) { %>
 <header class="hdr hdr-slim">
   <a href="<%= locals.slim.href %>" class="lbl hdr-back"><span aria-hidden="true">←</span> <%= locals.slim.text %></a>
-  <a href="/" class="word" aria-label="Ramdev Jewellers, home">Ramdev<i class="star"></i></a>
+  <a href="/" class="word" aria-label="Ramdev Jewellers, home"><img src="/brand/logo.png" alt="Ramdev Jewellers" width="640" height="492"></a>
   <span></span>
 </header>
 <% } else { %><%- include('partials/header') %><% } %>
