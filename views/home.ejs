@@ -10,9 +10,10 @@
   var tryPiece = products.find(function (p) { return p.art === 'jhumka'; });
 %>
 
-<section class="intro">
+<section class="intro" data-intro>
   <div class="intro-art">
     <span class="ph intro-ph"><img src="/img/v/site-hero-wide.jpg" alt="A woman in an ivory sari wearing a temple rani haar and lotus jhumkas" fetchpriority="high"></span>
+    <i class="intro-sheen" aria-hidden="true"></i>
     <% if (worn) { %>
     <a class="tag intro-tag" href="/product/<%= worn.slug %>">
       <span class="lbl"><%= rj(worn) %></span>

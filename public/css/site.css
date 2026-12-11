@@ -217,12 +217,30 @@ a.tag-name:hover { color: var(--gold); }
 .intro-tag:hover .tag-name { color: var(--gold); }
 .intro-rate { position: absolute; left: calc(var(--gutter) + clamp(0rem, 4vw, 4rem)); bottom: clamp(1.5rem, 4vw, 3rem); padding-bottom: .4rem; border-bottom: 1px solid var(--line-2); }
 .intro-rate b { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; letter-spacing: 0; color: var(--gold); margin: 0 .3em; }
-.js .intro-copy h1 i { animation: rise 1.1s var(--ease) .55s both; }
-.js .intro-copy h1 span + span i { animation-delay: .67s; }
-.js .intro-ph > img { animation: settle 2.6s var(--ease) .3s both; }
-.js .intro-copy .lede, .js .intro-acts, .js .intro-rate, .js .intro-tag { animation: fade 1s ease 1.1s both; }
+.intro-ph { will-change: transform; transform: translate3d(var(--mx, 0px), calc(var(--sy, 0px) + var(--my, 0px)), 0) scale(1.04); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.intro-copy { opacity: var(--fo, 1); transform: translate3d(0, var(--cy, 0px), 0); }
+.intro-copy h1::after { content: ''; display: block; width: 7rem; height: 1px; margin-top: 1.4rem; background: var(--gold); transform-origin: 0 50%; }
+.intro-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.intro-sheen::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 22%; transform: translateX(-140%) skewX(-18deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 244, 214, .38) 50%, rgba(255, 255, 255, 0)); mix-blend-mode: soft-light; }
+/* the entrance, in order: the wall opens from the right, the photo settles, the words rise, light crosses the gold */
+.js .intro-art { animation: open-wall 1.7s cubic-bezier(.7, 0, .15, 1) .35s both; }
+.js .intro-ph > img { animation: settle 3.2s var(--ease) .35s both, drift 26s ease-in-out 3.6s infinite alternate; }
+.js .intro-copy h1 i { animation: rise 1.2s var(--ease) 1.15s both; }
+.js .intro-copy h1 span + span i { animation-delay: 1.29s; }
+.js .intro-copy h1::after { animation: draw 1.1s var(--ease) 1.75s both; }
+.js .intro-copy .lede { animation: lift 1s var(--ease) 1.9s both; }
+.js .intro-acts { animation: lift 1s var(--ease) 2.05s both; }
+.js .intro-rate { animation: fade 1s ease 2.4s both; }
+.js .intro-tag { animation: slide-in 1.1s var(--ease) 2.2s both; }
+.js .intro-sheen::before { animation: sheen 9s cubic-bezier(.4, 0, .2, 1) 2.6s infinite; }
+@keyframes open-wall { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
-@keyframes settle { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes settle { from { transform: scale(1.16) translateX(2.5%); } to { transform: none; } }
+@keyframes drift { from { transform: none; } to { transform: scale(1.05) translate(-.8%, -.6%); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes lift { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes sheen { 0% { transform: translateX(-140%) skewX(-18deg); } 28%, 100% { transform: translateX(620%) skewX(-18deg); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 .lp-say { padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); }
@@ -573,6 +591,9 @@ a.tag-name:hover { color: var(--gold); }
   .intro-art { position: relative; aspect-ratio: 4 / 5; max-height: 64svh; width: 100%; }
   .intro-ph > img { object-position: 88% 30%; }
   .intro-ph::after { display: none; }
+  .intro-ph { transform: translate3d(0, var(--sy, 0px), 0) scale(1.04); }
+  .intro-art { overflow: hidden; }
+  .intro-copy h1::after { margin-top: 1rem; }
   .intro-copy { padding: 2rem var(--gutter) 0; gap: 1.3rem; max-width: none; }
   .intro-copy h1 { white-space: normal; }
   .intro-tag { right: auto; left: 0; bottom: 0; padding: .8rem 1.2rem .8rem 1rem; min-width: 0; }

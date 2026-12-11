@@ -61,6 +61,32 @@
     addEventListener('pageshow', (e) => { if (e.persisted) curtain.classList.remove('leaving'); });
   }
 
+  /* ── home opening: the photo trails the scroll and leans toward the pointer ── */
+  const intro = $('[data-intro]');
+  if (intro && !reduce) {
+    let tick = false;
+    const onScroll = () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => {
+        tick = false;
+        const y = Math.min(scrollY, intro.offsetHeight);
+        intro.style.setProperty('--sy', `${(y * 0.16).toFixed(1)}px`);
+        intro.style.setProperty('--cy', `${(y * -0.08).toFixed(1)}px`);
+        intro.style.setProperty('--fo', Math.max(0, 1 - y / (intro.offsetHeight * 0.95)).toFixed(3));
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      intro.addEventListener('pointermove', (e) => {
+        const r = intro.getBoundingClientRect();
+        intro.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width - 0.5) * -14).toFixed(1)}px`);
+        intro.style.setProperty('--my', `${(((e.clientY - r.top) / r.height - 0.5) * -10).toFixed(1)}px`);
+      });
+      intro.addEventListener('pointerleave', () => { intro.style.setProperty('--mx', '0px'); intro.style.setProperty('--my', '0px'); });
+    }
+  }
+
   /* ── saved pieces (kept on this device) ──────────── */
   const WKEY = 'rj_wish';
   const getWish = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } };
