@@ -9,6 +9,8 @@ Every photo in `public/img/v/` was generated with an AI image tool (ChatGPT) for
 | `<product-slug>.jpg` (18) | One square photo per catalogue piece, on pale plaster |
 | `site-bridal.jpg`, `site-onbody.jpg`, `site-earring.jpg`, `site-band.jpg` | Bridal, on-the-body and detail pictures |
 | `site-showroom.jpg` | Showroom picture (home, story) |
+| `site-hero-wide.jpg`, `site-hands.jpg`, `site-flatlay.jpg` | Landing page: opening photo, hands, the collection laid out |
+| `site-tryon-worn.jpg` | The sample portrait with the jhumka cut-outs placed on it |
 | `site-step-1.jpg` to `site-step-4.jpg` | The four craft steps on the story page |
 | `site-tryon-model.jpg` | The sample portrait in the try-on mirror |
 | `site-tryon-crop.jpg` | Crop of the jhumka photo for the home page |
