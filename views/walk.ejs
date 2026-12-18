@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<%
+  var data = virtual.map(function (v) {
+    return { slug: v.slug, no: v.no, name: v.name, src: v.src, spec: v.weight ? 'Gross weight ' + v.weight.toFixed(2) + ' g' : 'Weight on request',
+      href: '/visit?interest=piece&note=' + encodeURIComponent(v.no + ' ' + v.name) + '#book' };
+  });
+%>
+<section class="walk" data-walk data-pieces="<%= JSON.stringify(data) %>" aria-label="Walk-through showroom">
+  <div class="walk-intro" data-w-intro>
+    <p class="lbl">Virtual shop</p>
+    <h1>Walk in.</h1>
+    <p>Look around the showroom, walk up to a necklace, and try it on.</p>
+    <button class="btn" type="button" data-w-enter>Enter the shop</button>
+  </div>
+  <p class="walk-hint meta" data-w-hint hidden>Drag to look around. Click a necklace to walk up to it, or the floor to walk there. Arrow keys also work.</p>
+  <div class="walk-card" data-w-card hidden>
+    <button class="walk-x" type="button" data-w-close aria-label="Close">×</button>
+    <div class="tag">
+      <span class="lbl" data-w-no></span>
+      <span class="tag-name" data-w-name></span>
+      <span class="tag-spec" data-w-spec></span>
+    </div>
+    <a class="btn btn-w" href="/try-on" data-w-try>Try it on</a>
+    <div class="acts">
+      <a class="lnk" href="/visit#book" data-w-ask>Ask the price</a>
+      <button class="lnk" type="button" data-w-prev>Previous</button>
+      <button class="lnk" type="button" data-w-next>Next piece</button>
+    </div>
+  </div>
+  <noscript><p class="alert">The walk-through needs JavaScript. You can see every piece in the <a href="/virtual-shop">virtual shop</a>.</p></noscript>
+</section>
+<p class="wrap meta walk-alt">Prefer a plain list? <a class="lnk" href="/virtual-shop">See all the showroom pieces</a></p>
+<script type="module" src="/js/walk.js?v=28"></script>
+<%- include('partials/footer') %>

@@ -38,7 +38,7 @@ const ok = (name, cond, extra = '') => { assert.ok(cond, `${name} ${extra}`); pa
 
 try {
   for (const url of ['/', '/shop', '/shop/rings', '/shop?view=list&sort=price-desc', '/shop?gem=emerald&karat=22K', '/collections/bridal',
-    '/product/rani-haar-temple-necklace', '/try-on', '/try-on?piece=saubhagya-mangalsutra', '/virtual-shop', '/try-on?piece=vs-paisley', '/visit?interest=piece&note=VS%2001', '/gold-rate', '/our-story', '/visit', '/visit?product=noor-solitaire-ring', '/wishlist', '/cart', '/sitemap.xml', '/api/rates']) {
+    '/product/rani-haar-temple-necklace', '/try-on', '/try-on?piece=saubhagya-mangalsutra', '/virtual-shop', '/virtual-shop/walk', '/try-on?piece=vs-paisley', '/visit?interest=piece&note=VS%2001', '/gold-rate', '/our-story', '/visit', '/visit?product=noor-solitaire-ring', '/wishlist', '/cart', '/sitemap.xml', '/api/rates']) {
     const r = await req('GET', url);
     ok(`GET ${url} → 200`, r.status === 200, `(got ${r.status}: ${r.text.slice(0, 300)})`);
   }

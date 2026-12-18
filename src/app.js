@@ -427,6 +427,11 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
     description: 'Pieces from the Ramdev showroom counter, photographed as they are. Pick one and try it on with your camera.',
     virtual: VIRTUAL,
   }));
+  app.get('/virtual-shop/walk', (req, res) => res.view('walk', {
+    title: 'Walk Through the Showroom | Ramdev Jewellers',
+    description: 'Walk through the Ramdev Jewellers showroom in 3D, see the necklaces on the wall, and try one on.',
+    virtual: VIRTUAL,
+  }));
   app.get('/wishlist', (req, res) => res.view('wishlist', { title: 'Wishlist | Ramdev Jewellers' }));
 
   /* ─────────────── small JSON/HTML APIs ─────────────── */
@@ -440,7 +445,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/sitemap.xml', async (req, res) => {
     const base = res.locals.config.siteUrl || `${req.protocol}://${req.get('host')}`;
     const products = await req.store.listProducts();
-    const urls = ['/', '/shop', '/virtual-shop', '/try-on', '/gold-rate', '/our-story', '/visit',
+    const urls = ['/', '/shop', '/virtual-shop', '/virtual-shop/walk', '/try-on', '/gold-rate', '/our-story', '/visit',
       ...res.locals.categories.map((c) => `/shop/${c.slug}`),
       ...res.locals.collections.map((c) => `/collections/${c.slug}`),
       ...products.map((p) => `/product/${p.slug}`)];
