@@ -3,18 +3,29 @@
   var data = virtual.map(function (v) {
     return { slug: v.slug, no: v.no, name: v.name, src: v.src, spec: v.weight ? 'Gross weight ' + v.weight.toFixed(2) + ' g' : 'Weight on request',
       href: '/visit?interest=piece&note=' + encodeURIComponent(v.no + ' ' + v.name) + '#book' };
-  });
+  }).concat(products.filter(function (p) { return overlayOf(p).kind === 'neck'; }).map(function (p) {
+    return { slug: p.slug, no: rj(p), name: sc(p.name), src: overlayOf(p).src, spec: inr(priceOf(p).total) + ', ' + p.weight + ' g', href: '/product/' + p.slug, ask: 'See the piece' };
+  }));
 %>
-<section class="walk" data-walk data-pieces="<%= JSON.stringify(data) %>" aria-label="Walk-through showroom">
+<section class="tour" data-tour data-pieces="<%= JSON.stringify(data) %>" data-spots="<%= JSON.stringify(tour) %>" aria-label="Showroom tour">
+  <div class="tour-scene" data-scene="out"><div class="tour-in"><img class="tour-bg" src="/img/v/tour-exterior.jpg" alt="The front of the Ramdev Jewellers showroom, its doors open"></div></div>
+  <div class="tour-scene" data-scene="a"><div class="tour-in"><img class="tour-bg" src="/img/v/tour-wall-a.jpg" alt="Inside the showroom: a wall of five necklace displays"></div></div>
+  <div class="tour-scene" data-scene="b"><div class="tour-in"><img class="tour-bg" src="/img/v/tour-wall-b.jpg" alt="The opposite wall, with five more necklace displays" loading="lazy"></div></div>
+
   <div class="walk-intro" data-w-intro>
     <p class="lbl">Virtual shop</p>
     <h1>Walk in.</h1>
-    <p>Look around the showroom, walk up to a necklace, and try it on.</p>
+    <p>Step inside the showroom, look along the walls, and try on any necklace you like.</p>
     <button class="btn" type="button" data-w-enter>Enter the shop</button>
   </div>
-  <p class="walk-hint meta" data-w-hint hidden>Drag to look around. Click a necklace to walk up to it, or the floor to walk there. Arrow keys also work.</p>
+  <button class="tour-back lnk" type="button" data-back hidden>Step back</button>
+  <p class="walk-hint meta" data-w-hint hidden>Click a necklace to look at it closely.</p>
+  <div class="tour-turn" data-turns hidden>
+    <button class="btn" type="button" data-turn="-1">Previous wall</button>
+    <button class="btn" type="button" data-turn="1">Next wall</button>
+  </div>
   <div class="walk-card" data-w-card hidden>
-    <button class="walk-x" type="button" data-w-close aria-label="Close">×</button>
+    <button class="walk-x" type="button" data-w-close aria-label="Step back">×</button>
     <div class="tag">
       <span class="lbl" data-w-no></span>
       <span class="tag-name" data-w-name></span>
@@ -27,9 +38,8 @@
       <button class="lnk" type="button" data-w-next>Next piece</button>
     </div>
   </div>
-  <noscript><p class="alert">The walk-through needs JavaScript. You can see every piece in the <a href="/virtual-shop">virtual shop</a>.</p></noscript>
+  <noscript><p class="alert">The tour needs JavaScript. You can see every piece in the <a href="/virtual-shop">virtual shop</a>.</p></noscript>
 </section>
 <p class="wrap meta walk-alt">Prefer a plain list? <a class="lnk" href="/virtual-shop">See all the showroom pieces</a></p>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="/js/walk.js?v=29"></script>
+<script src="/js/walk.js?v=31" defer></script>
 <%- include('partials/footer') %>

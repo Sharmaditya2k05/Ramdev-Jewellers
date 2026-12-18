@@ -25,3 +25,8 @@ The mirror only offers pieces that have their own cut-out, listed in `OVERLAY` i
 The pieces in `public/img/vs/` are real showroom pieces, cut out of the owner's own tray photos with `scripts/cutout.py`.
 They are listed in `src/virtual.js`; weights come from the tags where they were readable. To add a piece, cut it out,
 save it as WebP in `public/img/vs/`, and add a line to that file.
+
+## Showroom tour
+
+`public/img/v/tour-*.jpg` (the shopfront and the two showroom walls, with the people in them) are AI-generated pictures, not
+photographs of the real shop. The necklaces placed on the displays are the real cut-outs. Panel positions are in `src/virtual.js` (`TOUR`).

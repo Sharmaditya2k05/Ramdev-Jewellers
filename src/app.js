@@ -5,7 +5,7 @@ import { priceOf, inr, metalName } from './pricing.js';
 import { art, velvetOf } from './art.js';
 import { createRenderer } from './views.js';
 import { getStore } from '../pg/index.js';
-import { VIRTUAL } from './virtual.js';
+import { VIRTUAL, TOUR } from './virtual.js';
 import { newOrderNo, safeEqual } from './crypto.js';
 import { createRazorpayOrder, verifyCheckoutSignature, verifyWebhookSignature } from './payments/razorpay.js';
 import { upiLink, upiQrSvg, isValidUtr } from './payments/upi.js';
@@ -422,15 +422,16 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
       products: all, virtual: VIRTUAL, start,
     });
   });
-  app.get('/virtual-shop', (req, res) => res.view('virtual-shop', {
+  app.get('/virtual-shop', async (req, res) => res.view('virtual-shop', {
     title: 'Virtual Shop | Ramdev Jewellers',
     description: 'Pieces from the Ramdev showroom counter, photographed as they are. Pick one and try it on with your camera.',
     virtual: VIRTUAL,
+    products: (await req.store.listProducts()).filter(tryable),
   }));
-  app.get('/virtual-shop/walk', (req, res) => res.view('walk', {
-    title: 'Walk Through the Showroom | Ramdev Jewellers',
-    description: 'Walk through the Ramdev Jewellers showroom in 3D, see the necklaces on the wall, and try one on.',
-    virtual: VIRTUAL,
+  app.get('/virtual-shop/walk', async (req, res) => res.view('walk', {
+    title: 'Step Inside the Showroom | Ramdev Jewellers',
+    description: 'Step inside the Ramdev Jewellers showroom, see the necklaces on the wall, and try one on.',
+    virtual: VIRTUAL, tour: TOUR, products: (await req.store.listProducts()).filter(tryable),
   }));
   app.get('/wishlist', (req, res) => res.view('wishlist', { title: 'Wishlist | Ramdev Jewellers' }));
 

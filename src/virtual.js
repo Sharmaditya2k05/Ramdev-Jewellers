@@ -15,3 +15,10 @@ export const VIRTUAL = [
   { slug: 'vs-temple-medallion', name: 'Temple medallion chain', weight: 8.95 },
   { slug: 'vs-peacock-lakshmi', name: 'Peacock Lakshmi chain' },
 ].map((v, i) => ({ kind: 'neck', src: `/img/vs/${v.slug}.webp`, no: `VS ${String(i + 1).padStart(2, '0')}`, ...v }));
+
+/* Where the display panels sit in the tour photographs, as [left, top, width, height] fractions of each photo. */
+export const TOUR = {
+  a: [[0.0475, 0.1445, 0.1374, 0.3584], [0.2454, 0.1436, 0.1309, 0.3594], [0.4355, 0.1455, 0.1309, 0.3594], [0.625, 0.1436, 0.1315, 0.3613], [0.819, 0.1436, 0.1322, 0.3613]],
+  b: [[0.0508, 0.1396, 0.1354, 0.3457], [0.2461, 0.1387, 0.1309, 0.3467], [0.4355, 0.1406, 0.1309, 0.3457], [0.6243, 0.1377, 0.1328, 0.3486], [0.8171, 0.1367, 0.1335, 0.3486]],
+  out: [[0.055, 0.32, 0.24, 0.33], [0.705, 0.32, 0.24, 0.33]],   // the two shop windows
+};

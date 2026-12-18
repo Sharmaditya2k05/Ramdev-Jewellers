@@ -5,7 +5,7 @@
     <h1>Straight from the counter.</h1>
   </div>
   <p class="lede">These pieces were photographed in the showroom, as they sit in their trays. Pick one, open the mirror, and see it on yourself with your camera or a photo. Your picture never leaves your device.</p>
-  <a class="btn btn-o vs-walk" href="/virtual-shop/walk">Walk through the showroom</a>
+  <a class="btn btn-o vs-walk" href="/virtual-shop/walk">Step inside the showroom</a>
 </section>
 
 <section class="wrap vs-grid">
@@ -26,6 +26,26 @@
     </article>
   <% }) %>
 </section>
+
+<% if (products.length) { %>
+<section class="wrap vs-more">
+  <div class="lp-vs-head"><div><p class="lbl">From the collection</p><h2>More to try on.</h2></div><a class="lnk" href="/shop">See the whole shop</a></div>
+  <div class="vs-grid">
+    <% products.forEach(function (p) { var o = overlayOf(p); %>
+      <article class="vs-card">
+        <a class="ph vs-ph" href="/try-on?piece=<%= p.slug %>" aria-label="Try on the <%= sc(p.name) %>"><img src="<%= o.src %>" alt="<%= sc(p.name) %>" loading="lazy"></a>
+        <div class="tag">
+          <span class="lbl"><%= rj(p) %></span>
+          <a class="tag-name" href="/product/<%= p.slug %>"><%= sc(p.name) %></a>
+          <span class="tag-spec"><%= metal(p) %>, <%= p.weight %> g</span>
+          <span class="tag-price"><%= inr(priceOf(p).total) %></span>
+        </div>
+        <div class="acts"><a class="lnk" href="/try-on?piece=<%= p.slug %>">Try on</a><a class="lnk" href="/product/<%= p.slug %>">See the piece</a></div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
 
 <section class="wrap vs-how">
   <div><p class="lbl">One</p><p>Choose a piece from the counter above.</p></div>
