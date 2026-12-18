@@ -19,3 +19,9 @@ Every photo in `public/img/v/` was generated with an AI image tool (ChatGPT) for
 ## Try-on cut-outs
 
 The mirror only offers pieces that have their own cut-out, listed in `OVERLAY` in `src/app.js`. To add a piece, save a transparent PNG of it (front view, hanging as worn) in `public/img/v/` and add its slug there.
+
+## Virtual shop
+
+The pieces in `public/img/vs/` are real showroom pieces, cut out of the owner's own tray photos with `scripts/cutout.py`.
+They are listed in `src/virtual.js`; weights come from the tags where they were readable. To add a piece, cut it out,
+save it as WebP in `public/img/vs/`, and add a line to that file.

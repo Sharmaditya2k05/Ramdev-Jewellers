@@ -5,6 +5,7 @@ import { priceOf, inr, metalName } from './pricing.js';
 import { art, velvetOf } from './art.js';
 import { createRenderer } from './views.js';
 import { getStore } from '../pg/index.js';
+import { VIRTUAL } from './virtual.js';
 import { newOrderNo, safeEqual } from './crypto.js';
 import { createRazorpayOrder, verifyCheckoutSignature, verifyWebhookSignature } from './payments/razorpay.js';
 import { upiLink, upiQrSvg, isValidUtr } from './payments/upi.js';
@@ -189,6 +190,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
       featured: featured.length ? featured : products.slice(0, 8),
       bridal: products.filter((p) => p.collection === 'bridal'),
       counts,
+      virtual: VIRTUAL,
       products,
     });
   });
@@ -397,7 +399,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/our-story', (req, res) => res.view('story', { title: 'Our Craft | Ramdev Jewellers', bodyClass: 'is-paper' }));
   app.get('/visit', async (req, res) => {
     const product = req.query.product ? await req.store.getProductBySlug(str(req.query.product, 80)) : null;
-    res.view('visit', { title: 'Visit & Book an Appointment | Ramdev Jewellers', product, form: { interest: product ? 'A specific piece' : str(req.query.interest, 30) === 'savings' ? 'Gold savings plan' : '' }, days: nextDays(), notice: req.query.booked ? 'booked' : null });
+    res.view('visit', { title: 'Visit & Book an Appointment | Ramdev Jewellers', product, form: { interest: product || str(req.query.interest, 30) === 'piece' ? 'A specific piece' : str(req.query.interest, 30) === 'savings' ? 'Gold savings plan' : '', message: str(req.query.note, 80) }, days: nextDays(), notice: req.query.booked ? 'booked' : null });
   });
   app.post('/visit', async (req, res) => {
     const b = req.body;
@@ -412,13 +414,19 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   });
   app.get('/try-on', async (req, res) => {
     const all = (await req.store.listProducts()).filter(tryable);
-    const product = all.find((p) => p.slug === str(req.query.piece, 80)) || all.find((p) => p.art === 'jhumka') || all[0] || null;
+    const want = str(req.query.piece, 80);
+    const start = (VIRTUAL.find((v) => v.slug === want) || all.find((p) => p.slug === want) || all.find((p) => p.art === 'jhumka') || all[0] || VIRTUAL[0] || {}).slug || '';
     res.view('try-on', {
       title: 'Try It On | Ramdev Jewellers',
       description: 'See Ramdev earrings, necklaces and mangalsutras on yourself with your camera. Your picture never leaves your device.',
-      products: all, product,
+      products: all, virtual: VIRTUAL, start,
     });
   });
+  app.get('/virtual-shop', (req, res) => res.view('virtual-shop', {
+    title: 'Virtual Shop | Ramdev Jewellers',
+    description: 'Pieces from the Ramdev showroom counter, photographed as they are. Pick one and try it on with your camera.',
+    virtual: VIRTUAL,
+  }));
   app.get('/wishlist', (req, res) => res.view('wishlist', { title: 'Wishlist | Ramdev Jewellers' }));
 
   /* ─────────────── small JSON/HTML APIs ─────────────── */
@@ -432,7 +440,7 @@ export function createApp({ getTemplates, beforeRoutes } = {}) {
   app.get('/sitemap.xml', async (req, res) => {
     const base = res.locals.config.siteUrl || `${req.protocol}://${req.get('host')}`;
     const products = await req.store.listProducts();
-    const urls = ['/', '/shop', '/try-on', '/gold-rate', '/our-story', '/visit',
+    const urls = ['/', '/shop', '/virtual-shop', '/try-on', '/gold-rate', '/our-story', '/visit',
       ...res.locals.categories.map((c) => `/shop/${c.slug}`),
       ...res.locals.collections.map((c) => `/collections/${c.slug}`),
       ...products.map((p) => `/product/${p.slug}`)];

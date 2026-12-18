@@ -224,7 +224,7 @@
     /* where a piece sits by default, as fractions of the frame: x = centre, y = top edge, w = width */
     const HOME = { ear: { x: 0.51, y: 0.385, w: 0.085, gap: 0.19 }, neck: { x: 0.51, y: 0.585, w: 0.42, gap: 0 } };
     const TUNE = { 'overlay-studs': { w: 0.034, y: 0.39, gap: 0.195 }, 'overlay-emerald': { w: 0.5, y: 0.6 }, 'overlay-mangalsutra': { w: 0.4, y: 0.57 } };
-    const home = (p) => ({ kind: p.kind, src: p.src, ...HOME[p.kind], ...TUNE[p.src.split('/').pop().replace('.png', '')] });
+    const home = (p) => ({ kind: p.kind, src: p.src, ...HOME[p.kind], ...TUNE[p.src.split('/').pop().replace(/\.\w+$/, '')], ...(p.cat === 'showroom' ? { w: 0.4, y: 0.515 } : null), ...(p.fit || null) });
     let cur = null, at = null, stream = null;
 
     const say = (t) => { msg.textContent = t; };
@@ -247,12 +247,14 @@
         : `<img src="${cur.src}" alt="" draggable="false">`;
       place();
       const t = (k) => $(`[data-t="${k}"]`, mirror);
-      t('no').textContent = cur.no; t('name').textContent = cur.name; t('name').href = `/product/${cur.slug}`;
-      t('spec').textContent = cur.spec; t('price').textContent = cur.price; t('id').value = cur.id;
-      t('wish').dataset.wish = cur.slug; syncWish();
+      t('no').textContent = cur.no; t('name').textContent = cur.name; t('name').href = cur.href || `/product/${cur.slug}`;
+      t('spec').textContent = cur.spec; t('price').textContent = cur.price; t('price').hidden = !cur.price;
+      t('id').value = cur.id; t('buy').hidden = !cur.id; t('acts').hidden = !cur.id;
+      t('ask').hidden = !!cur.id; if (cur.href) t('ask').href = cur.href;
+      t('wish').dataset.wish = cur.id ? cur.slug : ''; syncWish();
       $$('[data-kind]', mirror).forEach((b) => b.classList.toggle('on', b.dataset.kind === cur.cat));
       strip.innerHTML = pieces.filter((p) => p.cat === cur.cat).map((p) =>
-        `<button type="button" data-piece="${p.slug}" class="${p.slug === cur.slug ? 'on' : ''}"><span class="ph">${p.img ? `<img src="${p.img}" alt="">` : ''}</span><span class="lbl">${esc(p.no)}</span><span>${esc(p.name)}</span></button>`).join('');
+        `<button type="button" data-piece="${p.slug}" class="${p.slug === cur.slug ? 'on' : ''}"><span class="ph${p.id ? '' : ' ph-cut'}">${p.img ? `<img src="${p.img}" alt="">` : ''}</span><span class="lbl">${esc(p.no)}</span><span>${esc(p.name)}</span></button>`).join('');
       history.replaceState(null, '', `?piece=${cur.slug}`);
     }
     strip.addEventListener('click', (e) => { const b = e.target.closest('[data-piece]'); if (b) show(b.dataset.piece, true); });

@@ -548,6 +548,28 @@ a.tag-name:hover { color: var(--gold); }
 .mirror-strip button.on { border-color: var(--gold); }
 .mirror-strip button span:last-child { font-weight: 400; font-size: .95rem; }
 
+/* ── virtual shop ─────────────────────────────────── */
+.vs-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-top: clamp(2.4rem, 5vw, 4rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.vs-head h1 { margin-top: .4rem; }
+.vs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.4rem, 5vw, 4rem) clamp(1.4rem, 3vw, 3rem); }
+.vs-card { display: grid; gap: 1.2rem; align-content: start; }
+.vs-ph { aspect-ratio: 1; background: #163f4a; }
+.vs-ph > img, .ph-cut > img { object-fit: contain; padding: 9%; }
+.ph-cut { background: #163f4a; }
+.vs-card .tag, .vs-card .acts { margin-left: 1.2rem; }
+.vs-how { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: clamp(4rem, 8vw, 7rem); }
+.vs-how > div { padding: 1.5rem clamp(1rem, 2.4vw, 2.4rem) 0; color: var(--mid); display: grid; gap: .5rem; align-content: start; }
+.vs-how > div + div { border-left: 1px solid var(--line); }
+.vs-how > div:first-child { padding-left: 0; }
+.vs-how .lbl { color: var(--ink); }
+.vs-note { margin-top: 2.4rem; max-width: 46em; }
+.lp-vs { margin-top: clamp(4rem, 8vw, 7.5rem); }
+.lp-vs-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.8rem; }
+.lp-vs-head .lbl { margin-bottom: .5rem; }
+.lp-vs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+.lp-vs-row a { display: grid; gap: .8rem; }
+.lp-vs-row a:hover .tag-name { color: var(--gold); }
+
 /* ── footer ───────────────────────────────────────── */
 .ftr { margin: clamp(4rem, 8vw, 7rem) var(--gutter) 0; border-top: 1px solid var(--line); padding: 2rem 0 2.6rem; }
 .ftr .wrap { padding: 0; }
@@ -600,6 +622,14 @@ a.tag-name:hover { color: var(--gold); }
   .intro-tag .tag-spec { display: none; }
   .intro-rate { position: static; display: inline-block; margin: 1.8rem var(--gutter) 0; }
   .lp-facts { grid-template-columns: 1fr 1fr; }
+  .vs-head { grid-template-columns: 1fr; }
+  .vs-grid, .lp-vs-row { grid-template-columns: 1fr 1fr; }
+  .vs-card .tag, .vs-card .acts { margin-left: 0; }
+  .vs-card .tag { padding-left: .8rem; }
+  .vs-how { grid-template-columns: 1fr 1fr; }
+  .vs-how > div { padding: 1.3rem 1rem 1.3rem 0; }
+  .vs-how > div + div { border-left: 0; }
+  .vs-how > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .lp-facts > div { padding: 1.3rem 1rem 1.3rem 0; }
   .lp-facts > div + div { border-left: 0; }
   .lp-facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }

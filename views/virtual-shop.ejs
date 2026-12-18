@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<section class="wrap vs-head">
+  <div>
+    <p class="lbl">Virtual shop</p>
+    <h1>Straight from the counter.</h1>
+  </div>
+  <p class="lede">These pieces were photographed in the showroom, as they sit in their trays. Pick one, open the mirror, and see it on yourself with your camera or a photo. Your picture never leaves your device.</p>
+</section>
+
+<section class="wrap vs-grid">
+  <% virtual.forEach(function (v) { %>
+    <article class="vs-card">
+      <a class="ph vs-ph" href="/try-on?piece=<%= v.slug %>" aria-label="Try on the <%= v.name %>">
+        <img src="<%= v.src %>" alt="<%= v.name %>" loading="lazy">
+      </a>
+      <div class="tag">
+        <span class="lbl"><%= v.no %></span>
+        <a class="tag-name" href="/try-on?piece=<%= v.slug %>"><%= v.name %></a>
+        <span class="tag-spec"><%= v.weight ? 'Gross weight ' + v.weight.toFixed(2) + ' g' : 'Weight on request' %></span>
+      </div>
+      <div class="acts">
+        <a class="lnk" href="/try-on?piece=<%= v.slug %>">Try on</a>
+        <a class="lnk" href="/visit?interest=piece&amp;note=<%= encodeURIComponent(v.no + ' ' + v.name) %>#book">Ask the price</a>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="wrap vs-how">
+  <div><p class="lbl">One</p><p>Choose a piece from the counter above.</p></div>
+  <div><p class="lbl">Two</p><p>Turn on your camera or upload a photo of yourself.</p></div>
+  <div><p class="lbl">Three</p><p>Drag the piece into place, set its size, and save the picture.</p></div>
+  <div><p class="lbl">Four</p><p>Ask us the price for the day, or book a visit to wear it for real.</p></div>
+</section>
+<p class="wrap meta vs-note">Prices for showroom pieces depend on the day’s gold rate and the exact weight, so we quote them when you ask. Colours on screen can differ from the piece in hand.</p>
+<%- include('partials/footer') %>

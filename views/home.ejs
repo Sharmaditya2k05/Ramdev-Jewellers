@@ -81,6 +81,21 @@
   </div>
 </section>
 
+<section class="wrap lp-vs">
+  <div class="lp-vs-head">
+    <div><p class="lbl">Virtual shop</p><h2>Straight from the counter.</h2></div>
+    <a class="lnk" href="/virtual-shop">See all <%= virtual.length %> showroom pieces</a>
+  </div>
+  <div class="lp-vs-row">
+    <% virtual.slice(0, 4).forEach(function (v) { %>
+      <a href="/try-on?piece=<%= v.slug %>">
+        <span class="ph vs-ph"><img src="<%= v.src %>" alt="<%= v.name %>" loading="lazy"></span>
+        <span class="tag"><span class="lbl"><%= v.no %></span><span class="tag-name"><%= v.name %></span><span class="tag-spec">Try it on</span></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
 <section class="wrap lp-mirror">
   <div class="lp-mirror-copy">
     <p class="lbl">Try on</p>

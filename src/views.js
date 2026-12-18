@@ -12,7 +12,7 @@ export const LOCALS = [
   // helpers
   'inr', 'art', 'velvetOf', 'priceOf', 'metalName', 'fmtDate', 'fmtDateTime', 'purity', 'waLink', 'statusLabel', 'rj', 'sc', 'metal', 'tryable', 'overlayOf', 'days', 'menuPiece',
   // catalogue
-  'products', 'product', 'p', 'i', 'related', 'featured', 'bridal', 'filters', 'facets', 'heading', 'intro', 'view', 'q',
+  'products', 'product', 'virtual', 'start', 'p', 'i', 'related', 'featured', 'bridal', 'filters', 'facets', 'heading', 'intro', 'view', 'q',
   'category', 'collection', 'priceBands', 'gems', 'karats', 'arts', 'metals', 'counts',
   // commerce
   'lines', 'totals', 'waText', 'total', 'order', 'items', 'qrSvg', 'upiHref', 'rzp', 'canUpi', 'canRazorpay', 'method',

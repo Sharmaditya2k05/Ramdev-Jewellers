@@ -1,12 +1,16 @@
 <%- include('partials/head') %>
 <%
-  var kinds = [['earrings', 'Earrings'], ['necklaces', 'Necklaces'], ['mangalsutra', 'Mangalsutra']];
+  var kinds = [['showroom', 'From the showroom'], ['earrings', 'Earrings'], ['necklaces', 'Necklaces'], ['mangalsutra', 'Mangalsutra']];
   var data = products.map(function (p) {
     var o = overlayOf(p);
     return { slug: p.slug, id: p.id, no: rj(p), name: sc(p.name), spec: metal(p) + ', ' + p.weight + ' g', price: inr(priceOf(p).total), cat: p.category, kind: o.kind, src: o.src, img: p.imageUrl || '' };
   });
+  data = virtual.map(function (v) {
+    return { slug: v.slug, id: '', no: v.no, name: v.name, spec: v.weight ? 'Gross weight ' + v.weight.toFixed(2) + ' g' : 'Weight on request', price: '', cat: 'showroom', kind: v.kind, src: v.src, img: v.src, fit: v.fit || null,
+      href: '/visit?interest=piece&note=' + encodeURIComponent(v.no + ' ' + v.name) + '#book' };
+  }).concat(data);
 %>
-<section class="wrap mirror" data-mirror data-pieces="<%= JSON.stringify(data) %>" data-start="<%= product ? product.slug : '' %>">
+<section class="wrap mirror" data-mirror data-pieces="<%= JSON.stringify(data) %>" data-start="<%= start %>">
   <div class="mirror-l">
     <p class="lbl">Try on</p>
     <h1>The mirror</h1>
@@ -45,11 +49,12 @@
       <span class="tag-spec" data-t="spec"></span>
       <span class="tag-price" data-t="price"></span>
     </div>
-    <form method="post" action="/cart/add" data-cart-form>
+    <a class="btn btn-w" href="/visit#book" data-t="ask" hidden>Ask about this piece</a>
+    <form method="post" action="/cart/add" data-cart-form data-t="buy">
       <input type="hidden" name="id" value="" data-t="id">
       <button class="btn btn-w">Add to bag</button>
     </form>
-    <div class="acts"><button class="lnk" type="button" data-wish="" data-t="wish" aria-pressed="false"><span class="w-off">Save the piece</span><span class="w-on">Saved</span></button></div>
+    <div class="acts" data-t="acts"><button class="lnk" type="button" data-wish="" data-t="wish" aria-pressed="false"><span class="w-off">Save the piece</span><span class="w-on">Saved</span></button></div>
     <p class="meta">Your picture stays on your device. It is never uploaded.</p>
   </div>
 

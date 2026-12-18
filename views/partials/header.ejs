@@ -6,7 +6,7 @@
     <nav class="hdr-nav" aria-label="Main">
       <a class="lbl <%= path.indexOf('/shop') === 0 || path.indexOf('/product') === 0 ? 'on' : '' %>" href="/shop">Shop</a>
       <a class="lbl <%= path === '/collections/bridal' ? 'on' : '' %>" href="/collections/bridal">Bridal</a>
-      <a class="lbl <%= path === '/try-on' ? 'on' : '' %>" href="/try-on">Try on</a>
+      <a class="lbl <%= path === '/virtual-shop' || path === '/try-on' ? 'on' : '' %>" href="/virtual-shop">Virtual shop</a>
       <a class="lbl <%= path === '/gold-rate' ? 'on' : '' %>" href="/gold-rate">Gold rate</a>
     </nav>
   </div>
@@ -41,7 +41,7 @@
     <nav class="menu-main" aria-label="Menu">
       <a href="/shop">Shop</a>
       <a href="/collections/bridal">Bridal</a>
-      <a href="/try-on">Try on</a>
+      <a href="/virtual-shop">Virtual shop</a>
       <a href="/gold-rate">Gold rate</a>
       <a href="/our-story">Our story</a>
       <a href="/visit">Visit</a>
