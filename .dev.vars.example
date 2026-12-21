@@ -8,12 +8,12 @@ DATABASE_URL=
 
 # ── Store details ────────────────────────────────────────────
 SITE_URL=http://localhost:3000
-STORE_PHONE=+91 00000 00000
+STORE_PHONE=+91 80506 90339
 WHATSAPP_NUMBER=910000000000
-STORE_ADDRESS=Ramdev Jewellers, Main Market Road, Your City 000000
+STORE_ADDRESS=Ramdev Jewellers, No. 567/1, Ground Floor, Opposite Mr. DLY, Hosa Rd, Bengaluru, Karnataka 560100
 STORE_HOURS=Open daily · 10:30 AM – 8:30 PM
 STORE_EMAIL=
-MAPS_URL=https://maps.google.com/?q=Ramdev+Jewellers
+MAPS_URL=https://maps.google.com/?q=Ramdev+Jewellers+Hosa+Road+Bengaluru+560100
 
 # ── Razorpay (Dashboard → Account & Settings → API Keys) ─────
 RAZORPAY_KEY_ID=
