@@ -8,7 +8,7 @@
     <dl class="rows">
       <div><dt class="lbl">Address</dt><dd><%= config.address %><br><a class="lnk-q" href="<%= config.mapsUrl %>" target="_blank" rel="noopener">Directions</a></dd></div>
       <div><dt class="lbl">Hours</dt><dd><%= config.hours.replace(' · ', ', ') %></dd></div>
-      <div><dt class="lbl">Telephone</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a><% if (config.whatsapp) { %><br><a class="lnk-q" href="<%= waLink('Hello Ramdev Jewellers, I’d like to visit the showroom.') %>" target="_blank" rel="noopener">WhatsApp</a><% } %></dd></div>
+      <div><dt class="lbl">Telephone</dt><dd><a href="tel:<%= config.phone.replace(/\s/g, '') %>"><%= config.phone %></a><% if (config.whatsapp) { %><br><%- include('partials/wa', { text: 'Hello Ramdev Jewellers, I’d like to visit the showroom.', label: 'Message us on WhatsApp' }) %><% } %></dd></div>
     </dl>
   </div>
 

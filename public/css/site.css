@@ -736,3 +736,9 @@ a.tag-name:hover { color: var(--gold); }
   .menu-main a { opacity: 1; transform: none; }
 }
 @media print { .hdr, .ftr, .menu, .curtain, .toast { display: none !important; } }
+
+/* WhatsApp contact link */
+.wa { display: inline-flex; align-items: center; gap: .5em; }
+.wa-i { width: 1.15em; height: 1.15em; flex: none; color: #25d366; }
+.wa:hover span { color: var(--gold); }
+dd .wa { margin-top: .5em; }

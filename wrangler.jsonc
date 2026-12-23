@@ -18,10 +18,11 @@
     "NODE_ENV": "production",
     "SITE_URL": "https://ramdev-jewellers.workers.dev",
     "STORE_PHONE": "+91 80506 90339",
-    "WHATSAPP_NUMBER": "910000000000",
+    "WHATSAPP_NUMBER": "918050690339",
     "STORE_ADDRESS": "Ramdev Jewellers, No. 567/1, Ground Floor, Opposite Mr. DLY, Hosa Rd, Bengaluru, Karnataka 560100",
     "STORE_HOURS": "Open daily · 10:30 AM – 8:30 PM",
-    "UPI_PAYEE_NAME": "Ramdev Jewellers",
+    "UPI_VPA": "8050690339@ybl",
+    "UPI_PAYEE_NAME": "Ramdev Jewellers and Bankers",
     "UPI_MAX": "100000"
   },
 

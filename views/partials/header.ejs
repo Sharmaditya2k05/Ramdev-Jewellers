@@ -61,7 +61,7 @@
   <div class="menu-foot">
     <a class="lbl" href="/wishlist">Wishlist</a>
     <a class="lbl" href="/cart">Bag</a>
-    <% if (config.whatsapp) { %><a class="lbl" href="<%= waLink('Hello Ramdev Jewellers, I have a question.') %>" target="_blank" rel="noopener">WhatsApp</a><% } else { %><a class="lbl" href="/visit">Book a visit</a><% } %>
+    <% if (config.whatsapp) { %><%- include('partials/wa', { cls: 'lbl' }) %><% } else { %><a class="lbl" href="/visit">Book a visit</a><% } %>
     <a class="lbl" href="/gold-rate">22K <%= inr(rates['22K']) %>/g</a>
   </div>
 </div>
