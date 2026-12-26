@@ -35,7 +35,8 @@
   </div>
 </footer>
 <% } %>
+<% if (!admin && config.whatsapp) { %><%- include('partials/wa', { cls: 'wa-fab', label: 'Chat with us on WhatsApp' }) %><% } %>
 <div class="toast" role="status" aria-live="polite" data-toast><span></span></div>
-<script src="/js/app.js?v=32" defer></script>
+<script src="/js/app.js?v=33" defer></script>
 </body>
 </html>

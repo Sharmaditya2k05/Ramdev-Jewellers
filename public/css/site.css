@@ -742,3 +742,14 @@ a.tag-name:hover { color: var(--gold); }
 .wa-i { width: 1.15em; height: 1.15em; flex: none; color: #25d366; }
 .wa:hover span { color: var(--gold); }
 dd .wa { margin-top: .5em; }
+
+/* Floating WhatsApp button, bottom right on every page */
+.wa-fab { position: fixed; right: max(1.1rem, env(safe-area-inset-right)); bottom: max(1.1rem, env(safe-area-inset-bottom)); z-index: 70; width: 3.4rem; height: 3.4rem; border-radius: 50%; justify-content: center; background: #25d366; box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: transform .3s var(--ease), box-shadow .3s, opacity .3s; }
+.wa-fab .wa-i { width: 1.75rem; height: 1.75rem; color: #fff; }
+.wa-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wa-fab:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, .28); }
+.wa-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+body:has(.walk-card:not([hidden])) .wa-fab, body:has(.toast.on) .wa-fab { opacity: 0; pointer-events: none; }
+@media (max-width: 820px) { .wa-fab { width: 3.1rem; height: 3.1rem; } .wa-fab .wa-i { width: 1.6rem; height: 1.6rem; } }
+@media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }
+@media print { .wa-fab { display: none; } }
